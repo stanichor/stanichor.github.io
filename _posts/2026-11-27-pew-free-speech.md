@@ -10,9 +10,9 @@ related:
   - /look-at-items/
 ---
 
-> "That a principle can be used against you does not invalidate it," Frederic Goethal fiercely said, "and decency is not made worthless for the use the indecent would make of it."
+> The trouble with fighting for human freedom is that one spends most of one's time defending scoundrels.
 
-— ErraticErrata, A Practical Guide to Evil (Book 6: [Chapter 28: Contend](https://practicalguidetoevil.wordpress.com/2020/05/15/chapter-28-contend/))
+— H.L. Mencken
 
 There's a [2015 Pew Research report](https://www.pewresearch.org/global/2015/11/18/global-support-for-principle-of-free-expression-but-opposition-to-some-forms-of-speech/) on global support for free expression and other democratic principles. The results are interesting, but it would be nice to have a single score by which we could rank countries rather than having to look at 14 different items. The natural way to do this is to construct an index (which [Pew does](https://www.pewresearch.org/global/2015/11/18/appendix-a-3/) using eight of the items). But I [don't much like indices](/ses/), so I turn to one of my favorite tools: factor analysis. Parallel analysis suggests that there isn't a single factor underlying the items, but two:
 
