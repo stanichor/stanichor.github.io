@@ -6,7 +6,7 @@ permalink: /segregation/
 category: uncategorized
 related:
   - /factor-analyses/
-  - /benchmark-dif/
+  - /pew-free-speech/
   - /ses/
 ---
 
