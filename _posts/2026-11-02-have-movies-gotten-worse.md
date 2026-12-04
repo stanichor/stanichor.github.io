@@ -7,7 +7,7 @@ category: media-taste
 related:
   - /recent-media/
   - /predicting-movie-ratings/
-  - /anime-quality/
+  - /movie-staying-power/
 ---
 
 People keep saying movies have gotten worse. I have my doubts, but let's see what the MovieLens ratings say.
