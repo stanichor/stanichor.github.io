@@ -95,7 +95,7 @@ Select a movie to see its fitted curve and its exponential and power-law compone
     <div class="movie-explorer-tooltip" data-role="tooltip" role="tooltip" hidden></div>
   </div>
   <output class="movie-explorer-readout" data-role="readout" aria-live="polite"></output>
-  <p class="movie-explorer-note" data-role="note" hidden>Click legend items to hide or show them. Lines show posterior medians; component medians need not sum to the total. The optional band is a pointwise 90% credible interval for the baseline. Hover, tap, or use arrow keys to inspect a week.</p>
+  <p class="movie-explorer-note" data-role="note" hidden>Click legend items to hide/show them. Lines show posterior medians. Hover, tap, or use arrow keys to inspect a week.</p>
   <div class="movie-explorer-parameters" data-role="parameters" hidden></div>
   <div class="movie-explorer-fallback" data-role="fallback">
     <img src="{{ '/assets/images/movie-staying-power/frozen-explorer.png' | relative_url }}?v=2" alt="Frozen (2013): posterior median fitted total, exponential component, and power-law component, on a linear scale.">
