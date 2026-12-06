@@ -36,7 +36,7 @@ Acquiescence can also cause problems when comparing groups, especially in intern
 
 Acquiescence becomes identifiable when a scale contains both positively keyed and negatively keyed items. If someone strongly agrees with "I enjoy socializing" and also strongly agrees with "I do not enjoy socializing," it's a pretty good guess that they just have a tendency to agree with statements.
 
-The model I tend to use treats acquiescence as a factor that every item loads on with the same loading. In other words, it assumes that each item is equally susceptible to agreement for reasons unrelated to its content. Obviously, this assumption isn't perfect. Difficult or technical items may attract more automatic agreement than simpler ones. But letting the loadings vary freely would introduce a lot more parameters (and problems); it would result in a bifactor model which are notoriously prone to overfitting[^2].
+The model I tend to use treats acquiescence as a factor that every item loads on with the same loading. In other words, it assumes that each item is equally susceptible to agreement for reasons unrelated to its content. Obviously, this assumption isn't perfect. For example, difficult items may yield more automatic agreement than simpler ones. But letting the loadings vary freely would introduce a lot more parameters (and problems); it would result in a bifactor model which are notoriously prone to overfitting[^2].
 
 ## Mitigating acquiescence
 
