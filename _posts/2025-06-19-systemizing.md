@@ -11,13 +11,15 @@ related:
   - /nerd/
   - /look-at-items/
 ---
-The **Empathizing-Systemizing (E-S) theory** of autism, proposed by Simon Baron-Cohen, claims autism arises from an imbalance between two cognitive traits: 
+The **Empathizing-Systemizing (E-S) theory** of autism, proposed by Simon Baron-Cohen, claims autism arises from an imbalance between two cognitive traits:
+
 - **Empathizing (E)**: the capacity to recognize others' mental states and respond to them appropriately
 - **Systemizing (S)**: the drive to analyze, construct, or understand rule-based systems
 
 The theory claims men tend to have *type S* brains (higher systemizing than empathizing), while women tend to have *type E* brains (higher empathizing than systemizing). Autism reflects an *extreme male brain*—characterized by very high systemizing and very low empathizing.
 
 I critique E-S theory on two grounds:
+
 1. Empirical evidence suggests autistic traits correlate more strongly with low empathizing than with high systemizing.
 2. The systemizing quotient (SQ) conflates systemizing with interest in stereotypically male topics, calling into question whether men are genuinely more systemizing—whatever "systemizing" *actually* means—or just more interested in things like cars, computers, sports, and stocks.
 
@@ -26,6 +28,7 @@ I critique E-S theory on two grounds:
 ## The Association Between Autism and Empathizing/Systemizing
 
 If autism is caused by "extreme systemizing," we would expect the systemizing quotient (SQ) to be strongly and positively correlated with the autism quotient (AQ). But most studies find a much stronger negative correlation between the empathizing quotient (EQ) and the AQ, and only a weak positive correlation between the SQ and AQ.
+
 - In [Morsanyi et al. 2012](https://www.wellesu.com/10.1111/j.2044-8295.2011.02089.x), the EQ has a partial correlation of -0.45 with the AQ; the SQ has a partial correlation of +0.10.
 - In [Svedholm-Häkkinen et al. 2018](https://www.sciencedirect.com/science/article/pii/S1697260017300698), the EQ has a correlation of -0.66 with the AQ; the SQ has a correlation of +0.11.
 - In [Pan et al. 2022](https://www.researchgate.net/profile/Xiuhong-Li-5/publication/361417907_Empathizing_systemizing_empathizing-systemizing_difference_and_their_association_with_autistic_traits_in_children_with_autism_spectrum_disorder_with_and_without_intellectual_disability/links/62bbb9ce60e77b7db83bb2c6/Empathizing-systemizing-empathizing-systemizing-difference-and-their-association-with-autistic-traits-in-children-with-autism-spectrum-disorder-with-and-without-intellectual-disability.pdf), autistic children differ from controls by 1.75 SD on the SQ and 0.73 SD on the EQ.
@@ -38,6 +41,7 @@ If autism is caused by "extreme systemizing," we would expect the systemizing qu
 The data is consistent. Autism is more closely associated with low empathizing rather than high systemizing. Additionally, a closer analysis of the EQ shows most of the negative correlation between the EQ and the AQ is due to a deficit in social skills.
 
 In [Groen et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4553147/), the partial correlations between the AQ and the subfactors of the EQ break down as follows:
+
 - Emotional Empathy: -0.03
 - Cognitive Empathy: -0.07
 - Social Skills: -0.62
@@ -48,9 +52,10 @@ These results imply that the association between the EQ and autism may not refle
 
 ## Measurement Bias in the Systemizing Quotient
 
-The Systemizing Quotient does not measure a general tendency towards analyzing or constructing rule-based systems. Instead, many items measure interest in male-dominated domains. If men score higher on the SQ because the items are measuring male interests, then the observed sex differences are artifacts of item content rather than cognitive style.
+The Systemizing Quotient does not measure a general tendency towards analyzing or constructing rule-based systems. Instead, many items measure interest in male-dominated fields. So, the fact that men score higher on the SQ is not due to sex differences in cognitive styles, but sex differences in *interests*.
 
 A factor analysis of the SQ reveals six correlated factors:
+
 - Technical Curiosity
 - Technical Understanding
 - Analytic Information Seeking
@@ -71,7 +76,7 @@ In [Empathy/Systemizing Quotient is a poor/biased model for the autism/sex link]
 In a [factor analysis](https://www.lesswrong.com/posts/ZjXtjRQaD2b4PAser/a-hill-of-validity-in-defense-of-meaning?commentId=mhnZjEjj9bdHxSFkv) of the SQ (including filler items), they find four orthogonal factors:
 
 - Technical Interests
-- Nature Interests 
+- Nature Interests
 - Social Difficulties
 - "Jockyness"
 
@@ -172,6 +177,7 @@ The E-S theory of autism is false.
 | **Linguistic/Musical Structural Awareness** | +.54                | +.65                   | +.30                    | +.50                | +.51                         | 1.00                                    |
 
 #### Factor Correlations with Gender
+
 - Technical Curiosity (r = +.42)
 - Technical Understanding (r = +.34)
 - Analytic Information Seeking (r = +.33)
