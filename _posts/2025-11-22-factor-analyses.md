@@ -53,7 +53,7 @@ Common stereotypes such as San Francisco and Seattle being super liberal are con
 
 ## The Structure of Modern Conspiracist Thought
 
-This [survey](https://openpsych.net/files/papers/Zimmer_2024a.pdf) on belief in conspiracy theories included an unusually large set of specific and wide-ranging items—far more detailed than most studies in the field. It contained 85 statements, covering claims such as: black holes don't exist, serial killers are a myth, global warming is fake, dinosaurs never existed, JFK faked his death, vaccines cause autism, and many others. A factor analysis of these items yielded six factors: 
+This [survey](https://openpsych.net/files/papers/Zimmer_2024a.pdf) belief in conspiracy theories is far more detailed than most such surveys, covering 85 specific and wide-ranging claims, including that black holes don't exist, serial killers are a myth, global warming is fake, dinosaurs never existed, JFK faked his death, and vaccines cause autism. A factor analysis of these items yielded six factors:
 
 - **Generic Conspiracy**: 22 items on a variety of nonspecific conspiracies
 - **Aliens & Satanism**: 17 items concerning topics like the existence of aliens and alleged Satanic practices of the elite
@@ -138,11 +138,12 @@ It really is interesting that there appear to be only two distinct kinds of U.S.
 
 ## The Factor Structure of Hand Preference
 
-This [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6848772/) examined several different handedness surveys. Of particular note was the Edinburgh Handedness Inventory (EHI). The methodology was as follows: 
+This [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6848772/) examined several different handedness surveys. Of particular note was the Edinburgh Handedness Inventory (EHI). The methodology was as follows:
 
 > Participants were instructed to indicate their hand preference for the listed EHI activities by typing a "+" in the appropriate column (right or left). If a participant's preference was so strong that they would never use the other hand unless forced to, they were instructed to type "++" in the appropriate column of right or left. If participants were indifferent to the hand they would use to complete the action, they were instructed to type a "+" in both columns. As per the original EHI instructions, participants were encouraged to try to answer all the questions, and told to only leave a blank if they had no experience at all with the object or task.
 
-Their factor analysis produced the following loadings: 
+Their factor analysis produced the following loadings:
+
 - Writing (0.96)
 - Drawing (0.95)
 - Scissors (0.90)
@@ -158,4 +159,4 @@ The magnitude of many of these loadings is striking. Writing has a loading of 0.
 
 ## The Two Factors Underlying LLM Benchmark Scores
 
-[Epoch AI](https://epoch.ai/gradient-updates/benchmark-scores-general-capability-claudiness) performed a principal components analysis (PCA) on various LLMs' scores on a range of benchmarks. They found that benchmark scores were dominated by a single factor, a general factor of capabilities, which accounted for about half of the variance. While a general factor of capabilities is to be expected, the more interesting finding was what the second principal component measured. It corresponded to models that were "good at agentic tasks, but bad at vision... and also bad at math". In other words, it was measuring Claudiness. And indeed, the top five models on that component were all Claudes. (The bottom five were all OpenAI GPT models.) This pattern suggests systematic differences in how different labs prioritize different capabilities.
+[Epoch AI](https://epoch.ai/gradient-updates/benchmark-scores-general-capability-claudiness) performed a principal components analysis (PCA) on various LLMs' scores on a range of benchmarks. They found that benchmark scores were dominated by a single factor, a general factor of capabilities, which accounted for about half of the variance. While a general factor of capabilities is to be expected, the more interesting finding was what the second principal component measured. It corresponded to models that were "good at agentic tasks, but bad at vision... and also bad at math". In other words, it was measuring Claudiness. And indeed, the top five models on that component were all Claudes. (The bottom five were all OpenAI GPT models.) The existence of this factor suggests differences in how labs prioritize capabilities.
