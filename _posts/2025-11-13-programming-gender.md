@@ -12,7 +12,7 @@ related:
   - /systemizing/
 ---
 
-People often claim that Rust is unusually popular among trans women. Is it? The [Stack Overflow Survey](https://survey.stackoverflow.co/) asks developers which languages they use and their gender identity, so we can check. I used the 2017–2022 surveys to estimate the gender breakdown of each language's users. 
+People often claim that Rust is unusually popular among trans women. Is it? The [Stack Overflow Survey](https://survey.stackoverflow.co/) asks developers which languages they use and their gender identity, so we can check. I used the 2017–2022 surveys to estimate the gender breakdown of each language's users.
 
 Below are the estimates, with 94% credible intervals. I use a hierarchical model to partially pool the estimates across languages, since otherwise a handful of respondents can make an obscure language appear to have a very unusual gender distribution.
 
@@ -351,7 +351,8 @@ This ensures all proportions are non-negative and sum to 1.
 
 ### Hierarchical structure (smoothing across languages)
 
-Two shared parameters determine how languages relate to one another: 
+Two shared parameters determine how languages relate to one another:
+
 - $\phi$: a global “average” distribution of gender groups across all languages
   - $\phi \sim \text{Dirichlet}(1,1,1,1)$
 - $\tau$: a concentration parameter controlling similarity between languages
