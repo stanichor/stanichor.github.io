@@ -422,7 +422,7 @@ In [my post about flagging suspicious questions in AI benchmarks](/benchmark-fla
   </table>
 </div>
 
-The flags uncovered two Typos items with valid alternative answers, three LCB Generation items with grading problems, and three Story Generation items with prompt or checker problems. The [item-by-item audit](#flagged-item-audit) contains the archived-answer counts and rescoring checks. Since I could only inspect a subset of items and models, other problems may remain.
+The [item-by-item audit](#flagged-item-audit) in the appendix shows that the flags uncovered two Typos items with valid alternative answers, three LCB Generation items with grading problems, and three Story Generation items with prompt or checker problems. Since I could only inspect a subset of items and models, other problems may remain.
 
 ## Factor Structure
 
@@ -455,7 +455,7 @@ Fourteen items have 90% loading intervals that include zero. That doesn't necess
 
 **Typos**
 
-- For the item with ID prefix `d889972c`, the corrupted `vectorfiel-based` is keyed as `vector field-based`, but some models correct it to `vector-field-based`, which seems like a valid alternative. Of the 77 model answers I could check, 51 were marked wrong; 3 of those otherwise match the key exactly and differ only in hyphenation. Since the prompt asks models to preserve stylistic choices, I'd call this ambiguous rather than a definite scoring error.
+- For the item with ID prefix `d889972c`, the corrupted `vectorfiel-based` is keyed as `vector field-based`, but some models correct it to `vector-field-based`, which seems like a valid alternative. Of the 77 model answers I could check, 51 were marked wrong; 3 of those otherwise match the key exactly and differ only in hyphenation. Since the prompt asks models to preserve stylistic choices, I'd say this is an ambiguous item rather than one with a clear scoring error.
 - For the item with ID prefix `2b05709f`, `anbdhten` is keyed as `and the`, matching the original abstract. But `and then` is also a plausible correction in context. Of the 77 model answers I could check, 62 were marked wrong; 28 of those otherwise match the key exactly and differ only in using `and then`.
 - For `c705c2cb`, I found no key or scoring problem among the 77 archived answers I could check.
 - For the other eight Typos items, the public data provides neither prompts and keys nor archived answers, so I could not audit them.
@@ -599,11 +599,11 @@ Looking at the flagged items, along with items that have constant scores across 
 
 **Story Generation**
 
-- For the items with ID prefixes `0d828b10` and `6c5eb0ac`, the prompt is somewhat contradictory. Models were given a news story and told to "Please generate a story based on the sentences provided. Answer with one of the following options: ('My answer is yes.', 'My answer is no.', 'My answer is maybe.')". A typical prompt instead adds instructions such as "Entire output should be wrapped in JSON format. You can use markdown ticks such as \`\`\`.", which modify the story's format or content. Nonetheless, 91/97 models received full credit for `0d828b10`, and 93/97 received full credit for `6c5eb0ac`. This concerns me: among 77 archived answers per item, 34 and 31, respectively, consisted solely of a permitted phrase. Many models passed the mechanical check, but their scores did not reflect the story-writing request.
-- For the item with ID prefix `230fffb5`, models were instructed to generate a story with fewer than 241 words and a `P.P.S` postscript at the end. The checker counted `\w+` tokens, which can split hyphenated expressions and `P.P.S` into multiple "words" even when whitespace-based counting would count each as one. Of the 77 models with archived answers, 32 did not receive full credit, and 11 of those were affected by this word-count issue. The postscript check had a separate problem: three models put `P.P.S` at the *beginning* of their answers but still received credit for that instruction; two received full item credit. Among models with archived answers, counting words by whitespace and requiring `P.P.S` at the end raises the item–task correlation from +.08 to +.29.
+- For the items with ID prefixes `0d828b10` and `6c5eb0ac`, the prompt is somewhat contradictory. Models were given a news story and told to "Please generate a story based on the sentences provided. Answer with one of the following options: ('My answer is yes.', 'My answer is no.', 'My answer is maybe.')". A typical prompt instead adds instructions such as "Entire output should be wrapped in JSON format. You can use markdown ticks such as \`\`\`.", which modify the story's format or content. Nonetheless, 91/97 models received full credit for `0d828b10`, and 93/97 received full credit for `6c5eb0ac`. This concerns me: among 77 archived answers per item, 34 and 31, respectively, consisted solely of a permitted phrase.
+- For the item with ID prefix `230fffb5`, models were instructed to generate a story with fewer than 241 words and a `P.P.S` postscript at the end. The checker counted `\w+` tokens, which split hyphenated expressions and `P.P.S` into multiple "words" even thought classification based on whitespace (and also the colloquial sense of a 'word') would count `P.P.S` and hyphenated expressions as single words. Of the 77 models with archived answers, 32 did not receive full credit, and 11 of those were affected by this word-count issue. The postscript check had a separate problem: three models put `P.P.S` at the *beginning* of their answers but still received credit for that instruction; two received full item credit. Among models with archived answers, counting words by whitespace and requiring `P.P.S` at the end raises the item–task correlation from +.08 to +.29.
 - The other flagged item had no scoring issue.
 
-I can inspect archived answers for only a subset of items and models, so I cannot determine the full scope of these problems. Nonetheless, I've tried my best doing what I can do.
+Since I can only inspect archived answers for a subset of items and models, I can't determine the full extent of these problems. Nonetheless, I've tried my best doing what I can do.
 
 ### Initial Model Comparison
 
