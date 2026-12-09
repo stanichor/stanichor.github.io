@@ -91,7 +91,7 @@ where $d$ is the ordering distance and $n$ is the number of sentences.
 <details class="task-description" markdown="1">
 <summary><h3 id="typos">Typos (Category: Language)</h3></summary>
 
-The model receives text (usually based on a recent arXiv abstract) with synthetic spelling errors inserted. It must correct the misspellings while leaving everything else unchanged. That means it shouldn't rewrite the text, change punctuation, change US spelling to UK spelling or vice versa, or add stylistic "improvements". The scorer gives `1` if the ground-truth text appears anywhere in the output and `0` otherwise. Thus, despite the instruction, extra surrounding text does not necessarily cause a failure.
+The model receives text (usually based on a recent arXiv abstract) with synthetic spelling errors inserted. It must correct the misspellings while leaving everything else unchanged. That means it shouldn't rewrite the text, change punctuation, change US spelling to UK spelling or vice versa, or add stylistic "improvements". The scorer gives `1` if the ground-truth text appears anywhere in the output and `0` otherwise. So, despite the instruction to leave everything else unchanged, extra surrounding text does not cause a failure.
 
 </details>
 
@@ -113,24 +113,23 @@ LiveBench scores compliance with the explicit instructions, not the quality of t
 <details class="task-description" markdown="1">
 <summary><h3 id="story-generation">Story Generation (Category: Instruction Following)</h3></summary>
 
-The model receives a recent news article and is asked to generate a story based on it while following mechanically verifiable instructions. LiveBench uses the same two-component scoring method as Paraphrase.
+The model receives a recent news article and is asked to generate a story based on it while following mechanically verifiable instructions. Story Generation uses the same two-component scoring method as Paraphrase.
 
 </details>
 
-The seven tasks report different kinds of item scores. Here is how LiveBench's published scores relate to the responses I use in this analysis:
+Here's how LiveBench's published scores relate to the responses I use in this analysis:
 
 | Task | LiveBench's published item score | Response used in this analysis |
 |---|---|---|
 | LCB Generation | Pass/fail: 0 or 1 | Binary, unchanged |
 | Coding Completion | Pass/fail: 0 or 1 | Binary, unchanged |
-| Connections | Fraction of complete four-word groups identified correctly; an item has two, three, or four groups | Ordered partial credit, unchanged |
+| Connections | Fraction of complete four-word groups identified correctly; Each item has two, three, or four groups | Ordered partial credit, unchanged |
 | Typos | Exact-match pass/fail: 0 or 1 | Binary, unchanged |
 | Plot Unscrambling | One minus ordering edit distance divided by the number of sentences; bounded between 0 and 1 | Count-adjusted logit of the score, treated as continuous |
 | Paraphrase | Average of all-instructions-correct accuracy and the fraction of individual instructions followed | Instruction-level fraction only, modeled as ordered partial credit |
 | Story Generation | Same two-component score as Paraphrase | Instruction-level fraction only, modeled as ordered partial credit |
 
-
-I don't like how Paraphrase and Story Generation are currently graded. Their published scores average instruction-level accuracy with an all-or-nothing prompt-level component, so missing just one instruction costs more than half the grade. I therefore use instruction-level accuracy alone.
+I don't like how Paraphrase and Story Generation are currently graded. Their published scores averages the instruction-level accuracy with the binary prompt accuracy, so missing just one instruction costs more than half the score. Instead, I've decided to use just the instruction-level accuracy.
 
 For Plot Unscrambling, I logit-transform the score using this count-adjusted formula:
 
@@ -423,7 +422,7 @@ In [my post about flagging suspicious questions in AI benchmarks](/benchmark-fla
   </table>
 </div>
 
-The flags uncovered two Typos items with valid alternative answers, three LCB Generation items with grading problems, and three Story Generation items with prompt or checker problems. The [item-by-item audit](#flagged-item-audit) gives the archived-answer counts and rescoring checks. I could inspect only a subset of items and models, so other problems may remain.
+The flags uncovered two Typos items with valid alternative answers, three LCB Generation items with grading problems, and three Story Generation items with prompt or checker problems. The [item-by-item audit](#flagged-item-audit) contains the archived-answer counts and rescoring checks. Since I could only inspect a subset of items and models, other problems may remain.
 
 ## Factor Structure
 
@@ -439,7 +438,7 @@ The item loadings in the correlated-task model look like this:
   <a href="/assets/images/livebench-factor-analysis/correlated_tasks_item_loadings.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/correlated_tasks_item_loadings.png" alt="Item loading distributions by task in the correlated-task model; points show posterior medians and vertical bars show 90% intervals, with zero-crossing intervals distinguished from positive intervals." loading="lazy"></a>
 </figure>
 
-Fourteen items have 90% loading intervals that include zero. That doesn't mean they're flawed, but it does make them worth a closer look. I've put my notes in a collapsible section so they don't interrupt the main discussion.
+Fourteen items have 90% loading intervals that include zero. That doesn't necessarily mean they're flawed, but it does warrant a closer look.
 
 <style>
   .loading-audit { margin: 1rem 0 1.5rem; border-top: 1px solid #d0d7de; border-bottom: 1px solid #d0d7de; }
@@ -471,7 +470,7 @@ Fourteen items have 90% loading intervals that include zero. That doesn't mean t
 
 </details>
 
-The task-factor correlations look like this:
+Moving on, the task-factor correlations look like this:
 
 <figure>
   <a href="/assets/images/livebench-factor-analysis/correlated_tasks_factor_correlations.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/correlated_tasks_factor_correlations.png" alt="Posterior correlations among the seven task factors; each cell shows the median correlation and its 90% interval on a vivid red-to-green scale." loading="lazy"></a>
@@ -493,7 +492,7 @@ The domain estimates help explain why. In the correlated-domains model, the doma
 
 Even so, they can't account for some of the task-factor correlations, as we'll see below. In the grand-factor model, all three domain loadings are *very* close to 1; the lowest loading is *0.9993*. That leaves little domain-specific variance, so modeling the categories doesn't seem to add much.
 
-That brings us back to the hierarchical model. It also fits worse than the correlated-task model, but I find it more plausible a priori. The positive manifold is what I'd expect from LLMs, and parallel analysis of the task-factor correlations supports one common factor. Its poorer fit suggests that the general factor alone misses some relationships between tasks. We can allow for those relationships by adding correlated residuals, so that selected task factors can correlate more than the general factor predicts.
+That brings us back to the hierarchical model. It also fits worse than the correlated-task model, but I find it more plausible a priori. The positive manifold is what I'd expect from LLMs, and parallel analysis of the task-factor correlations supports one common factor. Its poorer fit suggests that modeling only the general factor misses some relationships between items. We can fix this by allowing correlated residuals.
 
 To see which links might be worth including, I fit an exploratory hierarchical model with positive-only shrinkage priors on all 21 task-residual correlations:
 
@@ -501,7 +500,7 @@ To see which links might be worth including, I fit an exploratory hierarchical m
   <a href="/assets/images/livebench-factor-analysis/exploratory_residual_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/exploratory_residual_correlation_matrix.png" alt="Positive-only shrinkage fit: residual correlations among all seven task factors, with posterior medians and 90% intervals." loading="lazy"></a>
 </figure>
 
-The largest estimated residual correlations are Plot Unscrambling–Typos (+.52), LCB Generation–Coding Completion (+.29), and Connections–Story Generation (+.27). But Coding Completion's loading on the general factor is almost one in this exploratory fit, leaving virtually no task-specific variance. Its +.29 residual correlation therefore adds only about +.002 to the implied correlation between the two tasks. I'll include Plot–Typos and Connections–Story, but not LCB–Coding. Because the exploratory prior rules out negative residual correlations, an interval above zero is not, by itself, a reason to include a link.
+The largest estimated residual correlations are Plot Unscrambling–Typos (+.52), LCB Generation–Coding Completion (+.29), and Connections–Story Generation (+.27). However, since Coding Completion's loading on the general factor is almost one, there's virtually no task-specific variance. So, it's +.29 residual correlation only adds about +.002 to the implied correlation between the two tasks. Because of this, I'll include the Plot-Typos and Connections-Story residual correlations, but not the LCB-Coding one.
 
 In the final hierarchical model, only those two residual correlations are estimated, with priors that allow either sign. All other residual correlations are fixed at zero. The posterior estimates are:
 
