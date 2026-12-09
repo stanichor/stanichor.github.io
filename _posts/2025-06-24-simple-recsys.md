@@ -14,13 +14,13 @@ related:
 
 There's more art available now than ever before. In 2010, Google Books estimated that there were around [130 million published books](https://booksearch.blogspot.com/2010/08/books-of-world-stand-up-and-be-counted.html). As of March 2022, [IMDb's databases contained 605,284 movies and 222,655 TV series](https://web.archive.org/web/20220429162254/https://www.imdb.com/pressroom/stats/). As of January 2020, [MyAnimeList tracked 23,744 anime and 62,056 manga](https://myanimelist.net/forum/?topicid=2068385).
 
-The sheer volume makes it hard to find works you’ll actually enjoy. You could:
+This makes it difficult to find works you'd actually enjoy. To address this, you could:
 
-- Read every author until you find one you like, but that means wading through dozens you don’t.
-- Ask friends for recommendations, but then *they* must sift through content on your behalf.
+- Read every author until you find one you like (but that means reading dozens you don't like).
+- Ask friends for recommendations (but that means *they* must sift through garbage on your behalf).
 - Rely on Netflix- or Spotify-style algorithms, which requires trusting opaque algorithms—the user never sees the algorithm's predictions, only the results of what the system *does* with the predictions.
 
-Each of these approaches forces you—or someone else—to do a lot of work before you find the art you like. I built a transparent recommendation system that avoids these problems. Let's see how it works.  
+Each of these approaches forces you (or someone else) to do a lot of work. So instead of doing any of those, I built a transparent recommendation system that avoids these problems. Let's see how it works.  
 
 ## Obtaining Current Ratings
 
@@ -37,7 +37,7 @@ The user chooses which item they prefer or declares a tie. After each comparison
 
 ### Movies
 
-I obtained the data for my movie embeddings from the [MovieLens 25M Dataset](https://grouplens.org/datasets/movielens/). To ensure I only considered movies with sufficient popularity, I only considered movies with at least 100 ratings. A useful feature of the MovieLens dataset is that they've created [tag genomes](https://files.grouplens.org/papers/tag_genome.pdf)—a set of 1128 (continuous!) relevance scores (0 to 1) per movie, where each score represents how strongly a tag—like "sci-fi," "dark humor," or "nonlinear plot"—applies to that film. I compressed these tags into 159 dimensions via PCA with varimax rotation. Originally, I normalized the embeddings, but I now regard this as a mistake. Normalizing embeddings to unit length (L2 norm) distorts relative feature importance; standardizing (mean=0, std=1) per dimension preserves information.
+I obtained the data for my movie embeddings from the [MovieLens 25M Dataset](https://grouplens.org/datasets/movielens/). To ensure I only considered movies with sufficient popularity, I only considered movies with at least 100 ratings. A useful feature of the MovieLens dataset is that they've created [tag genomes](https://files.grouplens.org/papers/tag_genome.pdf). These are a set of 1128 continuous relevance scores per movie, with each score representing how strongly a tag (e.g., "sci-fi," "dark humor," or "nonlinear plot") applies to that movie. I compressed these tags into 159 dimensions via PCA with varimax rotation. Then, I normalized the embeddings.
 
 ### Books
 
@@ -56,9 +56,9 @@ I obtained the data for my book embeddings from [Goodreads Book Graph Datasets](
     - We apply SVD to a term-document matrix, reducing the dimensionality, then for a given tag $t$ and item $i$, we apply the same transformation to each, and return the dot product
 - avg_rating(t, i)
     - Average rating of item $i$
-    - We first subtract the user’s mean from each rating, then compute each item’s mean rating based on these user-mean adjusted ratings
+    - We first subtract the user's mean from each rating, then compute each item's mean rating based on these user-mean adjusted ratings
 
-After assigning these scores to each tag-book pair, I perform PCA tag-wise, and use the 1st PC score as the tag value for each book. I compressed these tag values into 387 dimensions via PCA with varimax rotation. 
+After assigning these scores to each tag-book pair, I perform PCA tag-wise, and use the 1st PC score as the tag value for each book. I compressed these tag values into 387 dimensions via PCA with varimax rotation.
 
 ### Anime
 
@@ -76,7 +76,7 @@ For predictions, I used the [scikit-learn](https://scikit-learn.org/stable/) Pyt
 
 ### Incorporating Prior Information
 
-To solve the cold start problem—the difficulty of providing accurate recommendations when a user has limited data—we can incorporate prior knowledge about what the coefficient vectors (which represent user preferences) typically look like.
+To solve the [cold start problem](https://en.wikipedia.org/wiki/Cold_start_(recommender_systems)) we can incorporate prior knowledge about what the coefficient vectors (which represent user preferences) typically look like.
 
 In a sense, ridge regression already does this: it assumes the coefficient vector follows a multivariate normal distribution where the means are zero, the features are independent, and all dimensions share the same standard deviation. However, we can improve upon this by using a generalization of ridge regression that allows our prior to be *any* multivariate normal distribution.
 
@@ -86,9 +86,9 @@ For each user with enough ratings (more than the dimensionality of the embedding
 
 1. Collect Regression Data
     1. Collect Embeddings and Ratings: Let $\mathbf{X} \in \mathbb{R}^{n \times p}$ be the matrix of embeddings for movies rated by user $u$, where $n$ is the number of rated movies and $p$ is the dimensionality of the embeddings
-    2. Normalize Ratings: Let $\mathbf{y} \in \mathbb{R}^{n}$ be the vector of user $u$’s ratings, normalized by subtracting the mean and dividing by the standard deviation.
+    2. Normalize Ratings: Let $\mathbf{y} \in \mathbb{R}^{n}$ be the vector of user $u$'s ratings, normalized by subtracting the mean and dividing by the standard deviation.
 2. Perform Ridge Regression
-    - We perform ridge regression to estimate user $u$’s rating response as a linear function of movie embeddings:
+    - We perform ridge regression to estimate user $u$'s rating response as a linear function of movie embeddings:
         - $\hat{\mathbf{\beta}} = \arg \min_{\mathbf{\beta}} \left( \| \mathbf{y} - \mathbf{X}\mathbf{\beta} \|^2 + \lambda \| \mathbf{\beta} \|^2 \right)$
     - The solution to the ridge regression coefficients is:
         - $\hat{\mathbf{\beta}} = (\mathbf{X}^\top \mathbf{X} + \lambda \mathbf{I})^{-1} \mathbf{X}^\top \mathbf{y}$
@@ -106,7 +106,7 @@ For each user with enough ratings (more than the dimensionality of the embedding
 
 - **Weighted Mean of Coefficients**: The weighted mean for each coefficient dimension $j$ is computed as:
     - $\mu_j = \frac{\sum_{i=1}^{m} w_{ij} \beta_{ij}}{\sum_{i=1}^{m} w_{ij}}$
-    - where $m$ is the number of users and $w_{ij} = \frac{1}{\text{Var}(\hat{\beta}_{ij})}$ for user $i$’s $j$-th coefficient
+    - where $m$ is the number of users and $w_{ij} = \frac{1}{\text{Var}(\hat{\beta}_{ij})}$ for user $i$'s $j$-th coefficient
 - **Weighted Variance and Standard Deviations**: The weighted variance for each coefficient is:
     - $\sigma_j^2 = \frac{\sum_{i=1}^{m} w_{ij} (\beta_{ij} - \mu_j)^2}{\sum_{i=1}^{m} w_{ij}}$
     - Weighted standard deviations are: $\sigma_j = \sqrt{\sigma_j^2}$.
@@ -119,7 +119,7 @@ For the movies dataset, my approach worked well. For example, the "Award-Winning
 
 For the anime dataset, my approach also performed well, though the results were less interesting. Aside from the first dimension—which corresponds to item biases (essentially how "good" an anime is) and had a positive prior mean—the other prior means were close to zero, as expected given the regularization applied to the item factors. The correlations were also near zero, which was unsurprising. The prior gives good recommendations, with top choices like [*Fullmetal Alchemist:Brotherhood*](https://myanimelist.net/anime/5114/Fullmetal_Alchemist__Brotherhood), [*Steins;Gate*](https://myanimelist.net/anime/9253/Steins_Gate), and [*Your Name*](https://myanimelist.net/anime/32281/Kimi_no_Na_wa).
 
-For the books dataset, however, my approach failed completely. All prior means were extremely close to zero—even the "Favorites" dimension, which I expected to be strongly positive, was slightly negative. The correlations were also a mess, with none of the expected patterns emerging. The prior gives odd recommendations, with top choices like [*Deception Point*](https://www.goodreads.com/book/show/976.Deception_Point), [*The Time Traveler's Wife*](https://www.goodreads.com/book/show/18619684-the-time-traveler-s-wife), and [*Requiem for the American Dream: The 10 Principles of Concentration of Wealth & Power*](https://www.goodreads.com/book/show/30629273-requiem-for-the-american-dream). I suspect this reflects a deeper issue with Goodreads’s rating system.
+For the books dataset, however, my approach failed completely. All prior means were extremely close to zero—even the "Favorites" dimension, which I expected to be strongly positive, was slightly negative. The correlations were also a mess, with none of the expected patterns emerging. The prior gives odd recommendations, with top choices like [*Deception Point*](https://www.goodreads.com/book/show/976.Deception_Point), [*The Time Traveler's Wife*](https://www.goodreads.com/book/show/18619684-the-time-traveler-s-wife), and [*Requiem for the American Dream: The 10 Principles of Concentration of Wealth & Power*](https://www.goodreads.com/book/show/30629273-requiem-for-the-american-dream). I suspect this reflects a deeper issue with Goodreads's rating system.
 
 [^1]: I measure expected uncertainty reduction by using the expected decrease in the chance of a draw before vs after the comparison.
 
