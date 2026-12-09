@@ -438,7 +438,7 @@ The item loadings in the correlated-task model look like this:
   <a href="/assets/images/livebench-factor-analysis/correlated_tasks_item_loadings.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/correlated_tasks_item_loadings.png" alt="Item loading distributions by task in the correlated-task model; points show posterior medians and vertical bars show 90% intervals, with zero-crossing intervals distinguished from positive intervals." loading="lazy"></a>
 </figure>
 
-Fourteen items have 90% loading intervals that include zero. That doesn't necessarily mean they're flawed, but it does warrant a closer look.
+Fourteen items have 90% loading intervals that include zero which warrants a closer look.
 
 <style>
   .loading-audit { margin: 1rem 0 1.5rem; border-top: 1px solid #d0d7de; border-bottom: 1px solid #d0d7de; }
@@ -553,7 +553,7 @@ This compares Epoch's ECI with posterior-mean factor scores from the selected hi
 
 Once again, benchmark item flags proved useful for finding problems. The task factors display a positive manifold, as expected. What's more notable is the lack of clear domain factors beyond the general factor. Human cognitive ability is well modeled by g, but not perfectly: someone may be better at spatial tasks, and someone else better at verbal tasks, than their levels of g would predict. They could have the same g, yet if you needed to navigate an unfamiliar city or write an essay, you might have a clear choice between them.
 
-That distinction is much less apparent for the AI models and tasks tested here. LiveBench divides its tasks into categories, but I find little evidence that these categories capture distinct abilities. It doesn't seem especially useful to say "use Model A for Coding and Model B for Language" when performance across those domains is so closely tied to general performance. Individual tasks can still differ: Plot Unscrambling and Typos, for example, are more closely related than the general factor alone predicts. But LCB Generation and Coding Completion do not show much extra association, despite both involving coding. The distinctions worth paying attention to seem to lie with particular tasks, not the broad category labels.
+That distinction is much less apparent for the AI models and tasks tested here. LiveBench divides its tasks into categories, but I find little evidence that these categories capture distinct abilities. It doesn't seem especially useful to say "use Model A for Coding and Model B for Language" when performance across those domains is so closely tied to general performance. Individual tasks can still differ: Plot Unscrambling and Typos, for example, are more closely related than the general factor alone predicts. But LCB Generation and Coding Completion do not show much extra association, despite both involving coding.
 
 ## Appendix
 
