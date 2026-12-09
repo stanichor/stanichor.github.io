@@ -8,7 +8,7 @@ redirect_from:
 category: measurement
 related:
   - /factor-scores/
-  - /benchmark-dif/
+  - /g20-cultures/
   - /livebench-factors/
 ---
 

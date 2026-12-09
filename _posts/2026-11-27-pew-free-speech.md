@@ -5,7 +5,7 @@ date: 2026-11-27
 permalink: /pew-free-speech/
 category: measurement
 related:
-  - /factor-scores/
+  - /g20-cultures/
   - /segregation/
   - /look-at-items/
 ---
