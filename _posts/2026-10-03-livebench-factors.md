@@ -91,7 +91,7 @@ where $d$ is the ordering distance and $n$ is the number of sentences.
 <details class="task-description" markdown="1">
 <summary><h3 id="typos">Typos (Category: Language)</h3></summary>
 
-The model receives text (usually based on a recent arXiv abstract) with synthetic spelling errors inserted. It must correct the misspellings while leaving everything else unchanged. That means it shouldn't rewrite the text, change punctuation, change US spelling to UK spelling or vice versa, or add stylistic "improvements". The scorer gives `1` if the ground-truth text appears anywhere in the output and `0` otherwise. So, despite the instruction to leave everything else unchanged, extra surrounding text does not cause a failure.
+The model receives text (usually based on a recent arXiv abstract) with synthetic spelling errors inserted. It must correct the misspellings while leaving everything else unchanged. That means it shouldn't rewrite the text, change punctuation, change US spelling to UK spelling or vice versa, or add stylistic "improvements". The scorer gives `1` if the ground truth text appears anywhere in the output and `0` otherwise. So, despite the instruction to leave everything else unchanged, extra surrounding text doesn't affect the score.
 
 </details>
 
