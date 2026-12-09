@@ -30,6 +30,72 @@ $$
 
 where $t$ is the elapsed time in weeks, $w$ determines the initial weight of each component, and the two parameters we're interested in are $\lambda$, the exponential decay rate, which describes how quickly transient attention dies down, and $k$, the power-law exponent, which describes how quickly sustained attention diminishes over longer periods of time.[^fitting-procedure]
 
+<link rel="stylesheet" href="{{ '/assets/css/movie-staying-power.css' | relative_url }}?v=4">
+
+<details class="movie-math" markdown="1">
+<summary>An Explanation of the Math</summary>
+<div class="movie-math-body" markdown="1">
+
+The equation is just the sum of two curves, one representing transient attention and the other representing sustained attention:
+
+$$
+S(t) =
+\underbrace{we^{-\lambda t}}_{\text{Transient attention}}
++
+\underbrace{(1-w)(1+t)^{-k}}_{\text{Sustained attention}}
+$$
+
+The main thing to understand is how exponential decay differs from power-law decay.
+
+With exponential decay, interest diminishes by some constant *proportion* every week. Suppose a movie loses half of the attention it's receiving every week. After one week, it'll have 50% of its initial attention, after two weeks 25%, after three weeks 12.5%, and so on. The larger $\lambda$ is, the greater the proportion of attention lost each week.
+
+With power-law decay, the proportion of attention lost each week decreases as time goes on. For example, if $k = 1$, it takes one week for attention to halve, another two weeks for it to halve again, another four weeks for it to halve again, and so on. The larger $k$ is, the more quickly attention diminishes.
+
+To make the difference more concrete, consider an exponential decay curve and a power-law decay curve that both lose half their initial value in the first week ($\lambda = \ln 2$ and $k = 1$, respectively).
+
+![Illustrative exponential and power-law decay over 15 weeks. Both retain 50% after one week; at week 15, the exponential retains about 0.003% and the power law retains 6.25%.]({{ '/assets/images/movie-staying-power/exponential_vs_power_law.png' | relative_url }})
+
+Despite the two curves having the same initial value and the same initial half-life, after 15 weeks the power-law curve retains 2,048 times as much of its initial value as the exponential curve.
+
+The intuition behind modeling attention as a sum of these two curves is that some proportion of the initial interest in a movie is attributable to the fact that it just came out, while the remainder is attributable to things that are more enduring. The parameter $w$ determines what proportion of the initial attention we attribute to the former, and $1-w$ determines what proportion we attribute to the latter.
+
+To get an intuition for how each of the three parameters affects the shape of the resulting curve, play around with the values of $w$, $\lambda$, and $k$ below.
+
+<div class="movie-decay-demo" data-decay-demo>
+  <p class="movie-demo-note" data-demo="status">Enable JavaScript to adjust the parameters.</p>
+  <div class="movie-demo-legend" aria-label="Show or hide curves">
+    <button type="button" data-demo-series="transient" aria-pressed="true" style="--demo-color: #216b94" hidden><i aria-hidden="true"></i>Transient</button>
+    <button type="button" data-demo-series="sustained" aria-pressed="true" style="--demo-color: #b85f25" hidden><i aria-hidden="true"></i>Sustained</button>
+    <button type="button" data-demo-series="total" aria-pressed="true" style="--demo-color: #168176" hidden><i aria-hidden="true"></i>Total interest</button>
+  </div>
+  <div class="movie-demo-chart" data-demo="chart"></div>
+  <div class="movie-demo-options">
+    <label for="decay-demo-weeks">Weeks shown <select id="decay-demo-weeks" data-demo="weeks" disabled><option value="13">13</option><option value="26">26</option><option value="52" selected>52</option><option value="104">104</option></select></label>
+    <button type="button" data-demo="reset" disabled>Reset</button>
+  </div>
+  <div class="movie-demo-controls">
+    <div class="movie-demo-control">
+      <label for="decay-demo-weight"><span>Initial proportion of transient attention (w)</span><output for="decay-demo-weight" data-demo="weight-value">30%</output></label>
+      <input id="decay-demo-weight" data-demo="weight" type="range" min="0" max="1" step="0.01" value="0.30" disabled>
+    </div>
+    <div class="movie-demo-control">
+      <label for="decay-demo-rate"><span>Exponential decay rate (λ)</span><output for="decay-demo-rate" data-demo="rate-value">1.45</output></label>
+      <input id="decay-demo-rate" data-demo="rate" type="range" min="0.01" max="2" step="0.01" value="1.45" disabled>
+    </div>
+    <div class="movie-demo-control">
+      <label for="decay-demo-exponent"><span>Power-law exponent (k)</span><output for="decay-demo-exponent" data-demo="exponent-value">0.80</output></label>
+      <input id="decay-demo-exponent" data-demo="exponent" type="range" min="0.05" max="2" step="0.01" value="0.80" disabled>
+    </div>
+  </div>
+  <p class="movie-demo-note">Illustrative values, not estimates for a particular movie.</p>
+</div>
+<script src="{{ '/assets/js/movie-decay-demo.js' | relative_url }}?v=1" defer></script>
+
+What's nice about this model is that it allows us to distinguish between two senses in which a movie might have staying power. A movie might be unusually successful at remaining a topic of conversation in the days following its release, yet be unremarkable in the extent to which people remember it a decade later (low $\lambda$, high $k$), or vice versa.
+
+</div>
+</details>
+
 When investigating the staying power of a movie, then, we might care about both of these parameters: how quickly the initial hype dies down and how quickly the movie fades from public consciousness. First, let's look at how $\lambda$ has changed over time.
 
 ![Exponential decay rate lambda by release year, with a fitted regression line and 90% confidence interval]({{ '/assets/images/movie-staying-power/lambda_by_year.png' | relative_url }})
@@ -76,7 +142,6 @@ On the other hand, if you're in it for the long haul, if you want to make a movi
 
 Select a movie to see its fitted curve and its exponential and power-law components, or compare it with another movie. You can also show the weekly data alongside the fit.
 
-<link rel="stylesheet" href="{{ '/assets/css/movie-staying-power.css' | relative_url }}?v=2">
 <div class="movie-explorer" data-movie-explorer data-src="{{ '/assets/data/movie-staying-power/catalog.json' | relative_url }}?v=2">
   <p class="movie-explorer-status" data-role="status" role="status">Enable JavaScript to select and compare movies.</p>
   <button type="button" data-role="retry" hidden>Try again</button>
@@ -102,6 +167,18 @@ Select a movie to see its fitted curve and its exponential and power-law compone
   </div>
 </div>
 <script src="{{ '/assets/js/movie-staying-power.js' | relative_url }}?v=2" defer></script>
+
+### Are Movies Losing Their Staying Power? 2: Electric Boogaloo
+
+After looking at many charts and numbers, I've come to suspect that sequels have higher-than-average $k$ values. That is, their sustained attention fades more quickly. But sequels are also released later than their originals (shockingly), and more recent movies tend to have higher $k$ values. Does that explain the difference? No.
+
+![Adjusted differences in transient and sustained attention decay between 25 originals and their first sequels, with regression summaries and 90% credible intervals.]({{ '/assets/images/movie-staying-power/original_sequel_pairs.png' | relative_url }})
+
+After adjusting for release year, peak interest, IMDb rating, and movie budget, sequels tend to have lower $\lambda$ values and higher $k$ values than their originals. If the original movie had median $\lambda$ and $k$ values, we'd expect its sequel to have a $\lambda$ value in the 24th percentile and a $k$ value in the 96th percentile. That corresponds to an increase in the half-life of transient attention from 1.7 weeks to 3.1 weeks. On the other hand, if both movies started off with equal amounts of sustained attention, after three months the sequel would have about half as much sustained attention remaining as the original. After a year, only a third as much.
+
+I can kind of see why studios like producing sequels so much. Presumably, sequels are more of an 'event': the buzz around them lasts longer, and I'd guess that this translates into ticket sales. Producing sequels is a relatively safe bet. But something is lost in the process. Sequels don't have the staying power of their originals, which is worrying given the trend towards producing more and more sequels.
+
+I worry that movie culture will be TikTok-ified. You can spend hours and hours on TikTok, and when someone asks you to recall any of the videos you watched, your mind is blank. I worry something similar will happen with movies. A movie will come out, we'll spend a few weeks talking about it, and then we'll forget about it. And we'll repeat the cycle. We'll spend more and more time talking about each movie when it comes out, but when someone asks us a decade later to recall a movie that we really enjoyed or that had an impact on us, our minds will be blank.
 
 [^memory]: Communicative memory, in the Assmanns' taxonomy, is memory grounded in lived experience and maintained through everyday social interactions, while cultural memory is preserved over longer periods through texts, rituals, monuments, and institutional practices. The correspondence between these two forms of memory and our two components of attention is a loose analogy. Communicative memory, as originally conceived, can span several generations, rather than merely the weeks or months we're concerned with here.
 
