@@ -6,7 +6,7 @@ permalink: /pew-free-speech/
 category: measurement
 related:
   - /g20-cultures/
-  - /segregation/
+  - /values-im/
   - /look-at-items/
 ---
 

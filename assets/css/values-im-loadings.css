@@ -1,0 +1,289 @@
+.markdown-body .values-im-figure img {
+  display: block;
+  margin-inline: auto;
+}
+
+.values-im-explorer {
+  --values-im-border: #d5dde3;
+  --values-im-accent: #405e72;
+  --values-im-muted: #4c6070;
+  margin: 1.75rem 0;
+  color: #202d36;
+}
+
+.values-im-explorer.values-im-enhanced {
+  display: grid;
+  grid-template-columns: 8.75rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.values-im-tabs {
+  position: relative;
+  z-index: 1;
+  padding-top: .75rem;
+}
+
+.values-im-tabs button {
+  display: block;
+  width: calc(100% - .4rem);
+  margin: 0 0 3px .4rem;
+  padding: .52rem .65rem;
+  border: 1px solid var(--values-im-border);
+  border-right: 0;
+  border-radius: .45rem 0 0 .45rem;
+  background: #edf2f5;
+  color: #405260;
+  font: inherit;
+  font-size: .84rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.values-im-tabs button:hover {
+  background: #e2ebf0;
+}
+
+.values-im-tabs button[aria-selected="true"] {
+  width: calc(100% + 1px);
+  margin-left: 0;
+  border-left: 3px solid var(--values-im-accent);
+  background: #fff;
+  color: #203c51;
+  font-weight: 650;
+}
+
+.values-im-tabs button:focus-visible,
+.values-im-residuals summary:focus-visible,
+.values-im-panel:focus-visible {
+  outline: 2px solid var(--values-im-accent);
+  outline-offset: -3px;
+}
+
+.values-im-panel {
+  padding: .9rem;
+  border: 1px solid var(--values-im-border);
+  border-radius: .5rem;
+  background: #fff;
+}
+
+.values-im-panel + .values-im-panel {
+  margin-top: 1rem;
+}
+
+.values-im-enhanced .values-im-panel {
+  margin-top: 0;
+}
+
+.values-im-enhanced .values-im-heading {
+  display: none;
+}
+
+.values-im-table-wrap {
+  overflow-x: auto;
+}
+
+.markdown-body .values-im-explorer .values-im-table {
+  display: table;
+  width: 100%;
+  min-width: 17.5rem;
+  margin: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: .85rem;
+  line-height: 1.4;
+}
+
+.markdown-body .values-im-explorer .values-im-table th,
+.markdown-body .values-im-explorer .values-im-table td {
+  padding: .52rem .6rem;
+  border: 1px solid var(--values-im-border);
+  overflow-wrap: anywhere;
+}
+
+.markdown-body .values-im-explorer .values-im-table thead th {
+  background: #edf2f5;
+  color: #304657;
+  font-size: .78rem;
+  font-weight: 650;
+  vertical-align: bottom;
+}
+
+.markdown-body .values-im-explorer .values-im-table tr {
+  background: #fff;
+}
+
+.markdown-body .values-im-explorer .values-im-table th:first-child {
+  text-align: left;
+}
+
+.markdown-body .values-im-explorer .values-im-table tbody th {
+  font-weight: 400;
+}
+
+.values-im-instrument {
+  display: inline-block;
+  margin-right: .2em;
+  color: var(--values-im-muted);
+  font-size: .72em;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.values-im-coefficient-heading {
+  width: 6.75rem;
+}
+
+.values-im-table--split .values-im-coefficient-heading {
+  width: 6rem;
+}
+
+.values-im-coefficient-heading.values-im-cross-heading {
+  width: 5.5rem;
+}
+
+.markdown-body .values-im-explorer .values-im-table .values-im-coefficient {
+  background: color-mix(in srgb, #20b72a var(--loading-weight), #fff);
+  text-align: center;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown-body .values-im-explorer .values-im-table .values-im-negative {
+  background: color-mix(in srgb, #e32b3c var(--loading-weight), #fff);
+}
+
+.markdown-body .values-im-explorer .values-im-table .values-im-fixed {
+  background: #e6eaee;
+  color: #4c6070;
+  font-weight: 400;
+}
+
+.values-im-residuals {
+  margin-top: .8rem;
+}
+
+.values-im-residuals summary {
+  padding: .55rem .65rem;
+  border: 1px solid var(--values-im-border);
+  border-radius: .35rem;
+  background: #f3f6f8;
+  color: #304657;
+  font-size: .85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.values-im-residuals[open] summary {
+  margin-bottom: .55rem;
+}
+
+.values-im-residual-table thead th:last-child {
+  width: 7rem;
+}
+
+.values-im-residual-number {
+  text-align: center;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.values-im-pair-item,
+.values-im-fixed-label {
+  display: block;
+}
+
+.values-im-pair-item + .values-im-pair-item {
+  margin-top: .22rem;
+}
+
+.values-im-fixed-label {
+  color: var(--values-im-muted);
+  font-size: .74rem;
+  font-weight: 400;
+}
+
+.values-im-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 42rem) {
+  .values-im-explorer.values-im-enhanced {
+    display: block;
+  }
+
+  .values-im-tabs:not([hidden]) {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+    overflow-x: auto;
+    padding-top: 0;
+    margin-bottom: -1px;
+  }
+
+  .values-im-tabs button,
+  .values-im-tabs button[aria-selected="true"] {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 2.65rem;
+    margin: 0;
+    border: 1px solid var(--values-im-border);
+    border-radius: .4rem .4rem 0 0;
+  }
+
+  .values-im-tabs button[aria-selected="true"] {
+    border-top: 3px solid var(--values-im-accent);
+    border-bottom-color: #fff;
+  }
+
+  .values-im-panel {
+    padding: .55rem;
+    border-top-left-radius: 0;
+  }
+
+  .markdown-body .values-im-explorer .values-im-table th,
+  .markdown-body .values-im-explorer .values-im-table td {
+    padding: .43rem .35rem;
+  }
+
+  .values-im-coefficient-heading,
+  .values-im-table--split .values-im-coefficient-heading,
+  .values-im-coefficient-heading.values-im-cross-heading {
+    width: 4.1rem;
+  }
+}
+
+.values-im-definition > button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: .15em;
+  cursor: help;
+}
+
+.values-im-definition > button:focus-visible {
+  outline: 2px solid #405e72;
+  outline-offset: 2px;
+}
+
+.values-im-tooltip {
+  position: fixed;
+  z-index: 10;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(18rem, calc(100vw - 24px));
+  padding: .5rem .65rem;
+  border: 1px solid #d5dde3;
+  border-radius: .3rem;
+  background: #fff;
+  color: #202d36;
+  font-size: .85rem;
+  line-height: 1.4;
+}

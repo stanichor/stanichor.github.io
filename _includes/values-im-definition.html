@@ -1,0 +1,1 @@
+{%- assign key = include.term | slugify -%}<span class="values-im-definition"><button type="button" aria-describedby="values-im-tooltip-{{ key }}">{{ include.term | escape }}</button><span id="values-im-tooltip-{{ key }}" role="tooltip" class="values-im-tooltip" hidden>{{ include.text | escape }}</span></span>

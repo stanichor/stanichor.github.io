@@ -1,0 +1,2299 @@
+{
+  "domains": [
+    {
+      "name": "Achievement",
+      "factors": [
+        "Achievement"
+      ],
+      "items": [
+        {
+          "instrument": "PVQ",
+          "text": "Getting ahead in life is important to him/her. He/She strives to do better than others.",
+          "loadings": [
+            {
+              "mean": 0.646201,
+              "label": ".65"
+            },
+            {
+              "mean": -0.170462,
+              "label": "−.17"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She thinks it is important to be ambitious. He/She wants to show how capable he/she is.",
+          "loadings": [
+            {
+              "mean": 0.629973,
+              "label": ".63"
+            },
+            {
+              "mean": -0.200293,
+              "label": "−.20"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "SUCCESSFUL (achieving goals)",
+          "loadings": [
+            {
+              "mean": 0.518376,
+              "label": ".52"
+            },
+            {
+              "mean": -0.107227,
+              "label": "−.11"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "Being very successful is important to him/her. He/She likes to impress other people.",
+          "loadings": [
+            {
+              "mean": 0.491545,
+              "label": ".49"
+            },
+            {
+              "mean": -0.387281,
+              "label": "−.39"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It's very important to him/her to show his/her abilities. He/She wants people to admire what he/she does.",
+          "loadings": [
+            {
+              "mean": 0.431988,
+              "label": ".43"
+            },
+            {
+              "mean": -0.265537,
+              "label": "−.27"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "AMBITIOUS (hard working, aspiring)",
+          "loadings": [
+            {
+              "mean": 0.418342,
+              "label": ".42"
+            },
+            {
+              "mean": -0.058325,
+              "label": "−.06"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "CAPABLE (competent, effective, efficient)",
+          "loadings": [
+            {
+              "mean": 0.398771,
+              "label": ".40"
+            },
+            {
+              "mean": 0.052487,
+              "label": ".05"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "INFLUENTIAL (having an impact on people and events)",
+          "loadings": [
+            {
+              "mean": 0.349671,
+              "label": ".35"
+            },
+            {
+              "mean": -0.199945,
+              "label": "−.20"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She thinks it is important to be ambitious. He/She wants to show how capable he/she is."
+            },
+            {
+              "instrument": "SVS",
+              "text": "AMBITIOUS (hard working, aspiring)"
+            }
+          ],
+          "estimate": ".47",
+          "interval": "[.37, .58]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It's very important to him/her to show his/her abilities. He/She wants people to admire what he/she does."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "Being very successful is important to him/her. He/She likes to impress other people."
+            }
+          ],
+          "estimate": ".33",
+          "interval": "[.23, .43]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "Getting ahead in life is important to him/her. He/She strives to do better than others."
+            },
+            {
+              "instrument": "BIDR",
+              "text": "There have been occasions when I have taken advantage of someone"
+            }
+          ],
+          "estimate": ".19",
+          "interval": "[.05, .32]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "INFLUENTIAL (having an impact on people and events)"
+            },
+            {
+              "instrument": "BIDR",
+              "text": "There have been occasions when I have taken advantage of someone"
+            }
+          ],
+          "estimate": ".14",
+          "interval": "[.02, .27]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/achievement-im/20261210T033632.547971Z/fit.npz"
+    },
+    {
+      "name": "Benevolence",
+      "factors": [
+        "Benevolence"
+      ],
+      "items": [
+        {
+          "instrument": "SVS",
+          "text": "LOYAL (faithful to my friends, group)",
+          "loadings": [
+            {
+              "mean": 0.591544,
+              "label": ".59"
+            },
+            {
+              "mean": 0.092905,
+              "label": ".09"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "HONEST (genuine, sincere)",
+          "loadings": [
+            {
+              "mean": 0.51222,
+              "label": ".51"
+            },
+            {
+              "mean": 0.277157,
+              "label": ".28"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "RESPONSIBLE (dependable, reliable)",
+          "loadings": [
+            {
+              "mean": 0.499697,
+              "label": ".50"
+            },
+            {
+              "mean": 0.109074,
+              "label": ".11"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to be loyal to his/her friends. He/She wants to devote himself/herself to people close to him/her.",
+          "loadings": [
+            {
+              "mean": 0.489404,
+              "label": ".49"
+            },
+            {
+              "mean": 0.257772,
+              "label": ".26"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to respond to the needs of others. He/She tries to support those he/she knows.",
+          "loadings": [
+            {
+              "mean": 0.338901,
+              "label": ".34"
+            },
+            {
+              "mean": 0.318421,
+              "label": ".32"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "HELPFUL (working for the welfare of others)",
+          "loadings": [
+            {
+              "mean": 0.317605,
+              "label": ".32"
+            },
+            {
+              "mean": 0.24708,
+              "label": ".25"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It's very important to him/her to help the people around him/her. He/She wants to care for other people.",
+          "loadings": [
+            {
+              "mean": 0.238452,
+              "label": ".24"
+            },
+            {
+              "mean": 0.347973,
+              "label": ".35"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "FORGIVING (willing to pardon others)",
+          "loadings": [
+            {
+              "mean": 0.14169,
+              "label": ".14"
+            },
+            {
+              "mean": 0.204627,
+              "label": ".20"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "Forgiving people who might have wronged him/her is important to him/her. He/She tries to see what is good in them and not to hold a grudge.",
+          "loadings": [
+            {
+              "mean": 0.083937,
+              "label": ".08"
+            },
+            {
+              "mean": 0.197142,
+              "label": ".20"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It's very important to him/her to help the people around him/her. He/She wants to care for other people."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to respond to the needs of others. He/She tries to support those he/she knows."
+            }
+          ],
+          "estimate": ".56",
+          "interval": "[.48, .64]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "Forgiving people who might have wronged him/her is important to him/her. He/She tries to see what is good in them and not to hold a grudge."
+            },
+            {
+              "instrument": "SVS",
+              "text": "FORGIVING (willing to pardon others)"
+            }
+          ],
+          "estimate": ".49",
+          "interval": "[.40, .58]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It's very important to him/her to help the people around him/her. He/She wants to care for other people."
+            },
+            {
+              "instrument": "SVS",
+              "text": "HELPFUL (working for the welfare of others)"
+            }
+          ],
+          "estimate": ".43",
+          "interval": "[.35, .52]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to respond to the needs of others. He/She tries to support those he/she knows."
+            },
+            {
+              "instrument": "SVS",
+              "text": "HELPFUL (working for the welfare of others)"
+            }
+          ],
+          "estimate": ".32",
+          "interval": "[.22, .41]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to be loyal to his/her friends. He/She wants to devote himself/herself to people close to him/her."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to respond to the needs of others. He/She tries to support those he/she knows."
+            }
+          ],
+          "estimate": ".18",
+          "interval": "[.08, .29]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to be loyal to his/her friends. He/She wants to devote himself/herself to people close to him/her."
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I have said something bad about a friend behind his or her back"
+            }
+          ],
+          "estimate": "−.13",
+          "interval": "[−.24, .00]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It's very important to him/her to help the people around him/her. He/She wants to care for other people."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to be loyal to his/her friends. He/She wants to devote himself/herself to people close to him/her."
+            }
+          ],
+          "estimate": ".12",
+          "interval": "[.01, .22]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/benevolence-im/20261210T033458.533575Z/fit.npz"
+    },
+    {
+      "name": "Conformity",
+      "factors": [
+        "Conformity"
+      ],
+      "items": [
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to be obedient. He/She believes he/she should always show respect to his/her parents and to older people.",
+          "loadings": [
+            {
+              "mean": 0.526515,
+              "label": ".53"
+            },
+            {
+              "mean": 0.283822,
+              "label": ".28"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her always to behave properly. He/She wants to avoid doing anything people would say is wrong.",
+          "loadings": [
+            {
+              "mean": 0.488924,
+              "label": ".49"
+            },
+            {
+              "mean": 0.063359,
+              "label": ".06"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to be polite to other people all the time. He/She tries never to disturb or irritate others.",
+          "loadings": [
+            {
+              "mean": 0.475265,
+              "label": ".48"
+            },
+            {
+              "mean": 0.213073,
+              "label": ".21"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "OBEDIENT (dutiful, meeting obligations)",
+          "loadings": [
+            {
+              "mean": 0.450292,
+              "label": ".45"
+            },
+            {
+              "mean": 0.066402,
+              "label": ".07"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "POLITENESS (courtesy, good manners)",
+          "loadings": [
+            {
+              "mean": 0.423135,
+              "label": ".42"
+            },
+            {
+              "mean": 0.241431,
+              "label": ".24"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "HONOURING OF PARENTS AND ELDERS (showing respect)",
+          "loadings": [
+            {
+              "mean": 0.412099,
+              "label": ".41"
+            },
+            {
+              "mean": 0.172898,
+              "label": ".17"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "SELF DISCIPLINE (self restraint, resistance to temptation)",
+          "loadings": [
+            {
+              "mean": 0.224954,
+              "label": ".22"
+            },
+            {
+              "mean": -0.057154,
+              "label": "−.06"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She believes that people should do what they're told. He/She thinks people should follow rules at all times, even when no-one is watching.",
+          "loadings": [
+            {
+              "mean": 0.169902,
+              "label": ".17"
+            },
+            {
+              "mean": 0.133221,
+              "label": ".13"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to be obedient. He/She believes he/she should always show respect to his/her parents and to older people."
+            },
+            {
+              "instrument": "SVS",
+              "text": "HONOURING OF PARENTS AND ELDERS (showing respect)"
+            }
+          ],
+          "estimate": ".42",
+          "interval": "[.31, .53]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She believes that people should do what they're told. He/She thinks people should follow rules at all times, even when no-one is watching."
+            },
+            {
+              "instrument": "SVS",
+              "text": "OBEDIENT (dutiful, meeting obligations)"
+            }
+          ],
+          "estimate": ".37",
+          "interval": "[.27, .48]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to be polite to other people all the time. He/She tries never to disturb or irritate others."
+            },
+            {
+              "instrument": "SVS",
+              "text": "POLITENESS (courtesy, good manners)"
+            }
+          ],
+          "estimate": ".26",
+          "interval": "[.14, .40]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She believes that people should do what they're told. He/She thinks people should follow rules at all times, even when no-one is watching."
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I always obey laws, even if I'm unlikely to get caught"
+            }
+          ],
+          "estimate": ".25",
+          "interval": "[.14, .37]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "OBEDIENT (dutiful, meeting obligations)"
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I always obey laws, even if I'm unlikely to get caught"
+            }
+          ],
+          "estimate": ".20",
+          "interval": "[.08, .32]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She believes that people should do what they're told. He/She thinks people should follow rules at all times, even when no-one is watching."
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I have never dropped litter on the street"
+            }
+          ],
+          "estimate": ".20",
+          "interval": "[.09, .30]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her always to behave properly. He/She wants to avoid doing anything people would say is wrong."
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I always obey laws, even if I'm unlikely to get caught"
+            }
+          ],
+          "estimate": ".19",
+          "interval": "[.07, .32]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She believes that people should do what they're told. He/She thinks people should follow rules at all times, even when no-one is watching."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her always to behave properly. He/She wants to avoid doing anything people would say is wrong."
+            }
+          ],
+          "estimate": ".17",
+          "interval": "[.06, .29]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to be obedient. He/She believes he/she should always show respect to his/her parents and to older people."
+            },
+            {
+              "instrument": "SVS",
+              "text": "OBEDIENT (dutiful, meeting obligations)"
+            }
+          ],
+          "estimate": ".14",
+          "interval": "[.04, .27]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/conformity-im/20261210T033458.529762Z/fit.npz"
+    },
+    {
+      "name": "Hedonism",
+      "factors": [
+        "Hedonism"
+      ],
+      "items": [
+        {
+          "instrument": "PVQ",
+          "text": "Enjoying life's pleasures is important to him/her. He/She likes to 'spoil' himself/herself.",
+          "loadings": [
+            {
+              "mean": 0.718296,
+              "label": ".72"
+            },
+            {
+              "mean": -0.257582,
+              "label": "−.26"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She really wants to enjoy life. Having a good time is very important to him/her.",
+          "loadings": [
+            {
+              "mean": 0.541494,
+              "label": ".54"
+            },
+            {
+              "mean": -0.335764,
+              "label": "−.34"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "ENJOYING LIFE (enjoying food, sex, leisure, etc)",
+          "loadings": [
+            {
+              "mean": 0.524986,
+              "label": ".52"
+            },
+            {
+              "mean": -0.275494,
+              "label": "−.28"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She seeks every chance he/she can to have fun. It is important to him/her to do things that give him/her pleasure.",
+          "loadings": [
+            {
+              "mean": 0.524959,
+              "label": ".52"
+            },
+            {
+              "mean": -0.175779,
+              "label": "−.18"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "PLEASURE (gratification of desires)",
+          "loadings": [
+            {
+              "mean": 0.49476,
+              "label": ".49"
+            },
+            {
+              "mean": -0.185566,
+              "label": "−.19"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "SELF-INDULGENT (doing pleasant things)",
+          "loadings": [
+            {
+              "mean": 0.416867,
+              "label": ".42"
+            },
+            {
+              "mean": -0.051572,
+              "label": "−.05"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She seeks every chance he/she can to have fun. It is important to him/her to do things that give him/her pleasure."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "He/She really wants to enjoy life. Having a good time is very important to him/her."
+            }
+          ],
+          "estimate": ".27",
+          "interval": "[.15, .38]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/hedonism-im/20261210T033638.295393Z/fit.npz"
+    },
+    {
+      "name": "Power",
+      "factors": [
+        "Dominance and leadership",
+        "Wealth and public image"
+      ],
+      "items": [
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to be rich. He/She wants to have a lot of money and expensive things.",
+          "loadings": [
+            null,
+            {
+              "mean": 0.731969,
+              "label": ".73"
+            },
+            {
+              "mean": -0.248403,
+              "label": "−.25"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to be in charge and tell others what to do. He/She wants people to do what he/she says.",
+          "loadings": [
+            {
+              "mean": 0.686301,
+              "label": ".69"
+            },
+            null,
+            {
+              "mean": -0.235292,
+              "label": "−.24"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She always wants to be the one who makes the decisions. He/She likes to be the leader.",
+          "loadings": [
+            {
+              "mean": 0.62105,
+              "label": ".62"
+            },
+            null,
+            {
+              "mean": -0.17546,
+              "label": "−.18"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "WEALTH (material possessions, money)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.601622,
+              "label": ".60"
+            },
+            {
+              "mean": -0.199518,
+              "label": "−.20"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "AUTHORITY (the right to lead or command)",
+          "loadings": [
+            {
+              "mean": 0.413031,
+              "label": ".41"
+            },
+            {
+              "mean": 0.241878,
+              "label": ".24"
+            },
+            {
+              "mean": -0.210242,
+              "label": "−.21"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "SOCIAL POWER (control over others, dominance)",
+          "loadings": [
+            {
+              "mean": 0.310051,
+              "label": ".31"
+            },
+            {
+              "mean": 0.227523,
+              "label": ".23"
+            },
+            {
+              "mean": -0.325829,
+              "label": "−.33"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "PRESERVING MY PUBLIC IMAGE (protecting my “face”)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.123221,
+              "label": ".12"
+            },
+            {
+              "mean": -0.169147,
+              "label": "−.17"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "OBSERVING SOCIAL NORMS (to maintain face)",
+          "loadings": [
+            null,
+            null,
+            {
+              "mean": 0.282056,
+              "label": ".28"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "OBSERVING SOCIAL NORMS (to maintain face)"
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I always obey laws, even if I'm unlikely to get caught"
+            }
+          ],
+          "estimate": ".25",
+          "interval": "[.14, .37]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to be in charge and tell others what to do. He/She wants people to do what he/she says."
+            },
+            {
+              "instrument": "BIDR",
+              "text": "There have been occasions when I have taken advantage of someone"
+            }
+          ],
+          "estimate": ".24",
+          "interval": "[.10, .37]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "SOCIAL POWER (control over others, dominance)"
+            },
+            {
+              "instrument": "BIDR",
+              "text": "There have been occasions when I have taken advantage of someone"
+            }
+          ],
+          "estimate": ".16",
+          "interval": "[.04, .28]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "PRESERVING MY PUBLIC IMAGE (protecting my “face”)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "OBSERVING SOCIAL NORMS (to maintain face)"
+            }
+          ],
+          "estimate": ".14",
+          "interval": "[.03, .26]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/power-im/20261210T033627.716389Z/fit.npz"
+    },
+    {
+      "name": "Security",
+      "factors": [
+        "Safety and social order",
+        "Cleanliness and family security"
+      ],
+      "items": [
+        {
+          "instrument": "PVQ",
+          "text": "It is very important to him/her that his/her country be safe from threats from within and without. He/She is concerned that social order be protected.",
+          "loadings": [
+            {
+              "mean": 0.714615,
+              "label": ".71"
+            },
+            null,
+            {
+              "mean": 0.057044,
+              "label": ".06"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "NATIONAL SECURITY (protection of my nation from enemies)",
+          "loadings": [
+            {
+              "mean": 0.630049,
+              "label": ".63"
+            },
+            null,
+            {
+              "mean": 0.069872,
+              "label": ".07"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "Having a stable government is important to him/her. He/She is concerned that the social order be protected.",
+          "loadings": [
+            {
+              "mean": 0.581458,
+              "label": ".58"
+            },
+            null,
+            {
+              "mean": 0.101735,
+              "label": ".10"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "FAMILY SECURITY (safety for loved ones)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.473599,
+              "label": ".47"
+            },
+            {
+              "mean": 0.056877,
+              "label": ".06"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "SOCIAL ORDER (stability of society)",
+          "loadings": [
+            {
+              "mean": 0.417704,
+              "label": ".42"
+            },
+            null,
+            {
+              "mean": 0.050115,
+              "label": ".05"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to live in secure surroundings. He/She avoids anything that might endanger his/her safety.",
+          "loadings": [
+            {
+              "mean": 0.349231,
+              "label": ".35"
+            },
+            null,
+            {
+              "mean": 0.032449,
+              "label": ".03"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "CLEAN (neat, tidy)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.345749,
+              "label": ".35"
+            },
+            {
+              "mean": 0.068461,
+              "label": ".07"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her that things be organized and clean. He/She doesn't want things to be a mess.",
+          "loadings": [
+            null,
+            {
+              "mean": 0.292426,
+              "label": ".29"
+            },
+            {
+              "mean": 0.071541,
+              "label": ".07"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She tries hard to avoid getting sick. Staying healthy is very important to him/her.",
+          "loadings": [
+            {
+              "mean": 0.22602,
+              "label": ".23"
+            },
+            null,
+            {
+              "mean": 0.081222,
+              "label": ".08"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "RECIPROCATION OF FAVOURS (avoidance of indebtedness)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.215865,
+              "label": ".22"
+            },
+            {
+              "mean": 0.007405,
+              "label": ".01"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her that things be organized and clean. He/She doesn't want things to be a mess."
+            },
+            {
+              "instrument": "SVS",
+              "text": "CLEAN (neat, tidy)"
+            }
+          ],
+          "estimate": ".35",
+          "interval": "[.23, .46]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to live in secure surroundings. He/She avoids anything that might endanger his/her safety."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "It is very important to him/her that his/her country be safe from threats from within and without. He/She is concerned that social order be protected."
+            }
+          ],
+          "estimate": ".23",
+          "interval": "[.08, .36]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/security-im/20261210T033617.244301Z/fit.npz"
+    },
+    {
+      "name": "Self-Direction",
+      "factors": [
+        "Independence and choice",
+        "Creativity and curiosity"
+      ],
+      "items": [
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to be independent. He/She likes to rely on himself/herself.",
+          "loadings": [
+            {
+              "mean": 0.708546,
+              "label": ".71"
+            },
+            null,
+            {
+              "mean": 0.075179,
+              "label": ".08"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She thinks it's important to be interested in things. He/She likes to be curious and to try to understand all sorts of things.",
+          "loadings": [
+            null,
+            {
+              "mean": 0.635685,
+              "label": ".64"
+            },
+            {
+              "mean": -0.037888,
+              "label": "−.04"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "INDEPENDENT (self reliant, self sufficient)",
+          "loadings": [
+            {
+              "mean": 0.630237,
+              "label": ".63"
+            },
+            null,
+            {
+              "mean": 0.074323,
+              "label": ".07"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "CURIOUS (interested in everything, exploring)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.552698,
+              "label": ".55"
+            },
+            {
+              "mean": 0.07802,
+              "label": ".08"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to make his/her own decisions about what he/she does. He/She likes to be free to plan and to choose his/her activities for himself/herself.",
+          "loadings": [
+            {
+              "mean": 0.394821,
+              "label": ".39"
+            },
+            null,
+            {
+              "mean": -0.028809,
+              "label": "−.03"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "FREEDOM (freedom of action and thought)",
+          "loadings": [
+            {
+              "mean": 0.388107,
+              "label": ".39"
+            },
+            null,
+            {
+              "mean": 0.025272,
+              "label": ".03"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "CREATIVITY (uniqueness, imagination)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.363706,
+              "label": ".36"
+            },
+            {
+              "mean": 0.032515,
+              "label": ".03"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "Thinking up new ideas and being creative is important to him/her. He/She likes to do things in his/her own original way.",
+          "loadings": [
+            null,
+            {
+              "mean": 0.251758,
+              "label": ".25"
+            },
+            {
+              "mean": -0.010042,
+              "label": "−.01"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "CHOOSING OWN GOALS (selecting own purposes)",
+          "loadings": [
+            {
+              "mean": 0.211774,
+              "label": ".21"
+            },
+            {
+              "mean": 0.147306,
+              "label": ".15"
+            },
+            {
+              "mean": -0.002095,
+              "label": ".00"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "Thinking up new ideas and being creative is important to him/her. He/She likes to do things in his/her own original way."
+            },
+            {
+              "instrument": "SVS",
+              "text": "CREATIVITY (uniqueness, imagination)"
+            }
+          ],
+          "estimate": ".34",
+          "interval": "[.22, .44]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "Thinking up new ideas and being creative is important to him/her. He/She likes to do things in his/her own original way."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "He/She thinks it's important to be interested in things. He/She likes to be curious and to try to understand all sorts of things."
+            }
+          ],
+          "estimate": ".15",
+          "interval": "[.02, .28]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to make his/her own decisions about what he/she does. He/She likes to be free to plan and to choose his/her activities for himself/herself."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to be independent. He/She likes to rely on himself/herself."
+            }
+          ],
+          "estimate": ".06",
+          "interval": "[−.08, .22]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/self-direction-im/20261210T033749.995551Z/fit.npz"
+    },
+    {
+      "name": "Spirituality",
+      "factors": [
+        "Spirituality"
+      ],
+      "items": [
+        {
+          "instrument": "SVS",
+          "text": "SELF RESPECT (belief in one's own worth)",
+          "loadings": [
+            {
+              "mean": 0.489396,
+              "label": ".49"
+            },
+            {
+              "mean": -0.021515,
+              "label": "−.02"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "MEANING IN LIFE (a purpose in life)",
+          "loadings": [
+            {
+              "mean": 0.395306,
+              "label": ".40"
+            },
+            {
+              "mean": 0.10065,
+              "label": ".10"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "TRUE FRIENDSHIP (close, supportive friends)",
+          "loadings": [
+            {
+              "mean": 0.39325,
+              "label": ".39"
+            },
+            {
+              "mean": -0.005636,
+              "label": "−.01"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "PRIVACY (the right to have a private sphere)",
+          "loadings": [
+            {
+              "mean": 0.38145,
+              "label": ".38"
+            },
+            {
+              "mean": 0.126572,
+              "label": ".13"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "HEALTHY (not being sick physically or mentally)",
+          "loadings": [
+            {
+              "mean": 0.370953,
+              "label": ".37"
+            },
+            {
+              "mean": 0.072507,
+              "label": ".07"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "INTELLIGENT (logical, thinking)",
+          "loadings": [
+            {
+              "mean": 0.364258,
+              "label": ".36"
+            },
+            {
+              "mean": 0.053858,
+              "label": ".05"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "SOCIAL RECOGNITION (respect, approval by others)",
+          "loadings": [
+            {
+              "mean": 0.283927,
+              "label": ".28"
+            },
+            {
+              "mean": -0.005184,
+              "label": "−.01"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "INNER HARMONY (at peace with myself)",
+          "loadings": [
+            {
+              "mean": 0.242682,
+              "label": ".24"
+            },
+            {
+              "mean": -0.007824,
+              "label": "−.01"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "MATURE LOVE (deep emotional & spiritual intimacy)",
+          "loadings": [
+            {
+              "mean": 0.234116,
+              "label": ".23"
+            },
+            {
+              "mean": 0.043217,
+              "label": ".04"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "SENSE OF BELONGING (feeling that others care about me)",
+          "loadings": [
+            {
+              "mean": 0.135818,
+              "label": ".14"
+            },
+            {
+              "mean": -0.076715,
+              "label": "−.08"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "A SPIRITUAL LIFE (emphasis on spiritual not material matters)",
+          "loadings": [
+            {
+              "mean": 0.035539,
+              "label": ".04"
+            },
+            {
+              "mean": 0.087599,
+              "label": ".09"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "SENSE OF BELONGING (feeling that others care about me)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "SOCIAL RECOGNITION (respect, approval by others)"
+            }
+          ],
+          "estimate": ".22",
+          "interval": "[.11, .33]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "A SPIRITUAL LIFE (emphasis on spiritual not material matters)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "MATURE LOVE (deep emotional & spiritual intimacy)"
+            }
+          ],
+          "estimate": ".21",
+          "interval": "[.10, .32]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "INNER HARMONY (at peace with myself)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "SELF RESPECT (belief in one's own worth)"
+            }
+          ],
+          "estimate": ".20",
+          "interval": "[.07, .31]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "SENSE OF BELONGING (feeling that others care about me)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "TRUE FRIENDSHIP (close, supportive friends)"
+            }
+          ],
+          "estimate": ".14",
+          "interval": "[.03, .27]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "A SPIRITUAL LIFE (emphasis on spiritual not material matters)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "MEANING IN LIFE (a purpose in life)"
+            }
+          ],
+          "estimate": ".13",
+          "interval": "[.01, .24]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "INNER HARMONY (at peace with myself)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "A SPIRITUAL LIFE (emphasis on spiritual not material matters)"
+            }
+          ],
+          "estimate": ".07",
+          "interval": "[−.04, .18]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/spirituality-im/20261210T033755.963790Z/fit.npz"
+    },
+    {
+      "name": "Stimulation",
+      "factors": [
+        "Stimulation"
+      ],
+      "items": [
+        {
+          "instrument": "PVQ",
+          "text": "He/She likes to take risks. He/She is always looking for adventures.",
+          "loadings": [
+            {
+              "mean": 0.659511,
+              "label": ".66"
+            },
+            {
+              "mean": -0.137581,
+              "label": "−.14"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She thinks it is important to do lots of different things in life. He/She always looks for new things to try.",
+          "loadings": [
+            {
+              "mean": 0.602555,
+              "label": ".60"
+            },
+            {
+              "mean": -0.050948,
+              "label": "−.05"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "DARING (seeking adventure, risk)",
+          "loadings": [
+            {
+              "mean": 0.543198,
+              "label": ".54"
+            },
+            {
+              "mean": -0.197939,
+              "label": "−.20"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She likes surprises. It is important to him/her to have an exciting life.",
+          "loadings": [
+            {
+              "mean": 0.540252,
+              "label": ".54"
+            },
+            {
+              "mean": 0.020365,
+              "label": ".02"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "AN EXCITING LIFE (stimulating experiences)",
+          "loadings": [
+            {
+              "mean": 0.517515,
+              "label": ".52"
+            },
+            {
+              "mean": -0.181018,
+              "label": "−.18"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "A VARIED LIFE (filled with challenge, novelty and change)",
+          "loadings": [
+            {
+              "mean": 0.508537,
+              "label": ".51"
+            },
+            {
+              "mean": -0.073958,
+              "label": "−.07"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She likes to take risks. He/She is always looking for adventures."
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I always obey laws, even if I'm unlikely to get caught"
+            }
+          ],
+          "estimate": "−.20",
+          "interval": "[−.32, −.07]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "DARING (seeking adventure, risk)"
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I always obey laws, even if I'm unlikely to get caught"
+            }
+          ],
+          "estimate": "−.16",
+          "interval": "[−.28, −.03]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She thinks it is important to do lots of different things in life. He/She always looks for new things to try."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "He/She likes to take risks. He/She is always looking for adventures."
+            }
+          ],
+          "estimate": ".12",
+          "interval": "[−.01, .26]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/stimulation-im/20261210T033730.910184Z/fit.npz"
+    },
+    {
+      "name": "Tradition",
+      "factors": [
+        "Religious devotion and customs",
+        "Humility and contentment"
+      ],
+      "items": [
+        {
+          "instrument": "SVS",
+          "text": "HUMBLE (modest, self effacing)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.595787,
+              "label": ".60"
+            },
+            {
+              "mean": 0.200811,
+              "label": ".20"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "Religious belief is important to him/her. He/She tries hard to do what his/her religion requires.",
+          "loadings": [
+            {
+              "mean": 0.59309,
+              "label": ".59"
+            },
+            null,
+            {
+              "mean": 0.213353,
+              "label": ".21"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "DEVOUT (holding to religious faith & belief)",
+          "loadings": [
+            {
+              "mean": 0.587832,
+              "label": ".59"
+            },
+            null,
+            {
+              "mean": 0.115512,
+              "label": ".12"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to be humble and modest. He/She tries not to draw attention to himself/herself.",
+          "loadings": [
+            null,
+            {
+              "mean": 0.586986,
+              "label": ".59"
+            },
+            {
+              "mean": 0.220093,
+              "label": ".22"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "RESPECT FOR TRADITION (preservation of time honoured customs)",
+          "loadings": [
+            {
+              "mean": 0.55017,
+              "label": ".55"
+            },
+            null,
+            {
+              "mean": 0.095051,
+              "label": ".10"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She believes it is best to do things in traditional ways. It is important to him/her to follow the customs he/she has learned.",
+          "loadings": [
+            {
+              "mean": 0.493118,
+              "label": ".49"
+            },
+            null,
+            {
+              "mean": 0.124991,
+              "label": ".12"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She thinks it's important not to ask for more than what you have. He/She believes that people should be satisfied with what they have.",
+          "loadings": [
+            {
+              "mean": 0.149051,
+              "label": ".15"
+            },
+            {
+              "mean": 0.132358,
+              "label": ".13"
+            },
+            {
+              "mean": 0.199199,
+              "label": ".20"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "MODERATE (avoiding extremes of feeling & action)",
+          "loadings": [
+            null,
+            null,
+            {
+              "mean": -0.022568,
+              "label": "−.02"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "ACCEPTING MY PORTION IN LIFE (submitting to life's circumstances)",
+          "loadings": [
+            null,
+            null,
+            {
+              "mean": 0.07533,
+              "label": ".08"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "Religious belief is important to him/her. He/She tries hard to do what his/her religion requires."
+            },
+            {
+              "instrument": "SVS",
+              "text": "DEVOUT (holding to religious faith & belief)"
+            }
+          ],
+          "estimate": ".59",
+          "interval": "[.51, .68]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "RESPECT FOR TRADITION (preservation of time honoured customs)"
+            },
+            {
+              "instrument": "PVQ",
+              "text": "He/She believes it is best to do things in traditional ways. It is important to him/her to follow the customs he/she has learned."
+            }
+          ],
+          "estimate": ".35",
+          "interval": "[.24, .49]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "MODERATE (avoiding extremes of feeling & action)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "ACCEPTING MY PORTION IN LIFE (submitting to life's circumstances)"
+            }
+          ],
+          "estimate": ".14",
+          "interval": "[.01, .25]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "HUMBLE (modest, self effacing)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "DEVOUT (holding to religious faith & belief)"
+            }
+          ],
+          "estimate": ".00",
+          "interval": "[−.15, .17]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/tradition-im/20261210T033458.576014Z/fit.npz"
+    },
+    {
+      "name": "Universalism",
+      "factors": [
+        "Nature and beauty",
+        "Equality and social concern"
+      ],
+      "items": [
+        {
+          "instrument": "PVQ",
+          "text": "He/She strongly believes that people should care for nature. Looking after the environment is important to him/her.",
+          "loadings": [
+            {
+              "mean": 0.794456,
+              "label": ".79"
+            },
+            null,
+            {
+              "mean": 0.083363,
+              "label": ".08"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to adapt to nature and to fit into it. He/She believes that people should not change nature.",
+          "loadings": [
+            {
+              "mean": 0.715542,
+              "label": ".72"
+            },
+            null,
+            {
+              "mean": -0.042414,
+              "label": "−.04"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "PROTECTING THE ENVIRONMENT (preserving nature)",
+          "loadings": [
+            {
+              "mean": 0.69056,
+              "label": ".69"
+            },
+            null,
+            {
+              "mean": 0.003952,
+              "label": ".00"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She wants everyone to be treated justly, even people he/she doesn't know. It is important to him/her to protect the weak in society.",
+          "loadings": [
+            null,
+            {
+              "mean": 0.552981,
+              "label": ".55"
+            },
+            {
+              "mean": 0.333328,
+              "label": ".33"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "UNITY WITH NATURE (fitting into nature)",
+          "loadings": [
+            {
+              "mean": 0.533441,
+              "label": ".53"
+            },
+            null,
+            {
+              "mean": -0.00691,
+              "label": "−.01"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She believes all the worlds' people should live in harmony. Promoting peace among all groups in the world is important to him/her.",
+          "loadings": [
+            {
+              "mean": 0.322996,
+              "label": ".32"
+            },
+            {
+              "mean": 0.493151,
+              "label": ".49"
+            },
+            {
+              "mean": 0.17384,
+              "label": ".17"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "He/She thinks it is important that every person in the world be treated equally. He/She wants justice for everybody, even for people he/she doesn't know.",
+          "loadings": [
+            null,
+            {
+              "mean": 0.455911,
+              "label": ".46"
+            },
+            {
+              "mean": 0.26546,
+              "label": ".27"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "BROADMINDED (tolerant of different ideas and beliefs)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.454025,
+              "label": ".45"
+            },
+            {
+              "mean": 0.002973,
+              "label": ".00"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "A WORLD OF BEAUTY (beauty of nature and the arts)",
+          "loadings": [
+            {
+              "mean": 0.38069,
+              "label": ".38"
+            },
+            null,
+            {
+              "mean": -0.040603,
+              "label": "−.04"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "EQUALITY (equal opportunity for all)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.364211,
+              "label": ".36"
+            },
+            {
+              "mean": 0.157238,
+              "label": ".16"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "SOCIAL JUSTICE (correcting injustice, care for the weak)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.362191,
+              "label": ".36"
+            },
+            {
+              "mean": 0.071479,
+              "label": ".07"
+            }
+          ]
+        },
+        {
+          "instrument": "PVQ",
+          "text": "It is important to him/her to listen to people who are different from him/her. Even when he/she disagrees with them, he/she still wants to understand them.",
+          "loadings": [
+            null,
+            {
+              "mean": 0.23939,
+              "label": ".24"
+            },
+            {
+              "mean": 0.156599,
+              "label": ".16"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "A WORLD AT PEACE (free of war and conflict)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.230757,
+              "label": ".23"
+            },
+            {
+              "mean": 0.196397,
+              "label": ".20"
+            }
+          ]
+        },
+        {
+          "instrument": "SVS",
+          "text": "WISDOM (a mature understanding of life)",
+          "loadings": [
+            null,
+            {
+              "mean": 0.13177,
+              "label": ".13"
+            },
+            {
+              "mean": 0.115765,
+              "label": ".12"
+            }
+          ]
+        }
+      ],
+      "residuals": [
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She strongly believes that people should care for nature. Looking after the environment is important to him/her."
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I have never dropped litter on the street"
+            }
+          ],
+          "estimate": ".50",
+          "interval": "[.40, .62]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She thinks it is important that every person in the world be treated equally. He/She wants justice for everybody, even for people he/she doesn't know."
+            },
+            {
+              "instrument": "SVS",
+              "text": "EQUALITY (equal opportunity for all)"
+            }
+          ],
+          "estimate": ".39",
+          "interval": "[.29, .49]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "PROTECTING THE ENVIRONMENT (preserving nature)"
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I have never dropped litter on the street"
+            }
+          ],
+          "estimate": ".37",
+          "interval": "[.24, .49]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She believes all the worlds' people should live in harmony. Promoting peace among all groups in the world is important to him/her."
+            },
+            {
+              "instrument": "SVS",
+              "text": "A WORLD AT PEACE (free of war and conflict)"
+            }
+          ],
+          "estimate": ".32",
+          "interval": "[.18, .44]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to adapt to nature and to fit into it. He/She believes that people should not change nature."
+            },
+            {
+              "instrument": "BIDR",
+              "text": "I have never dropped litter on the street"
+            }
+          ],
+          "estimate": ".31",
+          "interval": "[.20, .43]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "WISDOM (a mature understanding of life)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "A WORLD OF BEAUTY (beauty of nature and the arts)"
+            }
+          ],
+          "estimate": ".31",
+          "interval": "[.20, .41]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "SVS",
+              "text": "SOCIAL JUSTICE (correcting injustice, care for the weak)"
+            },
+            {
+              "instrument": "SVS",
+              "text": "PROTECTING THE ENVIRONMENT (preserving nature)"
+            }
+          ],
+          "estimate": ".24",
+          "interval": "[.10, .37]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "It is important to him/her to listen to people who are different from him/her. Even when he/she disagrees with them, he/she still wants to understand them."
+            },
+            {
+              "instrument": "SVS",
+              "text": "BROADMINDED (tolerant of different ideas and beliefs)"
+            }
+          ],
+          "estimate": ".22",
+          "interval": "[.10, .35]"
+        },
+        {
+          "items": [
+            {
+              "instrument": "PVQ",
+              "text": "He/She thinks it is important that every person in the world be treated equally. He/She wants justice for everybody, even for people he/she doesn't know."
+            },
+            {
+              "instrument": "PVQ",
+              "text": "He/She wants everyone to be treated justly, even people he/she doesn't know. It is important to him/her to protect the weak in society."
+            }
+          ],
+          "estimate": ".12",
+          "interval": "[.00, .25]"
+        }
+      ],
+      "source": "results/im-cfa-ordered-probit/universalism-im/20261210T033458.585790Z/fit.npz"
+    }
+  ],
+  "fixed_residual": {
+    "items": [
+      {
+        "instrument": "BIDR",
+        "text": "There have been occasions when I have taken advantage of someone"
+      },
+      {
+        "instrument": "BIDR",
+        "text": "I have said something bad about a friend behind his or her back"
+      }
+    ],
+    "estimate": ".21"
+  }
+}

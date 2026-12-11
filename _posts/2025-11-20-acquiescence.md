@@ -5,7 +5,7 @@ date: 2025-11-20
 permalink: /acquiescence/
 category: measurement
 related:
-  - /schwartz-values/
+  - /values-im/
   - /attraction-to-women/
   - /attraction-to-men/
 ---

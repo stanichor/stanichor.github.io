@@ -1,0 +1,80 @@
+<link rel="stylesheet" href="{{ '/assets/css/values-im-loadings.css' | relative_url }}">
+
+{% assign loadings = site.data.values_im_loadings %}
+<div class="values-im-explorer" data-values-im-explorer>
+  <div class="values-im-tabs" role="tablist" aria-label="Schwartz values" aria-orientation="vertical" hidden>
+    {% for domain in loadings.domains %}
+    {% assign key = domain.name | slugify %}
+    <button type="button" id="values-im-tab-{{ key }}" role="tab" aria-controls="values-im-{{ key }}" aria-selected="false" tabindex="-1">{{ domain.name }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="values-im-panels">
+    {% for domain in loadings.domains %}
+    {% assign key = domain.name | slugify %}
+    <section class="values-im-panel" id="values-im-{{ key }}" aria-labelledby="values-im-heading-{{ key }}">
+      <h3 id="values-im-heading-{{ key }}" class="values-im-heading">{{ domain.name }}</h3>
+      <div class="values-im-table-wrap">
+        <table class="values-im-table{% if domain.factors.size > 1 %} values-im-table--split{% endif %}" aria-label="{{ domain.name }} item loadings">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              {% for factor in domain.factors %}
+              <th scope="col" class="values-im-coefficient-heading">{{ factor }}</th>
+              {% endfor %}
+              <th scope="col" class="values-im-coefficient-heading values-im-cross-heading">IM cross-loading</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in domain.items %}
+            <tr>
+              <th scope="row"><span class="values-im-instrument">{{ item.instrument }}</span> {{ item.text | escape }}</th>
+              {% for loading in item.loadings %}
+              {% if loading %}
+                {% assign weight = loading.mean | abs | times: 100 %}
+              <td class="values-im-coefficient {% if loading.mean < 0 %}values-im-negative{% endif %}" style="--loading-weight: {{ weight }}%">{{ loading.label }}</td>
+              {% else %}
+              <td class="values-im-coefficient values-im-fixed" title="Fixed at zero"><span aria-hidden="true">—</span><span class="values-im-sr-only">Fixed at zero</span></td>
+              {% endif %}
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <details class="values-im-residuals">
+        <summary>Residual correlations</summary>
+        <div class="values-im-table-wrap">
+          <table class="values-im-table values-im-residual-table" aria-label="{{ domain.name }} residual correlations">
+            <thead>
+              <tr>
+                <th scope="col">Item pair</th>
+                <th scope="col">Correlation</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% assign residuals = domain.residuals | push: loadings.fixed_residual %}
+              {% for pair in residuals %}
+              <tr>
+                <th scope="row">
+                  {% for item in pair.items %}
+                  <span class="values-im-pair-item"><span class="values-im-instrument">{{ item.instrument }}</span> {{ item.text | escape }}</span>
+                  {% endfor %}
+                </th>
+                <td class="values-im-residual-number">
+                  {{ pair.estimate }}
+                  {% if forloop.last %}<span class="values-im-fixed-label">Fixed in each fit</span>{% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    {% endfor %}
+  </div>
+</div>
+
+<script src="{{ '/assets/js/values-im-loadings.js' | relative_url }}" defer></script>

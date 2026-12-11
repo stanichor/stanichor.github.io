@@ -7,7 +7,7 @@ redirect_from:
   - /tpt/
 category: measurement
 related:
-  - /schwartz-values/
+  - /values-im/
   - /tailcalled-gender/
   - /look-at-items/
 ---
