@@ -5,6 +5,9 @@ date: 2026-10-21
 permalink: /anime-preferences/
 category: media-taste
 related:
+  - /movie-preferences/
+  - /anime-quality/
+  - /simple-recsys/
 ---
 
 I'm on a roll, so now we're going to look at the structure of anime preferences: how people differ in the anime genres they like and dislike.

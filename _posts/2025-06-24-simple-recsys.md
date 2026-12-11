@@ -6,7 +6,7 @@ permalink: /simple-recsys/
 category: media-taste
 related:
   - /predicting-movie-ratings/
-  - /anime-quality/
+  - /anime-preferences/
   - /movie-preferences/
 ---
 

@@ -7,7 +7,7 @@ category: media-taste
 related:
   - /simple-recsys/
   - /predicting-movie-ratings/
-  - /factor-scores/
+  - /anime-preferences/
 ---
 
 We're going to look at the structure of movie preferences: how people vary in which characteristics of movies they like and dislike.
