@@ -160,7 +160,7 @@ Is there a correlation between average discrimination changes and average diffic
   <div class="benchmark-dif-heading">
     <div>
       <h2 id="benchmark-change-correlation-title">Average monthly changes</h2>
-      <p data-role="subtitle">Each point shows one benchmark’s posterior-mean change.</p>
+      <p data-role="subtitle">Each point represents a benchmark, plotted using the posterior means of its changes.</p>
     </div>
   </div>
   <div class="benchmark-dif-correlation-summary" data-role="correlation-summary" hidden>
@@ -177,7 +177,7 @@ Is there a correlation between average discrimination changes and average diffic
   </div>
   <div class="benchmark-dif-scatter" data-role="plot"></div>
   <p class="benchmark-dif-status" data-role="status" aria-live="polite">Loading benchmark changes…</p>
-  <p class="benchmark-dif-footnote">The correlation is recalculated for every paired posterior draw; its interval therefore includes uncertainty in both temporal parameters. Hover over or tap a point to see the benchmark and exact posterior-mean changes. Selecting a point also updates both trend charts.</p>
+  <p class="benchmark-dif-footnote">I calculate the correlation separately for each paired posterior draw, such that the credible interval accounts for uncertainty in both temporal parameters. Hover over (or tap) a point to see which benchmark it corresponds to and its posterior-mean changes. Selecting a point also updates both trend charts.</p>
   <p class="sr-only" data-role="readout" aria-live="polite"></p>
 </section>
 
