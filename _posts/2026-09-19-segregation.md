@@ -14,7 +14,7 @@ While reading [*A Wealth and Status-Based Model of Residential Segregation*](htt
 
 However, they appear to have chosen five factors *a priori*, based on their review of the literature, rather than using the data to determine how many factors to retain. So, I decided to replicate their analysis using parallel analysis to determine the number of factors empirically.
 
-I also broadened the analysis in two ways. Instead of restricting the sample to 60 MSAs, I used every contemporary metropolitan area with at least 1,000 members of the focal racial group and at least 1,000 non-Hispanic White-alone residents[^threshold]. And instead of examining only 1980, I repeated the analysis for 1990, 2000, 2010, and 2020 to see how stable the findings are over four decades. The national-sample result is remarkably consistent: parallel analysis retains three factors in every census year. The fixed panel corresponding to the original 60 metropolitan identities produces a more conservative result, as discussed below.
+I also broadened the analysis in two ways. Instead of restricting the sample to 60 MSAs, I used every contemporary metropolitan area with at least 1,000 members of the focal racial group and at least 1,000 non-Hispanic White-alone residents[^threshold]. And instead of examining only 1980, I repeated the analysis for 1990, 2000, 2010, and 2020 to see how stable the findings are over four decades. The national-sample result is very consistent: parallel analysis retains three factors in every census year. The fixed panel corresponding to the original 60 metropolitan identities produces a more conservative result, as discussed below.
 
 Massey and Denton’s five dimensions describe the different ways in which residential segregation might occur:
 
@@ -229,311 +229,370 @@ $$
 <!-- measure-sections:start -->
 
 <details>
+
   <summary id="dissimilarity">Dissimilarity ($D$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Evenness
 
-Dissimilarity is the share of either group that would have to move to a different tract for every tract to have the same two-group composition as the metropolitan area. It ranges from zero under identical tract distributions to one under complete separation.
+Suppose we wanted each tract to have the same two-group composition as the metropolitan area as a whole. What proportion of either group would have to move to a different tract? This is what the index of dissimilarity measures. If the two groups have identical distributions across tracts, $D=0$; if the two groups live in entirely different tracts, $D=1$.
 
 $$D=\frac{1}{2}\sum_i\left|\frac{x_i}{X}-\frac{y_i}{Y}\right|$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="gini">Gini ($G$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Evenness
 
-The segregation Gini compares the focal-group proportions of every pair of tracts, weighting pairs by their two-group populations. Like dissimilarity, it is zero when tract compositions are identical and one under complete separation, but it uses the entire segregation curve rather than a single cutoff.
+Rather than comparing the composition of each tract to that of the metropolitan area (as we effectively do when calculating dissimilarity), we can compare the composition of each tract to that of every other tract. The Gini index does this, weighting each pair of tracts by the product of their populations. As with dissimilarity, a value of 0 corresponds to identical distributions and a value of 1 to complete segregation.
 
 $$G=\frac{\sum_i\sum_j t_i t_j|p_i-p_j|}{2T^2P(1-P)}$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="information-theory">Information Theory ($H$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Evenness
 
-Information theory measures the proportional reduction in racial/ethnic entropy obtained by knowing a person's tract. It is zero when every tract reproduces the metropolitan composition and approaches one as tracts become internally homogeneous.
+How much less uncertain are we about someone's racial/ethnic group if we know which tract they live in? The information-theory index measures the proportion of the metropolitan area's entropy that can be accounted for by knowing someone's tract. If every tract has the same composition, we learn nothing ($H=0$); if every tract is homogeneous, we learn everything ($H=1$).
 
-Writing $E(q)=-q\log q-(1-q)\log(1-q)$,
+Let $E(q)=-q\log q-(1-q)\log(1-q)$ be the entropy of a Bernoulli distribution with parameter $q$. Then
 
 $$H=1-\frac{\sum_i t_iE(p_i)}{TE(P)}$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="atkinson-01">Atkinson, $b = 0.1$</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Evenness
 
-This is the low-parameter member of the Atkinson segregation family. The parameter changes which parts of the tract-composition distribution receive the most weight; using several values tests whether the result depends on that normative weighting. Higher values indicate greater unevenness.
+The Atkinson index is actually a family of indices, parameterized by $b$. Different values of $b$ give different weights to deviations from the metropolitan area's composition. I'm including three values of $b$ to see whether the choice of parameter makes much of a difference. This is the first ($b=0.1$). In each case, higher values correspond to greater unevenness.
 
 $$A_b=1-\frac{P}{1-P}\left[\frac{\sum_i t_i p_i^b(1-p_i)^{1-b}}{PT}\right]^{1/(1-b)},\qquad b=0.1$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="atkinson-05">Atkinson, $b = 0.5$</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Evenness
 
-This is the midpoint specification of the Atkinson index. It gives a comparatively balanced weighting to focal- and reference-group representation across tracts. Higher values indicate greater unevenness.
+This is the Atkinson index with $b=0.5$. Of the three variants, this is the one that treats the two groups symmetrically.
 
 $$A_b=1-\frac{P}{1-P}\left[\frac{\sum_i t_i p_i^b(1-p_i)^{1-b}}{PT}\right]^{1/(1-b)},\qquad b=0.5$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="atkinson-09">Atkinson, $b = 0.9$</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Evenness
 
-This is the high-parameter member of the Atkinson segregation family. Together with the 0.1 and 0.5 versions, it checks the sensitivity of measured unevenness to the Atkinson weighting parameter. Higher values indicate greater unevenness.
+And, finally, the Atkinson index with $b=0.9$. This weights deviations in tract composition differently from the $b=0.1$ variant. Again, I'm interested in whether these differences matter empirically.
 
 $$A_b=1-\frac{P}{1-P}\left[\frac{\sum_i t_i p_i^b(1-p_i)^{1-b}}{PT}\right]^{1/(1-b)},\qquad b=0.9$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="divergence">Divergence Index ($\mathrm{DIV}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Not included in their review
 
-The divergence index is the population-weighted Kullback-Leibler divergence between each tract's two-group composition and the metropolitan composition. It is zero when all tracts match the metropolitan area and increases as their compositions diverge. Unlike many normalized indices, it is not constrained to a zero-to-one scale.
+For each tract, we can calculate the Kullback-Leibler divergence between its racial/ethnic composition and that of the metropolitan area as a whole. The divergence index is simply the population-weighted average of these divergences. A value of 0 indicates that every tract has the metropolitan area's composition. Unlike most of the evenness indices, the divergence index isn't normalized to have a maximum of 1.
 
 $$\mathrm{DIV}=\sum_i\frac{t_i}{T}\left[p_i\log\frac{p_i}{P}+(1-p_i)\log\frac{1-p_i}{1-P}\right]$$
 
+Formula source: [Roberto (2015), *The Divergence Index*](https\://arxiv.org/abs/1508.01167).
 
-Formula source: [Roberto (2015), *The Divergence Index*](https://arxiv.org/abs/1508.01167).
 </div>
+
 </details>
 
 <details>
+
   <summary id="spatial-information-theory">Spatial Information Theory ($H_s$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Not included in their review
 
-This replaces each tract's composition in the information-theory index with the composition of its kernel-weighted local environment.
+One limitation of $H$ is that we treat tract boundaries as if they were particularly meaningful. Two people living across the street from one another might live in different tracts. Here I use the composition of a tract's spatial surroundings in lieu of the composition of the tract itself (using a biweight kernel to determine how much weight to give nearby tracts).
 
-If $q_i$ is the focal-group proportion in tract $i$'s local environment,
+Let $q_i$ be the focal-group proportion in the local environment of tract $i$. Then
 
 $$H_s=1-\frac{\sum_i t_iE(q_i)}{TE(P)}$$
 
+Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https\://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
 
-Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
 </div>
+
 </details>
 
 <details>
+
   <summary id="spatial-dissimilarity">Spatial Dissimilarity ($D_s$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Not included in their review
 
-Spatial dissimilarity ($D_s$) measures the population-weighted absolute difference between each tract's local-environment composition and the metropolitan composition. 
+We can do much the same thing with dissimilarity. Instead of asking how much the composition of a tract differs from that of the metropolitan area, we ask how much the composition of its local environment differs from that of the metropolitan area.
 
 $$D_s=\frac{\sum_i t_i|q_i-P|}{2TP(1-P)}$$
 
+Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https\://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
 
-Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
 </div>
+
 </details>
 
 <details>
+
   <summary id="isolation">Isolation (${}_xP_x$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Exposure
 
-Isolation is the expected focal-group share of the tract occupied by a randomly selected focal-group member. It therefore combines segregation with the focal group's overall metropolitan prevalence: even under equal tract composition, its baseline is $P$ rather than zero.
+If we randomly select a member of the focal group, what proportion of the people living in their tract belong to that group? The isolation index is the expected value of this quantity. Note that this conflates two things: how segregated the group is and how common the group is in the first place. Even in a perfectly integrated metropolitan area, a group that constitutes 60% of the population would have an isolation index of 0.6.
 
 $$xP_x=\sum_i\frac{x_i}{X}p_i$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="correlation-ratio">Correlation Ratio ($\eta^2$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Exposure
 
-The correlation ratio rescales isolation relative to the focal group's metropolitan share. It can be interpreted as the proportion of variance in individual group membership associated with tract membership: zero indicates no tract differentiation and one indicates complete separation.
+We can account for the aforementioned issue with isolation by subtracting the focal group's proportion of the metropolitan population and dividing by the maximum possible difference. The resulting index has a nice interpretation: it's the proportion of the variance in group membership accounted for by tract membership. A value of 0 corresponds to perfect integration and a value of 1 to complete separation.
 
 $$\eta^2=\frac{xP_x-P}{1-P}$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="distance-decay-isolation">Distance-Decay Isolation ($\mathrm{DP}_{xx}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Clustering
 
-Distance-decay isolation replaces same-tract contact with potential contact across all tract pairs. Pairwise influence declines exponentially with distance, while a tract's self-distance is approximated from its area. Higher values mean that the average focal-group resident's spatial surroundings contain a larger focal-group share.
+The isolation index implicitly treats everyone in a person's tract as equally proximate to that person and everyone outside their tract as infinitely far away. Distance-decay isolation instead weights tracts as a function of how far away they are (the weights decay exponentially with distance). The distance of a tract from itself is approximated using its area. Higher values indicate that members of the focal group tend to have more members of that group in their spatial surroundings.
 
 $$\mathrm{DP}_{xx}=\sum_i\frac{x_i}{X}\left(\frac{\sum_j z_{ij}x_j}{\sum_j z_{ij}t_j}\right)$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="spatial-isolation">Spatial Isolation (${}_xP_x^{(s)}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Not included in their review
 
-Spatial isolation (${}_xP_x^{(s)}$) is the expected focal-group proportion in the kernel-weighted local environment of a randomly selected focal-group resident. Unlike distance-decay isolation, its influence has a finite outer radius and follows a biweight kernel.
+As with distance-decay isolation, we're interested in the proportion of a focal-group member's spatial surroundings that's composed of other members of that group. The difference is in how we define those surroundings: I use a biweight kernel, so tracts beyond a certain distance receive no weight at all.
 
 $$xP_x^{(s)}=\sum_i\frac{x_i}{X}q_i$$
 
+Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https\://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
 
-Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
 </div>
+
 </details>
 
 <details>
+
   <summary id="delta">Delta ($\mathrm{DEL}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Concentration
 
-Delta compares the focal group's distribution across tracts with the distribution of metropolitan land area. It is the share of the focal population that would have to relocate for its tract distribution to match the distribution of land area.
+Delta is rather like the dissimilarity index, except that we're comparing the distribution of a group across tracts to the distribution of land area across tracts. What proportion of the focal group would have to move to another tract for the group to be distributed uniformly (in terms of people per unit of land area) across tracts?
 
-If $a_i$ is tract land area and $A=\sum_i a_i$,
+Let $a_i$ be the land area of tract $i$ and $A=\sum_i a_i$ be the total land area. Then
 
 $$\mathrm{DEL}=\frac{1}{2}\sum_i\left|\frac{x_i}{X}-\frac{a_i}{A}\right|$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="absolute-concentration">Absolute Concentration ($\mathrm{ACO}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Concentration
 
-Absolute concentration compares the average tract area occupied by focal-group members with the smallest and largest areas that could contain the same population under the observed tract structure. Let $\bar a_x=\sum_i x_i a_i/X$. Let $\bar a_{\min}$ and $\bar a_{\max}$ be the population-weighted mean areas obtained by filling the smallest and largest tracts respectively until the accumulated two-group population reaches $X$. Then
+We first calculate the mean tract area experienced by a member of the focal group, $\bar a_x=\sum_i x_i a_i/X$. We can also calculate two counterfactual means: $\bar a_{\min}$, obtained by filling tracts from smallest to largest until we've accommodated $X$ people, and $\bar a_{\max}$, obtained by doing the reverse (in each case using the observed two-group population of a tract as its capacity). We then measure where the observed mean falls relative to these two extremes:
 
 $$\mathrm{ACO}=1-\frac{\bar a_x-\bar a_{\min}}{\bar a_{\max}-\bar a_{\min}}.$$
 
-Higher values indicate that the focal group occupies relatively little physical space. The published normalization can leave its nominal range in unusual metros where the designated focal group is overwhelmingly dominant; those values were retained rather than clipped.
+The smaller the tracts in which members of the focal group tend to live, the higher $\mathrm{ACO}$ is. Somewhat inconveniently, the published normalization can yield values outside its nominal range in metropolitan areas where the focal group constitutes the overwhelming majority of the two groups. I leave these values as is rather than clipping them.
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="relative-concentration">Relative Concentration ($\mathrm{RCO}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Concentration
 
-Relative concentration compares the focal group's population-weighted mean tract area with that of the reference group, normalized by the metropolitan area's feasible area limits. With $\bar a_x=\sum_i x_i a_i/X$, $\bar a_y=\sum_i y_i a_i/Y$, and the same $\bar a_{\min}$ and $\bar a_{\max}$ used for $\mathrm{ACO}$,
+Rather than looking at the tract areas experienced by the focal group in isolation, we can compare them to those experienced by the reference group. Let $\bar a_x=\sum_i x_i a_i/X$ and $\bar a_y=\sum_i y_i a_i/Y$ be the respective population-weighted mean tract areas. Using the same $\bar a_{\min}$ and $\bar a_{\max}$ as before,
 
 $$\mathrm{RCO}=\frac{\bar a_x/\bar a_y-1}{\bar a_{\min}/\bar a_{\max}-1}.$$
 
-Positive values indicate that the focal group occupies less space than the reference group; negative values indicate the reverse.
+Positive values indicate that the focal group tends to live in smaller tracts than the reference group, negative values indicate the reverse, and 0 indicates equal mean tract areas.
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="proportion-central-city">Proportion Central City ($\mathrm{PCC}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Centralization
 
-$\mathrm{PCC}$ is simply the proportion of the focal metropolitan population living within the year's official central or principal city boundaries. When a metropolitan area has multiple official central/principal cities, all of them count.
+This is perhaps the simplest of the centralization indices: what proportion of the focal group lives in the central city (rather than elsewhere in the metropolitan area)? I use the official central/principal city designations for the year in question. If a metropolitan area has multiple such cities, I include all of them.
 
 $$\mathrm{PCC}=\frac{\sum_{i\in\text{central city}}x_i}{X}$$
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="absolute-centralization">Absolute Centralization ($\mathrm{ACE}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Centralization
 
-After ordering tracts from nearest to farthest from the metropolitan center, define $C_i^x=\sum_{j\le i}x_j/X$ and $C_i^a=\sum_{j\le i}a_j/\sum_j a_j$. Absolute centralization is
+Order the tracts by their distance from the metropolitan center. Let $C_i^x=\sum_{j\le i}x_j/X$ be the cumulative proportion of the focal population and $C_i^a=\sum_{j\le i}a_j/\sum_j a_j$ the cumulative proportion of land area. We're essentially interested in how quickly the former accumulates relative to the latter:
 
 $$\mathrm{ACE}=\sum_{i=1}^{n-1}\left(C_i^xC_{i+1}^a-C_{i+1}^xC_i^a\right).$$
 
-Positive values indicate centralization, zero indicates no systematic central tendency, and negative values indicate decentralization toward the periphery.
+Positive values indicate that the group is disproportionately concentrated towards the center of the metropolitan area, relative to land area; negative values indicate that it's disproportionately concentrated towards the periphery. A value of 0 indicates no net centralization.
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="relative-centralization">Relative Centralization ($\mathrm{RCE}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Centralization
 
-After ordering tracts from nearest to farthest from the center, define $C_i^x=\sum_{j\le i}x_j/X$ and $C_i^y=\sum_{j\le i}y_j/Y$. Relative centralization is
+As with absolute centralization, order the tracts by their distance from the metropolitan center. Instead of comparing the cumulative population of the focal group to cumulative land area, though, we compare it to the cumulative population of the reference group. Let $C_i^x=\sum_{j\le i}x_j/X$ and $C_i^y=\sum_{j\le i}y_j/Y$. Then
 
 $$\mathrm{RCE}=\sum_{i=1}^{n-1}\left(C_i^xC_{i+1}^y-C_{i+1}^xC_i^y\right).$$
 
-Positive values mean the focal group is more centralized than non-Hispanic White residents; negative values mean it is less centralized.
+Positive values indicate that the focal group is more centralized than non-Hispanic Whites, and negative values indicate that it's less centralized.
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="absolute-clustering">Absolute Clustering ($\mathrm{ACL}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Clustering
 
-Absolute clustering compares the distance-weighted proximity of focal-group residents to one another with the proximity expected under a uniform spatial distribution, normalized by the proximity of the total two-group population. Define
+How proximate are members of the focal group to one another, relative to how proximate we'd expect them to be if they were uniformly distributed across tracts? Absolute clustering measures this excess proximity, normalized relative to the proximity of focal-group members to the total two-group population. Let
 
 $$C_x=\sum_i\frac{x_i}{X}\sum_jz_{ij}x_j,\qquad C_t=\sum_i\frac{x_i}{X}\sum_jz_{ij}t_j,\qquad U=\frac{X}{n^2}\sum_i\sum_jz_{ij}.$$
 
@@ -541,49 +600,56 @@ Then
 
 $$\mathrm{ACL}=\frac{C_x-U}{C_t-U}.$$
 
-Higher values indicate a more tightly clustered focal population.
+The greater the extent to which members of the focal group live near one another, relative to this baseline, the higher the index.
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="spatial-proximity">Spatial Proximity ($\mathrm{SP}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Clustering
 
-Define focal-group, reference-group, and total-population proximity as
+We first calculate three quantities: the average proximity of two members of the focal group, the average proximity of two members of the reference group, and the average proximity of two members of the total two-group population, respectively:
 
 $$P_{xx}=\frac{\sum_i\sum_jx_ix_jz_{ij}}{X^2},\qquad P_{yy}=\frac{\sum_i\sum_jy_iy_jz_{ij}}{Y^2},\qquad P_{tt}=\frac{\sum_i\sum_jt_it_jz_{ij}}{T^2}.$$
 
-Spatial proximity is
+We then take a weighted average of the two within-group proximities and divide by the overall proximity:
 
 $$\mathrm{SP}=\frac{XP_{xx}+YP_{yy}}{TP_{tt}}.$$
 
-A value of one indicates no excess same-group proximity; values above one indicate that members of the two groups tend to live nearer members of their own group.
+A value of 1 indicates that same-group pairs are, on average, no more proximate than pairs drawn from the total population. Values greater than 1 indicate excess within-group proximity.
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <details>
+
   <summary id="relative-clustering">Relative Clustering ($\mathrm{RCL}$)</summary>
+
 <div style="margin-left: 15px; border: 1px solid #ccc; padding: 10px; background-color: #f9f9f9;" markdown="1">
 
 **Massey and Denton (1988) dimension:** Clustering
 
-Using $P_{xx}$ and $P_{yy}$ as defined for $\mathrm{SP}$, relative clustering is
+Using the within-group proximities we calculated for the spatial proximity index,
 
 $$\mathrm{RCL}=\frac{P_{xx}}{P_{yy}}-1.$$
 
-Zero means equal clustering, positive values mean the focal group is more clustered, and negative values mean the reference group is more clustered.
+Whereas the spatial proximity index accounts for the clustering of both groups, relative clustering tells us which of the two groups is more clustered. Positive values indicate that the focal group is more clustered, negative values indicate that the reference group is more clustered, and a value of 0 indicates equal clustering.
 
+Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
-Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 </div>
+
 </details>
 
 <!-- measure-sections:end -->
@@ -591,29 +657,39 @@ Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281)
 ### Parallel Analysis for Other Distances
 
 <figure>
+
     <img src="/assets/images/segregation/parallel_analysis_overview__national__r0.5km__extended22.png" width="1000" alt="Five-panel parallel-analysis chart for the national metropolitan sample from 1980 through 2020 using a 0.5-kilometer spatial radius. Three components are retained in every year.">
+
     <figcaption>National-sample parallel analysis using a 0.5-km spatial radius. Three components are retained in every census year.</figcaption>
+
 </figure>
 
 <figure>
+
     <img src="/assets/images/segregation/parallel_analysis_overview__national__r1km__extended22.png" width="1000" alt="Five-panel parallel-analysis chart for the national metropolitan sample from 1980 through 2020 using a 1-kilometer spatial radius. Three components are retained in every year.">
+
     <figcaption>National-sample parallel analysis using a 1-km spatial radius. Three components are retained in every census year.</figcaption>
+
 </figure>
 
 <figure>
+
     <img src="/assets/images/segregation/parallel_analysis_overview__national__r4km__extended22.png" width="1000" alt="Five-panel parallel-analysis chart for the national metropolitan sample from 1980 through 2020 using a 4-kilometer spatial radius. Three components are retained in every year.">
+
     <figcaption>National-sample parallel analysis using a 4-km spatial radius. Three components are retained in every census year.</figcaption>
+
 </figure>
 
 <!-- factor-loading-tables:other-radii:start -->
 
 ### Factor Loadings at Other Distances
 
-The factors are matched and sign-aligned to each radius's 1980 solution. As in the primary 2-km analysis, each table includes only indices whose mean absolute loading on that factor across the five censuses is at least .40, ordered by that mean.
+For each radius, I match the factors (and their signs) to those of the corresponding 1980 solution. As with the 2-km radius, I only include indices whose mean absolute loading on the factor across the five censuses is at least .40, and I order them by this mean.
 
 #### 0.5-km radius
 
 <details class="factor-result" markdown="1">
+
 <summary><h5 id="r05-evenness">Factor 1: Evenness</h5></summary>
 
 | Index | 1980 | 1990 | 2000 | 2010 | 2020 |
@@ -635,6 +711,7 @@ The factors are matched and sign-aligned to each radius's 1980 solution. As in t
 </details>
 
 <details class="factor-result" markdown="1">
+
 <summary><h5 id="r05-isolation">Factor 2: Isolation</h5></summary>
 
 | Index | 1980 | 1990 | 2000 | 2010 | 2020 |
@@ -647,6 +724,7 @@ The factors are matched and sign-aligned to each radius's 1980 solution. As in t
 </details>
 
 <details class="factor-result factor-result-last" markdown="1">
+
 <summary><h5 id="r05-concentration">Factor 3: Concentration</h5></summary>
 
 | Index | 1980 | 1990 | 2000 | 2010 | 2020 |
@@ -662,6 +740,7 @@ The factors are matched and sign-aligned to each radius's 1980 solution. As in t
 #### 1-km radius
 
 <details class="factor-result" markdown="1">
+
 <summary><h5 id="r1-evenness">Factor 1: Evenness</h5></summary>
 
 | Index | 1980 | 1990 | 2000 | 2010 | 2020 |
@@ -683,6 +762,7 @@ The factors are matched and sign-aligned to each radius's 1980 solution. As in t
 </details>
 
 <details class="factor-result" markdown="1">
+
 <summary><h5 id="r1-isolation">Factor 2: Isolation</h5></summary>
 
 | Index | 1980 | 1990 | 2000 | 2010 | 2020 |
@@ -695,6 +775,7 @@ The factors are matched and sign-aligned to each radius's 1980 solution. As in t
 </details>
 
 <details class="factor-result factor-result-last" markdown="1">
+
 <summary><h5 id="r1-concentration">Factor 3: Concentration</h5></summary>
 
 | Index | 1980 | 1990 | 2000 | 2010 | 2020 |
@@ -710,6 +791,7 @@ The factors are matched and sign-aligned to each radius's 1980 solution. As in t
 #### 4-km radius
 
 <details class="factor-result" markdown="1">
+
 <summary><h5 id="r4-evenness">Factor 1: Evenness</h5></summary>
 
 | Index | 1980 | 1990 | 2000 | 2010 | 2020 |
@@ -731,6 +813,7 @@ The factors are matched and sign-aligned to each radius's 1980 solution. As in t
 </details>
 
 <details class="factor-result" markdown="1">
+
 <summary><h5 id="r4-isolation">Factor 2: Isolation</h5></summary>
 
 | Index | 1980 | 1990 | 2000 | 2010 | 2020 |
@@ -743,6 +826,7 @@ The factors are matched and sign-aligned to each radius's 1980 solution. As in t
 </details>
 
 <details class="factor-result factor-result-last" markdown="1">
+
 <summary><h5 id="r4-concentration">Factor 3: Concentration</h5></summary>
 
 | Index | 1980 | 1990 | 2000 | 2010 | 2020 |
@@ -756,5 +840,6 @@ The factors are matched and sign-aligned to each radius's 1980 solution. As in t
 </details>
 
 <!-- factor-loading-tables:other-radii:end -->
+
 
 [^threshold]: The threshold is applied separately for each racial group and census year.
