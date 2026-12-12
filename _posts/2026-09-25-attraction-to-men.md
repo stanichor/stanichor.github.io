@@ -242,7 +242,7 @@ This is a factor that I was not expecting, yet it's fairly straightforward: it r
     </figure>
 </div>
 
-This is another straightforward factor: it represents a preference for fat men, as evidenced by the positive loadings of 'Comfortably Overweight' and 'Heavyset' and the negative loading of 'Slender'. Importantly, items such as 'Athletic' and 'Bulging Muscles' don't load on this factor, suggesting that this isn't simply a preference for larger or more physically substantial men in general. Rather, it seems specifically to capture a preference for greater body fat and a heavier build.
+This is another straightforward factor: it represents a preference for fat men, as evidenced by the positive loadings of 'Comfortably Overweight' and 'Heavyset' and the negative loading of 'Slender'. Notably, items such as 'Athletic' and 'Bulging Muscles' don't load on this factor, suggesting that this isn't simply a preference for larger men in general. Instead, it specifically captures a preference for greater body fat.
 
 **Factor Loadings**
 
@@ -264,7 +264,7 @@ This is another straightforward factor: it represents a preference for fat men, 
     </figure>
 </div>
 
-This factor indicates a preference for an artistic, expressive, unconventional presentation, or a sort of bohemian type in that it is both artistic and socially unconventional. The artistic side of the factor can be seen in items such as 'Artistic' and 'Musically Talented' while 'Long Hair' fits naturally with the same alternative aesthetic. At the other end are items associated with more conventional forms of masculinity and presentation: 'Men in Uniform', 'Jocks', 'Suits and Ties', 'Cologne', and 'Guns' all load negatively. Taken together, the factor seems to contrast an artistic, expressive, alternative masculinity with a more conventional, institutional, and stereotypically masculine presentation.
+This factor indicates a preference for an artistic, expressive, unconventional presentation, or a sort of bohemian type in that it is both artistic and socially unconventional. The artistic side of the factor can be seen in items such as 'Artistic' and 'Musically Talented' while 'Long Hair' fits naturally with the same alternative aesthetic. At the other end are items associated with conventional forms of masculinity: 'Men in Uniform', 'Jocks', 'Suits and Ties', 'Cologne', and 'Guns' all load negatively. Taken together, the factor contrasts an artistic and alternative masculinity with a more conventional and stereotypically masculine presentation.
 
 **Factor Loadings**
 
@@ -292,7 +292,7 @@ This factor indicates a preference for an artistic, expressive, unconventional p
     </figure>
 </div>
 
-This factor indicates a preference for sexually dimorphic masculinity. Most of the items relate to the physical side of things: broad rather than narrow shoulders, broad rather than weak jaws, deep voices, greater musculature, tall rather than short stature, and larger rather than smaller genitals. The items relating to personality point in the same direction: 'Dominant' loads positively while 'Shy' loads negatively, suggesting a preference for a stereotypically masculine personality alongside the stereotypically masculine body.
+This factor indicates a preference for sexually dimorphic masculinity. Most of the items relate to the physical side of things: broad rather than narrow shoulders, broad rather than weak jaws, deep voices, greater musculature, tall rather than short stature, and larger rather than smaller genitals. The items relating to personality lend support to this idea: 'Dominant' loads positively while 'Shy' loads negatively, suggesting a preference for a stereotypically masculine personality alongside the stereotypically masculine body.
 
 **Factor Loadings**
 
@@ -337,9 +337,9 @@ At this point, I should mention [acquiescence bias](/acquiescence/). Acquiescenc
     </figure>
 </div>
 
-Now, it's perfectly fine for someone to prefer many traits, even if they are 'opposites', but this doesn't help us determine the factors, that is, the substantive sources of covariation among preferences. In fact, acquiescence will obscure those factors, because a general tendency to endorse items will make all indicators *more* positively correlated with one another, regardless of their content.
+Now, it's perfectly fine for someone to prefer many traits, even if they are 'opposites', but this doesn't help us determine the factors, that is, the substantive sources of covariation among preferences. In fact, acquiescence obscures these factors: substantial variation in the general tendency to endorse items makes all items seem more positively correlated with each other than they actually are.
 
-For this reason, I've modeled an acquiescence factor that affects all items equally, allowing this general endorsement tendency to be separated from the substantive preference factors. This seems to have been warranted, seeing as the common loading on the acquiescence factor was about 0.20 (90% posterior HDI: [0.18, 0.21]).
+For this reason, I've modeled an acquiescence factor that affects all items equally, allowing this general endorsement tendency to be separated from the preference factors. This seems to have been warranted, seeing as the common loading on the acquiescence factor was about 0.20 (90% posterior HDI: [0.18, 0.21]).
 
 ## Factor Correlation Matrix
 
