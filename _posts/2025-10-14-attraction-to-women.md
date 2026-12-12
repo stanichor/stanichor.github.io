@@ -199,7 +199,7 @@ This factor indicates a preference for masculinity, or at least for a cluster of
     </figure>
 </div>
 
-This factor indicates a preference for traits associated with being a good mother and wife. There's a reproductive/childcare component ('Good with Children', 'Fertile', and 'Narrow hips' (negative loading)); a domestic component ('A Good Cook'); and an interpersonal component ('Kind' and 'Sympathetic' for the positive loadings, 'Unfaithful' and 'Dangerous' for the negative loadings). Taken together, these suggest a preference for someone nurturing, dependable, family-oriented, and safe as a long-term partner. There are also weak negative loadings for 'Free Thinking' and 'Dominant', which suggest that this preference may be associated with a more 'traditional' form of femininity.
+This factor indicates a preference for traits associated with being a good mother and wife. There's a reproductive/childcare component ('Good with Children', 'Fertile', and 'Narrow hips' (negative loading)); a domestic component ('A Good Cook'); and an interpersonal component ('Kind' and 'Sympathetic' for the positive loadings, 'Unfaithful' and 'Dangerous' for the negative loadings). Taken together, these suggest a preference for someone nurturing, dependable, family-oriented, and otherwise suitable as a long-term partner. There are also weak negative loadings for 'Free Thinking' and 'Dominant', which suggest that this preference may be associated with a more 'traditional' form of femininity.
 
 **Factor Loadings**
 
@@ -256,7 +256,7 @@ This factor indicates a preference for physical smallness, which also seems to b
     </figure>
 </div>
 
-This factor indicates a preference for a woman who invests a lot in her appearance. Most of the indicators relate to styling (e.g., 'Red lipstick', 'Nail Polish', 'Jewelry') and garments (e.g., 'High Heels', 'Little Black Dresses', 'Tight Corsets'). More specifically, there's a preference for women who style and adorn themselves in such a way as to appear more "glamorous". It's not just these ornamental aspects of appearance that the factor focuses on, however, but also non-ornamental features (e.g., 'Long legs', 'Very large breasts'), suggesting that this is more than simply a preference for ornamentation. Rather, it seems to capture a preference for a glamorous, highly cultivated feminine ideal in which clothing, grooming, and bodily features all contribute to the overall presentation.
+This factor indicates a preference for a woman who invests a lot in her appearance. Most of the indicators relate to styling (e.g., 'Red lipstick', 'Nail Polish', 'Jewelry') and garments (e.g., 'High Heels', 'Little Black Dresses', 'Tight Corsets'). More specifically, there's a preference for women who style and adorn themselves in such a way as to appear more "glamorous". It's not just these ornamental aspects of appearance that the factor focuses on, however, but also non-ornamental features (e.g., 'Long legs', 'Very large breasts'), suggesting that this is more than simply a preference for ornamentation. Instead, it captures a preference for a glamorous, highly polished woman whose clothing, grooming, and bodily features are all important.
 
 **Factor Loadings**
 
@@ -284,7 +284,7 @@ This factor indicates a preference for a woman who invests a lot in her appearan
     </figure>
 </div>
 
-This factor indicates a preference for not just youthfulness, but what seems to be an ingénue archetype. There appear to be three main components: an age component ('Young', 'Older women' (negative loading), 'Teenagers', 'Mature' (negative loading)); a 'delicate features' component ('Small Hands', 'Little noses', 'Slender', 'Comfortably Overweight' (negative loading)); and a racialized component ('Fair skin', 'Light eyes', 'Dark skin' (negative loading)). One indicator even seems to combine all three of these components: 'Cheerleaders'. Taken together, the factor seems to capture a preference for a youthful, delicate, and fair-skinned femininity rather than youth alone.
+This factor indicates a preference for not just youthfulness, but what seems to be an ingénue archetype. There appear to be three main components: an age component ('Young', 'Older women' (negative loading), 'Teenagers', 'Mature' (negative loading)); a 'delicate features' component ('Small Hands', 'Little noses', 'Slender', 'Comfortably Overweight' (negative loading)); and a racialized component ('Fair skin', 'Light eyes', 'Dark skin' (negative loading)). One indicator even seems to combine all three of these components: 'Cheerleaders'. All in all, the factor seems to capture a preference for a youthful, delicate, and fair-skinned femininity instead of just youth alone.
 
 **Factor Loadings**
 
@@ -327,9 +327,9 @@ At this point, I should mention [acquiescence bias](/acquiescence/). Acquiescenc
     </figure>
 </div>
 
-Now, it's perfectly fine for someone to prefer many traits, even if they are 'opposites', but this doesn't help us determine the factors, that is, the substantive sources of covariation among preferences. In fact, acquiescence will obscure those factors, because a general tendency to endorse items will make all indicators *more* positively correlated with one another, regardless of their content.
+Now, it’s perfectly fine for someone to prefer many traits, even if they are ‘opposites’, but this doesn’t help us determine the factors, that is, the substantive sources of covariation among preferences. In fact, acquiescence obscures these factors: substantial variation in the general tendency to endorse items makes all items seem more positively correlated with each other than they actually are.
 
-For this reason, I've modeled an acquiescence factor that affects all items equally, allowing this general endorsement tendency to be separated from the substantive preference factors. This seems to have been warranted, seeing as the common loading on the acquiescence factor was about 0.25 (94% posterior HDI: [0.23, 0.26]).
+For this reason, I’ve modeled an acquiescence factor that affects all items equally, allowing this general endorsement tendency to be separated from the preference factors. This seems to have been warranted, seeing as the common loading on the acquiescence factor was about 0.25 (90% posterior HDI: [0.23, 0.26]).
 
 ## Factor Correlation Matrix
 
