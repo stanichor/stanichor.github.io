@@ -370,7 +370,7 @@ Let $q_i$ be the focal-group proportion in the local environment of tract $i$. T
 
 $$H_s=1-\frac{\sum_i t_iE(q_i)}{TE(P)}$$
 
-Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https\://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
+Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https\://doi.org/10.1111/j.0081-1750.2004.00150.x).
 
 </div>
 
