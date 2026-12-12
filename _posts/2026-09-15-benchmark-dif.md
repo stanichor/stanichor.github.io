@@ -276,7 +276,7 @@ $$
 
 where $\sigma_\varepsilon$ is a fixed residual standard deviation.
 
-Ignoring constants, the negative log-likelihood is:
+Ignoring constants, the negative log-likelihood is the sum of the squared errors, scaled by the residual variance:
 
 $$
 -\log p(s\mid\phi)
@@ -286,7 +286,7 @@ $$
 \left[s_{mb}-\mu_{mb}(\phi)\right]^2.
 $$
 
-We place independent Gaussian priors with a common standard deviation $\tau$ on the free parameters, subject to the same bounds used by Epoch:
+We place independent, zero-centered Gaussian priors with a common standard deviation $\tau$ on the free parameters, truncated to the same bounds Epoch uses on its parameter estimates:
 
 $$
 C_m\sim\operatorname{TruncatedNormal}(0,\tau^2;-10,10),
@@ -296,7 +296,7 @@ $$
 D_b\sim\operatorname{TruncatedNormal}(0,\tau^2;-10,10),
 $$
 
-and:
+and, for each non-Winogrande benchmark:
 
 $$
 \alpha_b
@@ -304,7 +304,7 @@ $$
 \operatorname{TruncatedNormal}(0,\tau^2;0.1,10)
 $$
 
-for each non-Winogrande benchmark. The Winogrande slope remains fixed:
+The Winogrande slope remains fixed:
 
 $$
 \alpha_{\text{Winogrande}}=1.
