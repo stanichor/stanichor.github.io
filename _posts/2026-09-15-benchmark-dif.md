@@ -177,7 +177,7 @@ Is there a correlation between average discrimination changes and average diffic
   </div>
   <div class="benchmark-dif-scatter" data-role="plot"></div>
   <p class="benchmark-dif-status" data-role="status" aria-live="polite">Loading benchmark changes…</p>
-  <p class="benchmark-dif-footnote">I calculate the correlation separately for each paired posterior draw, such that the credible interval accounts for uncertainty in both temporal parameters. Hover over (or tap) a point to see which benchmark it corresponds to and its posterior-mean changes. Selecting a point also updates both trend charts.</p>
+  <p class="benchmark-dif-footnote">The correlations are calculated separately for each paired posterior draw, such that the credible interval accounts for uncertainty in both temporal parameters. Hover over (or tap) a point to see which benchmark it corresponds to and its posterior-mean changes. Selecting a point also updates both trend charts.</p>
   <p class="sr-only" data-role="readout" aria-live="polite"></p>
 </section>
 
