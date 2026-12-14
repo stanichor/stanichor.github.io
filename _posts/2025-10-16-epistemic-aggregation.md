@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Why does the wisdom of the crowds work? How can we make it work better?"
 title: "Epistemic Aggregation Methods"
 date: 2025-10-16
 permalink: /epistemic-aggregation/

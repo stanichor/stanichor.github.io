@@ -1,13 +1,14 @@
 ---
 layout: post
+blurb: "Which genres of anime are best? Which genres go particularly well together? Let's find out."
 title: "What makes a good anime?"
 date: 2025-10-10
 last_modified_at: 2025-10-12
 permalink: /anime-quality/
 category: media-taste
 related:
+  - /anime-rankings/
   - /have-movies-gotten-worse/
-  - /movie-preferences/
   - /anime-preferences/
 ---
 

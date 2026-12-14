@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "The hype surrounding a movie lasts about twice as long as it did 20 years ago. But the forgetting is happening more quickly."
 title: "Are Movies Losing Their Staying Power?"
 date: 2026-12-03
 last_modified_at: 2026-12-08

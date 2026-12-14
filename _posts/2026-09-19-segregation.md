@@ -1,12 +1,13 @@
 ---
 layout: post
+blurb: "The US federal government is *wrong* about how many dimensions of segregation there are. All because they never bothered to replicate a paper from decades ago. But I did."
 title: "Factor Analysis of Segregation Measures: A Replication"
 date: 2026-09-19
 permalink: /segregation/
 category: uncategorized
 related:
+  - /neighborhood-sorting/
   - /factor-analyses/
-  - /pew-free-speech/
   - /ses/
 ---
 

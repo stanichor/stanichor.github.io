@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "I rank U.S. states by how desirable they are to live in using interstate migration data from 2022–2024."
 title: "A Revealed-Preference Ranking of U.S. States"
 date: 2026-10-06
 permalink: /state-rankings/

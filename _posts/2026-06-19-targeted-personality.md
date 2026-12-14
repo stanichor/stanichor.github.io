@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Are personality tests actually measuring anything real? Or are we all just saying words without agreeing on what they mean? It depends on the personality trait!"
 title: "Testing Tailcalled's Targeted Personality Test"
 date: 2026-06-19
 permalink: /targeted-personality/

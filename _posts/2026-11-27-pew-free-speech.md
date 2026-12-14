@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Lots of countries claim to like free speech as much as Americans do. They stop once the free speech gets offensive."
 title: "A Pew Survey of Free Speech and Its Limits"
 date: 2026-11-27
 permalink: /pew-free-speech/

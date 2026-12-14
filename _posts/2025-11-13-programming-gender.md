@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Is Rust really the trans woman programming language? Or is there a secret language They’ve been hiding from us? (Yes.)"
 title: "Programming Language Use by Gender Identity"
 date: 2025-11-13
 last_modified_at: 2025-11-22

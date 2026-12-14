@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Turns out you can get pretty good estimates of intelligence without looking at the results of intelligence tests (or equivalents). Just stare into their eyes."
 title: "Oblique Ways of Measuring Intelligence"
 date: 2026-05-14
 permalink: /oblique-iq/

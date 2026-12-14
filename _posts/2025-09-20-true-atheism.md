@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "28% of American adults claim no religious affiliation. How many are left once we get rid of the ones who believe in various spiritual nonsense? At most ~5% of American adults."
 title: "Philosophical Naturalism is Rare"
 date: 2025-09-20
 permalink: /true-atheism/

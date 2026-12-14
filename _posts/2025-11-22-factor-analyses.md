@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "A collection of factor analyses of everything from handedness to the political leanings of U.S. cities. Also, there seems to be a Claude factor."
 title: "Factor Analyses I Find Interesting"
 date: 2025-11-22
 permalink: /factor-analyses/

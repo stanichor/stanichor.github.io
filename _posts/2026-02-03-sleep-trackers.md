@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Karpathy compared four sleep trackers but neglected to factor analyze the correlation matrix, so I did."
 title: "Factor Analyzing Karpathy's Sleep Trackers"
 date: 2026-02-03
 permalink: /sleep-trackers/

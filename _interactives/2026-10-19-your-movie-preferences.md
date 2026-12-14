@@ -1,9 +1,14 @@
 ---
 layout: post
+blurb: "Upload your movie ratings to see where you fall along 28 dimensions of movie taste."
 title: "Describing Your Movie Preferences"
 date: 2026-10-19
 permalink: /your-movie-preferences/
 categories:
+related:
+  - /movie-preferences/
+  - /predicting-movie-ratings/
+  - /star-ratings/
 ---
 
 Upload your ratings to see where you fall along the 28 factors described in [The Structure of Movie Preferences](/movie-preferences/). Use a CSV or TSV with movie titles and numeric ratings; year or movie-ID columns can help with matching. You can review or correct the matches after seeing your results.

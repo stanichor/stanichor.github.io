@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Take two AI models with the same general capability, one released a year after the other. Which one would you rather have write your code? What if you wanted it to understand a story?"
 title: "Do AI Benchmarks Measure the Same Thing Over Time?"
 date: 2026-09-15
 permalink: /benchmark-dif/

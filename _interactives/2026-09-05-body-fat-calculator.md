@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Estimate your body fat percentage from your body measurements using Bayesian model averaging."
 title: "Bayesian Body Fat Calculator"
 date: 2026-09-05
 permalink: /body-fat-calculator/

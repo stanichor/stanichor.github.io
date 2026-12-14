@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Academia has failed to measure rationality. LessWrong has failed to measure rationality. Maybe rationality is unmeasurable?"
 title: "We Still Can't Measure Rationality"
 date: 2026-05-03
 last_modified_at: 2026-05-04

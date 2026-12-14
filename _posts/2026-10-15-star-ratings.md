@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Only the pure of heart (i.e., the Japanese) can use star ratings correctly. That's because we have standards that the rest of you lack."
 title: "Gwern Was Wrong About Star Ratings"
 date: 2026-10-15
 permalink: /star-ratings/

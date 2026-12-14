@@ -1,11 +1,12 @@
 ---
 layout: post
+blurb: "The correlation between liking sequels and liking awful movies is +.58. I know this because I factor analyzed people’s taste in movies."
 title: "The Structure of Movie Preferences"
 date: 2026-10-19
 permalink: /movie-preferences/
 category: media-taste
 related:
-  - /star-ratings/
+  - /your-movie-preferences/
   - /predicting-movie-ratings/
   - /anime-preferences/
 ---

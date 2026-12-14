@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Duh. In which year did the proportion of EA Survey respondents identifying as right or center-right exceed 5%? Trick question."
 title: "EA Is Pretty Left-Wing, Actually"
 date: 2026-09-21
 permalink: /ea-left-wing/

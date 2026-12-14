@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Why is a general factor of intelligence more \"real\" than a general factor of athleticism? It has to do with what the individual tests can still predict once you’ve controlled for the general factor."
 title: "Mediation as a Test of a Good Construct"
 date: 2025-11-24
 last_modified_at: 2026-08-08

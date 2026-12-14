@@ -68,6 +68,20 @@
   margin-bottom: .5rem;
 }
 
+.footnote-preview > .blurb-author {
+  margin-bottom: .125rem;
+  color: var(--site-muted);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.footnote-preview > .blurb-author + strong {
+  display: block;
+  line-height: 1.3;
+}
+
 @media print {
   .footnote-preview { display: none; }
 }
@@ -100,6 +114,12 @@
 }
 
 .related-posts svg { flex: none; }
+
+.related-posts .related-kind {
+  margin-inline-start: .35em;
+  font-size: .8rem;
+  color: var(--site-muted);
+}
 
 .related-posts a:hover,
 .related-posts a:focus-visible {

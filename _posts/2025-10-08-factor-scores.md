@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Some questions on a questionnaire measure the thing you’re interested in much better than others. It would be nice if this fact factored into how we scored the questionnaire."
 title: "Use Factor Scores, Not Sum Scores"
 date: 2025-10-08
 last_modified_at: 2026-06-07

@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "To be honest, I wouldn't read this. It's AI slop. Pangram doesn't seem to think so though."
 title: "GPT-6.2 Beats Pangram 4.1"
 versions:
   A: "How Much Longer Will AI Detection Work?"

@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Men score higher than women on the Systemizing Quotient. They’re also more interested in cars. These two findings are more related than you might think."
 title: "Against the Empathizing-Systemizing Theory of Autism"
 date: 2025-06-19
 permalink: /systemizing/

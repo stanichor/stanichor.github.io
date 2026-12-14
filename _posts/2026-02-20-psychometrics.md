@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "I’d like more people to understand what I’m talking about when I write about psychometrics. Here are some resources I’ve found useful."
 title: "Resources for Understanding Psychometrics"
 date: 2026-02-20
 permalink: /psychometrics/
@@ -15,6 +16,7 @@ related:
 I enjoy [writing](https://stanichor.net/nerd-scale/) [about](https://stanichor.net/acquiescence/) [psychometrics](https://stanichor.net/mediation/). I also enjoy people reading what I write. Unfortunately, I don’t think many people do, and a big reason is probably that few people actually understand psychometrics. To help with that, I’m sharing some resources that make the field more accessible.
 
 The [Personality Project](<https://www.personality-project.org/>) has a surprisingly nice (and free) textbook which covers the basics.
+
 - [Chapter 4 - Covariance, Regression, and Correlation](<https://www.personality-project.org/r/book/chapter4.pdf>): Explains covariance, correlation, and other measures of association, along with issues that affect correlations (e.g., restriction of range, spurious correlations, Simpson's paradox, etc.)
 - [Chapter 6 - Constructs, Components, and Factor Models](<https://www.personality-project.org/r/book/Chapter6.pdf>): Introduces Principal Components Analysis (PCA), exploratory factor analysis, confirmatory factor analysis, and higher-order factor models. Discusses how factors are extracted, rotated, transformed, and compared. Also covers multidimensional scaling, and some cluster analysis methods used in psychometrics.
 - [Chapter 7 - Classical Test Theory and the Measurement of Reliability](<https://www.personality-project.org/r/book/Chapter7.pdf>): Covers classical test theory + the various measures of reliablity (of which there are *many*).

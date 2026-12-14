@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "How do LessWrong readers, SSC/ACX readers, and effective altruists differ demographically? I plot the survey results going back as far as I could find them."
 title: "Rationalist(-Adjacent) Demographics"
 date: 2025-07-17
 permalink: /rat-demographics/

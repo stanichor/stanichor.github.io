@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "What do Japan’s lackluster economic growth, the effectiveness of Burrows’s Delta, and the success of randomly weighted linear models have in common? They’ve all been given unnecessarily complicated explanations."
 title: "Galaxy-Brained Explanations"
 date: 2025-10-12
 permalink: /galaxy-brain/

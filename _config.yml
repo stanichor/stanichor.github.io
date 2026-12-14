@@ -44,6 +44,11 @@ defaults:
       path: ""  # Applies to all files
     values:
       layout: default  # Uses your custom layout
+      image:
+        path: /assets/images/stanichor.png
+        alt: Stanichor profile picture
+      twitter:
+        card: summary
 plugins:
   - jekyll-feed
   - jekyll-redirect-from

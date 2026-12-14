@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "You can't derive morality from game theory. Not unless you're willing to endorse racism."
 title: "Game theory does not imply we get (or do) nice things"
 date: 2025-12-18
 permalink: /game-theory/
@@ -27,9 +28,9 @@ To escape this bind, we need repetition. In the Iterated Prisoner’s Dilemma, [
 
 If you care about utility[^utility], then you *want* your opponent to cooperate while you defect. If you are playing against Cooperate-Bot[^cooperate-bot], then the optimal action—by the previous logic, the righteous action—is to defect. That doesn't sound right. It cannot be moral to defect against those who cooperate so unselfishly with us. And indeed, it is not[^nice].
 
-At this point in the essay, I want to say, “The moral action is not necessarily the game-theoretically correct one.” But that is not quite true. The real problem is that, as [Eliezer Yudkowsky notes](https://www.lesswrong.com/posts/HFyWNBnDNEDsDNLrZ/the-true-prisoner-s-dilemma), “the standard visualization of the [Prisoner’s Dilemma](http://en.wikipedia.org/wiki/Prisoner%27s_dilemma) is fake.” The choices themselves hint at this fakeness: cooperate or defect. We do not actually want to defect; we want to cooperate. Cooperation is Good. Defection is Bad. 
+At this point in the essay, I want to say, “The moral action is not necessarily the game-theoretically correct one.” But that is not quite true. The real problem is that, as [Eliezer Yudkowsky notes](https://www.lesswrong.com/posts/HFyWNBnDNEDsDNLrZ/the-true-prisoner-s-dilemma), “the standard visualization of the [Prisoner’s Dilemma](http://en.wikipedia.org/wiki/Prisoner%27s_dilemma) is fake.” The choices themselves hint at this fakeness: cooperate or defect. We do not actually want to defect; we want to cooperate. Cooperation is Good. Defection is Bad.
 
-As humans, we have a sense of fairness, empathy, and altruism. When playing the Prisoner’s Dilemma, we ask how to ensure mutual cooperation, and we elevate Tit-For-Tat as the pinnacle of IPD strategies, conveniently ignoring that, given the payoffs as stated, we should be trying to trick the other player into cooperating while we defect, repeatedly. If one considers a *true* Prisoner’s Dilemma[^true-pd]–that is, one in which the specified payoffs reflect our actual human preferences–then one really does want to take the game-theoretically correct action. 
+As humans, we have a sense of fairness, empathy, and altruism. When playing the Prisoner’s Dilemma, we ask how to ensure mutual cooperation, and we elevate Tit-For-Tat as the pinnacle of IPD strategies, conveniently ignoring that, given the payoffs as stated, we should be trying to trick the other player into cooperating while we defect, repeatedly. If one considers a *true* Prisoner’s Dilemma[^true-pd]–that is, one in which the specified payoffs reflect our actual human preferences–then one really does want to take the game-theoretically correct action.
 
 The moral action *is* the game-theoretically correct one ...if you actually take care to calculate payoffs according to your actual preferences, which includes your moral values. These values are not grounded in game theory; they come from a source outside of it and are merely taken as inputs. And you really do have to calculate: labeling the “good” action as Cooperate and the “bad” action as Defect is not enough. In any case, there are many more games than the Prisoner’s Dilemma and its variants, but the same logic holds for all of them.
 

@@ -1,9 +1,14 @@
 ---
 layout: post
+blurb: "Explore how interest in various kinks differs by age, sex, and gender identity, controlling for general kinkiness."
 title: "Kink Age Effects"
 date: 2026-09-10
 permalink: /kink-age-effects/
 categories:
+related:
+  - /kink-factors/
+  - /general-kink/
+  - /tailcalled-gender/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/kink-age-effects.css' | relative_url }}">

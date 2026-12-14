@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "If there’s already more good stuff than I could watch in a lifetime, why watch a show as it airs? Well, for one thing, that’s when everyone else is watching it."
 title: "Why Consume Recent Media?"
 date: 2025-11-21
 permalink: /recent-media/

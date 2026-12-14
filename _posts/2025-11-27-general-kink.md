@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Suppose people who are into your kink are disproportionately likely to be into my kink. How much of this is just due to the fact that some people are really kinky?"
 title: "Modeling the General Kink Factor"
 date: 2025-11-27
 permalink: /general-kink/
@@ -7,7 +8,7 @@ redirect_from:
   - /general-kink-factor/
 category: human-traits
 related:
-  - /tailcalled-gender/
+  - /kink-age-effects/
   - /acquiescence/
   - /kink-factors/
 ---

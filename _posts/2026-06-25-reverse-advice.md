@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Almost everyone uses \"reverse this advice\" wrong. This is because they're larpers who haven't read the source material. But I have, and I'm here to set things right."
 title: "Contra Seemingly Everyone on Reversing Advice"
 date: 2026-06-25
 permalink: /reverse-advice/

@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "I factor analyzed Aella's kink survey separately for cis/trans men/women. The romance factor looks the same across all four groups. A lot of other factors don't."
 title: "Factor Analysis of Kink Preferences"
 date: 2025-06-18
 last_modified_at: 2026-09-10
@@ -8,8 +9,8 @@ redirect_from:
   - /kink-factor-analysis/
 category: human-traits
 related:
+  - /kink-age-effects/
   - /general-kink/
-  - /attraction-to-men/
   - /tailcalled-gender/
 ---
 

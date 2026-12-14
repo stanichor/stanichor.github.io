@@ -1,11 +1,12 @@
 ---
 layout: post
+blurb: "I used 1,128 MovieLens tags and elastic net regression to predict how much I’d like a movie. This worked about as well as asking the cheapest GPT model I tried and took considerably more effort. Just ask an AI what to watch."
 title: "Predicting My Movie Ratings"
 date: 2026-10-17
 permalink: /predicting-movie-ratings/
 category: media-taste
 related:
-  - /have-movies-gotten-worse/
+  - /your-movie-preferences/
   - /star-ratings/
   - /movie-preferences/
 ---

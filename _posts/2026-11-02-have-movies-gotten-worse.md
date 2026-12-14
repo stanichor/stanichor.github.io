@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "I found pretty convincing evidence that movies have gotten worse. That is, until I took into account selection effects."
 title: "Have Movies Gotten Worse?"
 date: 2026-11-02
 permalink: /have-movies-gotten-worse/

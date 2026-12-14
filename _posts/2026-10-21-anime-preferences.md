@@ -1,14 +1,15 @@
 ---
 layout: post
+blurb: "Who has better taste in anime, Slice of Life fans or Ecchi fans? Depends on how we define good taste. Fortunately, I get to define good taste."
 title: "The Structure of Anime Preferences"
 date: 2026-10-21
 last_modified_at: 2026-10-24
 permalink: /anime-preferences/
 category: media-taste
 related:
+  - /anime-rankings/
   - /movie-preferences/
   - /anime-quality/
-  - /predicting-movie-ratings/
 ---
 
 I'm on a roll, so now we're going to look at the structure of anime preferences: how people differ in the anime genres they like and dislike.

@@ -1,15 +1,26 @@
+---
+layout: null
+---
 (() => {
-  const refs = document.querySelectorAll('.site-content a.footnote[href^="#"]');
-  if (!refs.length) return;
+  const previews = new Map([
+    {% assign entries = site.posts | concat: site.interactives %}
+    {% for entry in entries %}{% if entry.blurb %}
+    [{{ entry.url | relative_url | jsonify }}, { title: {{ entry.title | jsonify }}, html: {{ entry.blurb | markdownify | strip | jsonify }} }],
+    {% endif %}{% endfor %}
+  ]);
+  const site = new URL({{ site.url | jsonify }});
+  const refs = document.querySelectorAll('.site-content a[href]');
 
   const preview = document.createElement('div');
   preview.className = 'markdown-body footnote-preview';
   let active;
   let timer;
+  let hoverTimer;
   let touchRef;
   let pinned = false;
 
   function close() {
+    clearTimeout(hoverTimer);
     clearTimeout(timer);
     preview.remove();
     active = null;
@@ -18,6 +29,7 @@
 
   function leave() {
     // Allow the pointer to cross the gap between the link and the preview.
+    clearTimeout(hoverTimer);
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (!pinned && !active?.matches(':focus-visible, :hover') &&
@@ -32,6 +44,12 @@
     const gap = 8;
     const { clientWidth, clientHeight } = document.documentElement;
     if (rect.bottom < 0 || rect.top > clientHeight) return close();
+    if (preview.classList.contains('list-blurb') &&
+        rect.right + gap + preview.offsetWidth <= clientWidth - margin) {
+      preview.style.left = rect.right + gap + 'px';
+      preview.style.top = Math.max(margin, Math.min(rect.top, clientHeight - preview.offsetHeight - margin)) + 'px';
+      return;
+    }
     const left = rect.left + (rect.width - preview.offsetWidth) / 2;
     const above = rect.top - preview.offsetHeight - gap;
     preview.style.left = Math.max(margin, Math.min(left, clientWidth - preview.offsetWidth - margin)) + 'px';
@@ -39,11 +57,24 @@
   }
 
   function show(ref, note, pin = false) {
+    clearTimeout(hoverTimer);
     clearTimeout(timer);
     pinned = pin;
     if (active === ref) return;
     active = ref;
-    const copy = note.cloneNode(true);
+    const isPost = typeof note.html === 'string';
+    const inline = isPost && ref.closest('.post-content') && !ref.closest('.related-posts');
+    preview.classList.toggle('list-blurb', isPost && !inline);
+    const copy = isPost ? document.createElement('div') : note.cloneNode(true);
+    if (isPost) copy.innerHTML = note.html;
+    if (inline) {
+      const author = document.createElement('div');
+      author.className = 'blurb-author';
+      author.textContent = {{ site.title | jsonify }};
+      const title = document.createElement('strong');
+      title.textContent = note.title;
+      copy.prepend(author, title);
+    }
     copy.querySelectorAll('.reversefootnote, script').forEach(el => el.remove());
     copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     preview.replaceChildren(...copy.childNodes);
@@ -60,6 +91,27 @@
   document.addEventListener('pointercancel', () => { touchRef = null; });
 
   for (const ref of refs) {
+    if (!ref.matches('a.footnote[href^="#"]')) {
+      if (ref.origin !== location.origin && ref.origin !== site.origin) continue;
+      const path = ref.pathname.replace(/\/?$/, '/');
+      const blurb = previews.get(path);
+      if (!blurb || path === location.pathname) continue;
+      function schedule() {
+        clearTimeout(timer);
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => show(ref, blurb), 250);
+      }
+      ref.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch') schedule();
+      });
+      ref.addEventListener('focus', () => {
+        if (ref.matches(':focus-visible')) schedule();
+      });
+      ref.addEventListener('pointerleave', leave);
+      ref.addEventListener('blur', leave);
+      ref.addEventListener('click', close);
+      continue;
+    }
     const note = document.getElementById(decodeURIComponent(ref.hash.slice(1)));
     if (!note) continue;
     ref.setAttribute('aria-describedby', note.id);

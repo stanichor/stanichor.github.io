@@ -5,7 +5,18 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-{% seo %}
+{%- capture metadata -%}{% seo %}{%- endcapture -%}
+{%- if page.blurb and page.description == nil -%}
+  {% comment %}Jekyll SEO uses the excerpt or site description. Replace that value in the meta tags and JSON-LD.{% endcomment %}
+  {%- assign fallback = metadata | split: '<meta name="description" content="' | last | split: '"' | first -%}
+  {%- assign blurb = page.blurb | markdownify | strip_html | normalize_whitespace | escape_once -%}
+  {%- assign fallback_attr = fallback | prepend: 'content="' | append: '"' -%}
+  {%- assign blurb_attr = blurb | prepend: 'content="' | append: '"' -%}
+  {%- assign fallback_json = fallback | jsonify | prepend: '"description":' -%}
+  {%- assign blurb_json = blurb | jsonify | prepend: '"description":' -%}
+  {%- assign metadata = metadata | replace: fallback_attr, blurb_attr | replace: fallback_json, blurb_json -%}
+{%- endif %}
+{{ metadata }}
     {% feed_meta %}
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v={{ site.github.build_revision }}">
@@ -32,7 +43,7 @@
     <div class="site-header markdown-body">
       {% include header.html %}
     </div>
-    <div class="site-content my-5 markdown-body">
+    <div class="site-content post-content my-5 markdown-body">
       {% if page.versions %}
         <div class="post-versions" role="group" aria-label="Post version" hidden>
           {% for version in page.versions %}
@@ -59,7 +70,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
     <script>anchors.add();</script>
     <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
-    <script src="{{ '/assets/js/footnotes.js' | relative_url }}" defer></script>
     {% if page.versions %}
       <script src="{{ '/assets/js/post-versions.js' | relative_url }}" defer></script>
     {% endif %}

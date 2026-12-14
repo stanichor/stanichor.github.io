@@ -1,9 +1,14 @@
 ---
 layout: post
+blurb: "Get a better estimate of your IQ from your Open Psychometrics test results using data from a study in which participants also took the WASI-II."
 title: "Open Psychometrics FSIQ Calculator"
 date: 2026-10-20
 permalink: /fsiq-calculator/
 categories:
+related:
+  - /rat-iq/
+  - /oblique-iq/
+  - /factor-scores/
 ---
 
 Open Psychometrics has a [Full Scale IQ Test](https://openpsychometrics.org/tests/FSIQ/) you can take. Unfortunately, the Full Scale IQ score it calculates from the subscales is a bit wonky (e.g., you can score above average on every subscale yet get a below-average FSIQ). Fortunately, there's been a [real™ study](https://doi.org/10.31234/osf.io/7csvm) in which participants took both the Open Psychometrics test and a real IQ test (WASI-II), and the data are openly available, so we can use the Open Psychometrics scores to obtain hopefully better estimates of our IQs.

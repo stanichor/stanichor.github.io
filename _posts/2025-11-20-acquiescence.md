@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Some people will agree with just about anything you ask them, including the opposite of something they just agreed with. What does this do to your survey data? (Terrible things.)"
 title: "Understanding Acquiescence Bias"
 date: 2025-11-20
 permalink: /acquiescence/

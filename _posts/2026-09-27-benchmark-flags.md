@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Suppose the better an AI model is, the more likely it is to pick a particular “wrong” answer. At some point you might want to check the answer key."
 title: "How to Spot Suspicious Questions in AI Benchmarks"
 date: 2026-09-27
 permalink: /benchmark-flags/

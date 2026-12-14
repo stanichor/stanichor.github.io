@@ -1,9 +1,13 @@
 ---
 layout: post
+blurb: "A simulation of how preferences for high-status neighbors, differences in wealth, and preferences for one's own group contribute to residential segregation."
 title: "Status, Wealth, and Neighborhood Sorting"
 date: 2026-09-19
 permalink: /neighborhood-sorting/
 categories:
+related:
+  - /segregation/
+  - /ses/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/neighborhood-sorting.css' | relative_url }}">

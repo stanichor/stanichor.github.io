@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "What do scars, sweat, and a cocky attitude have in common? They all load on the same factor in a survey of what women find attractive in men."
 title: "Factors of Attraction Towards Men: A Replication"
 date: 2026-09-25
 permalink: /attraction-to-men/

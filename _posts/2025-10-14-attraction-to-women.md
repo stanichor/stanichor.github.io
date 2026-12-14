@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "Do men who like adventurous women also like women who can dance? Yes. I factor analyzed a survey of what men find attractive in women."
 title: "Factors of Attraction Towards Women: A Replication"
 date: 2025-10-14
 last_modified_at: 2026-09-11

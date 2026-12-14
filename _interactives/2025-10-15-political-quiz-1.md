@@ -1,9 +1,14 @@
 ---
 layout: post
+blurb: "Answer a series of political questions to see how liberal you are and which political party you're most likely to identify with."
 title: "Political Quiz #1"
 date: 2025-10-15
 permalink: /political-quiz-1/
 categories: 
+related:
+  - /not-ea/
+  - /ea-left-wing/
+  - /rat-demographics/
 ---
 The following quiz is based on the questions used in the study, [Attitude networks as intergroup realities: Using network-modelling to research attitude-identity relationships in polarized political contexts](https://bpspsychub.onlinelibrary.wiley.com/doi/epdf/10.1111/bjso.12665). The study is popular for showing that there's more diversity of thought on the Right than the Left. Though one might be skeptical of such claims, a [re-analysis by Leon Voss](https://www.leonvoss.com/p/reanalysis-of-the-political-diversity) shows that the claims are valid, at least within their sample. 
 

@@ -1,9 +1,10 @@
+{% assign related_candidates = site.posts | concat: site.interactives %}
 {% capture related_links %}
   {% for path in page.related %}
-    {% assign related_post = site.posts | where: "url", path | first %}
+    {% assign related_post = related_candidates | where: "url", path | first %}
     {% if related_post and related_post.url != page.url %}
       <a href="{{ related_post.url | relative_url }}">
-        <span>{{ related_post.title | escape }}</span>
+        <span>{{ related_post.title | escape }}{% if related_post.collection == "interactives" %} <small class="related-kind">Interactive</small>{% endif %}</span>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 12h14m-7-7 7 7-7 7"/>
         </svg>
@@ -14,7 +15,7 @@
 {% assign related_links = related_links | strip %}
 {% unless related_links == empty %}
   <nav class="related-posts" aria-labelledby="related-posts-title">
-    <div id="related-posts-title">Related posts</div>
+    <div id="related-posts-title">Related</div>
     {{ related_links }}
   </nav>
 {% endunless %}

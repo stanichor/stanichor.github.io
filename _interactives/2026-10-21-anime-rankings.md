@@ -1,9 +1,13 @@
 ---
 layout: post
+blurb: "Rank anime by how highly viewers rate them or by how much better they perform than you'd expect given their genres."
 title: "Anime Rankings"
 date: 2026-10-21
 permalink: /anime-rankings/
 categories:
+related:
+  - /anime-preferences/
+  - /anime-quality/
 ---
 
 Rank anime by their consensus scores or by how much they exceed what their genres would predict. Scores are displayed on a 10-point scale[^star]. For the preference model behind these scores, see [The Structure of Anime Preferences](/anime-preferences/).

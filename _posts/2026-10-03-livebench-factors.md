@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "If I tell you how good an LLM is at fixing typos, what does that tell you about how good it is at programming? Quite a bit, actually."
 title: "LiveBench Mostly Measures One General Ability"
 date: 2026-10-03
 permalink: /livebench-factors/

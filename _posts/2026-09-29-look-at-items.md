@@ -1,5 +1,6 @@
 ---
 layout: post
+blurb: "There’s so much alpha in reading the questions psychologists ask people. So much alpha."
 title: "#AlwaysLookAtTheItems"
 date: 2026-09-29
 permalink: /look-at-items/
