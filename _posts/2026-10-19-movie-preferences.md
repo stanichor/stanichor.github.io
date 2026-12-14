@@ -103,6 +103,7 @@ The interactive below shows this estimated distribution of preferences across mo
   </div>
   <span class="preference-prior-status" data-role="status" aria-live="polite"></span>
 </section>
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
 <script src="/assets/js/movie-preference-prior.js" defer></script>
 
 ## Preference Factors

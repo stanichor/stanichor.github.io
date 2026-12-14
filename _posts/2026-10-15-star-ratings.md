@@ -17,7 +17,7 @@ Gwern says that [star ratings suck](https://gwern.net/resorter). And everyone el
 <div style="text-align: center;">
     <figure>
         <a href="https://xkcd.com/1098/">
-            <img src="/assets/images/star-ratings/star_ratings_2x.png" width="299" height="311" alt="xkcd comic about how online star ratings cluster at five, four and a half, and four stars" title="I got lost and wandered into the world's creepiest cemetery, where the headstones just had names and star ratings. Freaked me out. When I got home I tried to leave the cemetery a bad review on Yelp, but as my hand hovered over the 'one star' button I felt this distant chill ...">
+            <img src="/assets/images/star-ratings/star_ratings_2x.png" width="299" height="311" alt="xkcd’s guide to online ratings. Five stars means only one review, four and a half means excellent, four means OK, and everything lower means crap." title="I got lost and wandered into the world's creepiest cemetery, where the headstones just had names and star ratings. Freaked me out. When I got home I tried to leave the cemetery a bad review on Yelp, but as my hand hovered over the 'one star' button I felt this distant chill ...">
         </a>
         <figcaption><a href="https://xkcd.com/1098/">XKCD #1098</a></figcaption>
     </figure>
@@ -227,11 +227,11 @@ First, let's take a look at the correlations between the rating systems.
         <label for="correlation-raw">Raw correlations</label>
     </div>
     <figure class="correlation-panel correlation-latent-panel">
-        <a href="/assets/images/star-ratings/latent-rating-system-correlations.png"><img src="/assets/images/star-ratings/latent-rating-system-correlations.png" alt="Pairwise latent correlations among Openskill, BT, and the six star-rating systems, with 90% credible intervals."></a>
+        <a href="/assets/images/star-ratings/latent-rating-system-correlations.png"><img src="/assets/images/star-ratings/latent-rating-system-correlations.png" alt="Latent correlations between star scales range from 0.91 to 0.98. OpenSkill and Bradley–Terry correlate 0.87 with each other."></a>
         <figcaption><a href="/assets/images/star-ratings/latent-rating-system-correlations.png">View full-size image</a></figcaption>
     </figure>
     <figure class="correlation-panel correlation-raw-panel">
-        <a href="/assets/images/star-ratings/raw-rating-system-correlations.png"><img src="/assets/images/star-ratings/raw-rating-system-correlations.png" alt="Raw Pearson correlations among Openskill, BT, and the six star-rating systems, with 90% bootstrap intervals."></a>
+        <a href="/assets/images/star-ratings/raw-rating-system-correlations.png"><img src="/assets/images/star-ratings/raw-rating-system-correlations.png" alt="Raw correlations range from 0.74 for OpenSkill versus two stars to 0.93 for five versus ten stars and nine versus ten stars."></a>
         <figcaption><a href="/assets/images/star-ratings/raw-rating-system-correlations.png">View full-size image</a></figcaption>
     </figure>
 </div>
@@ -241,7 +241,7 @@ These are some pretty high correlations. In fact, the first principal component 
 Looking at the factor loadings, the weakest loadings (though still quite strong) belong to the comparison-based rating systems.
 
 <figure style="margin: 1.5rem 0; text-align: center;">
-    <a href="/assets/images/star-ratings/one-factor-hierarchical-loadings.png"><img src="/assets/images/star-ratings/one-factor-hierarchical-loadings.png" style="width: 100%; height: auto;" alt="Movie Rating Loadings: posterior mean and 90% interval for each rating system's loading on the one-factor movie-quality model."></a>
+    <a href="/assets/images/star-ratings/one-factor-hierarchical-loadings.png"><img src="/assets/images/star-ratings/one-factor-hierarchical-loadings.png" style="width: 100%; height: auto;" alt="The six star scales load between 0.96 and 0.98 on movie quality, compared with 0.94 for Bradley–Terry and 0.91 for OpenSkill."></a>
 </figure>
 
 Why is this? I suspect there's simply more noise in the comparison-based ratings. I find it pretty easy to rate movies using stars. Determining whether I liked a movie or not takes practically no effort. Even determining whether a movie is a 7 vs. 8 on a 10-point scale isn't that hard. But comparison-based rating systems require more fine-grained judgments than simply placing movies into one of 10 buckets, and that's harder. Sure, if I'm having a hard time choosing between two movies, I can declare a tie. But looking back, it seems that while sometimes I do declare a tie, other times I pick one movie over the other. This inconsistency introduces noise, weakening the relationship between the ratings and my underlying evaluation of movie quality.
@@ -280,9 +280,10 @@ So, star ratings seem to be better than comparison-based ratings, but which star
 <figure class="rating-information" data-star-rating-information data-src="/assets/jsons/star-rating-information.json">
     <figcaption>Movie Rating Information Functions</figcaption>
     <p class="rating-information-help">Click curves or labels to highlight and compare them.</p>
-    <div class="rating-information-viewport"><a href="/assets/images/star-ratings/rating-system-information-functions.png"><img src="/assets/images/star-ratings/rating-system-information-functions.png" alt="Information functions for six star-rating systems, Openskill, and BT, across latent movie quality."></a></div>
+    <div class="rating-information-viewport"><a href="/assets/images/star-ratings/rating-system-information-functions.png"><img src="/assets/images/star-ratings/rating-system-information-functions.png" alt="Two stars give the most information near the middle but quickly lose precision at the extremes. Nine and ten stars stay informative across a wider range."></a></div>
     <span class="rating-information-status" aria-live="polite"></span>
 </figure>
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
 <script src="/assets/js/star-rating-information.js" defer></script>
 
 From the chart above, it's obvious that, say, the 5-star rating system mogs the 3-star system, and the 9-star system mogs the 7-star system. But for other comparisons, it's much harder to get a clear answer. For example, compared to the 5-star system, the 7-star system covers a broader range, but within the range where they substantially overlap, the 5-star system provides more information (except around a latent quality of ~0.5). And comparing the 2-star system to the 3-star system, while the 2-star system is much better around ~0.2, once we get farther from that, the 3-star system is better. So, let's use mutual information to summarize how much information we get from each rating system.

@@ -205,14 +205,14 @@
         } else {
           visibleGroups.add(group.id);
         }
-        renderLegend();
+        button.setAttribute("aria-pressed", String(visibleGroups.has(group.id)));
         renderChart();
       });
       legend.appendChild(button);
     });
   }
 
-  function renderTooltip(tooltip, hoverLayer, item, age, x, y, width) {
+  function renderTooltip(tooltip, hoverLayer, item, age, x, y, width, announce = true) {
     const rows = rowsAtAge(item, age);
     hoverLayer.replaceChildren();
     tooltip.replaceChildren();
@@ -274,7 +274,7 @@
       tooltip.style.left = "0.75rem";
       tooltip.style.right = "auto";
     }
-    hoverReadout.textContent = spoken.join(" ");
+    if (announce) hoverReadout.textContent = spoken.join(" ");
   }
 
   function renderChart() {
@@ -415,7 +415,7 @@
       const bounds = svg.getBoundingClientRect();
       const svgX = ((event.clientX - bounds.left) / bounds.width) * width;
       const estimatedAge = 20 + ((svgX - margin.left) / (innerRight - margin.left)) * 40;
-      renderTooltip(tooltip, hoverLayer, selectedItem, nearestValue(availableAges, estimatedAge), x, y, width);
+      renderTooltip(tooltip, hoverLayer, selectedItem, nearestValue(availableAges, estimatedAge), x, y, width, event.type === "pointerdown");
     }
 
     overlay.addEventListener("pointermove", showFromPointer);
@@ -427,6 +427,11 @@
       }
     });
     svg.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        tooltip.hidden = true;
+        hoverLayer.replaceChildren();
+        return;
+      }
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       if (!availableAges.length) return;
@@ -442,6 +447,18 @@
 
     svg.append(grid, ribbons, lines, hoverLayer, overlay);
     plot.replaceChildren(svg, tooltip);
+    const trends = dataset.groups.filter(group => visibleGroups.has(group.id)).map(group => {
+      const rows = selectedItem.series[group.id];
+      if (!rows.length) return group.id + ": no estimates.";
+      const last = rows[rows.length - 1];
+      return group.id + ": " + formatEstimate(rows[0][1]) + " at age " + rows[0][0] +
+        " to " + formatEstimate(last[1]) + " at age " + last[0] + ".";
+    });
+    svg.setAttribute("aria-description", trends.join(" ") || "All groups hidden.");
+    chartData.table(plot, selectedItem.label + " by age (latent-response SDs)",
+      ["Age", "Group", "Mean", "90% lower", "90% upper"],
+      () => availableAges.flatMap(age => rowsAtAge(selectedItem, age).map(({group, row}) =>
+        [age, group.id, ...row.slice(1, 4).map(formatEstimate)])));
     title.textContent = selectedItem.label;
     status.hidden = true;
     currentHoverAge = null;
@@ -524,7 +541,7 @@
     contrastVarianceBar.setAttribute("role", "img");
   }
 
-  function renderContrastTooltip(tooltip, hoverLayer, item, values, view, x, y, width) {
+  function renderContrastTooltip(tooltip, hoverLayer, item, values, view, x, y, width, announce) {
     hoverLayer.replaceChildren(svgElement("circle", {
       cx: x(values[view.x]),
       cy: y(values[view.y]),
@@ -580,7 +597,7 @@
       tooltip.style.left = "auto";
       tooltip.style.right = "0.75rem";
     }
-    contrastReadout.textContent = spoken.join(" ");
+    if (announce) contrastReadout.textContent = spoken.join(" ");
   }
 
   function renderContrastChart() {
@@ -600,7 +617,7 @@
       role: "img",
       tabindex: "0",
       "aria-label": CONTRASTS[view.x].label + " by " + CONTRASTS[view.y].label +
-        " across kink items. Use left and right arrow keys to inspect items."
+        " across kink items. Use left and right arrows to inspect items and Enter to select one."
     });
     const grid = svgElement("g");
     const points = svgElement("g");
@@ -700,9 +717,9 @@
       }));
     }
 
-    function showItem(entry) {
+    function showItem(entry, announce = true) {
       currentContrastItemIndex = plottedItems.indexOf(entry);
-      renderContrastTooltip(tooltip, hoverLayer, entry.item, entry.values, view, x, y, width);
+      renderContrastTooltip(tooltip, hoverLayer, entry.item, entry.values, view, x, y, width, announce);
     }
 
     function itemFromPointer(event) {
@@ -728,7 +745,7 @@
       fill: "transparent"
     });
     overlay.addEventListener("pointermove", function (event) {
-      showItem(itemFromPointer(event));
+      showItem(itemFromPointer(event), false);
     });
     overlay.addEventListener("pointerdown", function (event) {
       chooseItem(itemFromPointer(event).item);
@@ -739,6 +756,17 @@
       }
     });
     svg.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        tooltip.hidden = true;
+        hoverLayer.replaceChildren();
+        return;
+      }
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        chooseItem(plottedItems[currentContrastItemIndex ?? 0].item);
+        contrastPlot.querySelector("svg").focus({preventScroll: true});
+        return;
+      }
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       let index = currentContrastItemIndex == null ? 0 : currentContrastItemIndex;
@@ -752,6 +780,12 @@
 
     svg.append(grid, points, overlay, hoverLayer);
     contrastPlot.replaceChildren(svg, tooltip);
+    const keys = [view.x, view.y, ...Object.keys(CONTRASTS).filter(key => key !== view.x && key !== view.y)];
+    chartData.table(contrastPlot, "Item contrasts and underlying group effects",
+      ["Item", ...keys.map(key => CONTRASTS[key].label), ...dataset.groups.map(group => group.id)],
+      () => plottedItems.map(({item, values}) => [item.label,
+        ...keys.map(key => formatEstimate(values[key]) + " (" + contrastDirection(key, values[key]) + ")"),
+        ...item.group_effects.map(formatEstimate)]));
     contrastStatus.hidden = true;
     currentContrastItemIndex = null;
     showSelectedItem();

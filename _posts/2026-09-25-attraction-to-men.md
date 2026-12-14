@@ -76,7 +76,7 @@ Parallel analysis suggested nine factors. Expand each factor below for its inter
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/visualized-ruggedness.png" alt="Ruggedness factor illustration" width="600">
+        <img src="/assets/images/female-attraction/visualized-ruggedness.png" alt="Ruggedness. A muscular man in a sleeveless work shirt, jeans and boots stands outside a garage beside a motorcycle and a car with its hood up." width="600">
     </figure>
 </div>
 
@@ -107,7 +107,7 @@ This factor indicates a preference for roughness and danger. The items dealing w
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/visualized-companionability.png" alt="Companionability factor illustration" width="600">
+        <img src="/assets/images/female-attraction/visualized-companionability.png" alt="Companionability. A smiling man in sunglasses, a floral shirt and red shorts dances by a pool beside a barbecue." width="600">
     </figure>
 </div>
 
@@ -137,7 +137,7 @@ This factor represents a preference for a warm, lively, enjoyable personality. T
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/visualized-affluence.png" alt="Affluence factor illustration" width="600">
+        <img src="/assets/images/female-attraction/visualized-affluence.png" alt="Affluence. A man in cream trousers and sunglasses stands with a suitcase beside a white sports car outside a modern villa." width="600">
     </figure>
 </div>
 
@@ -159,7 +159,7 @@ Honestly, there's not much to say here: this factor is obvious and only has a me
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/visualized-boyishness.png" alt="Boyishness factor illustration" width="600">
+        <img src="/assets/images/female-attraction/visualized-boyishness.png" alt="Boyishness. A slim, tousle-haired man in a loose white shirt and rolled-up blue trousers walks along a palm-lined waterfront." width="600">
     </figure>
 </div>
 
@@ -187,7 +187,7 @@ This factor indicates a preference for youthful prettiness. The age component is
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/visualized-intellect.png" alt="Intellect factor illustration" width="600">
+        <img src="/assets/images/female-attraction/visualized-intellect.png" alt="Intellect. A man with a sweater draped over his shoulders carries books past a modern campus building." width="600">
     </figure>
 </div>
 
@@ -214,7 +214,7 @@ This factor indicates a preference for intelligence in all its forms: education,
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/visualized-pigmentation.png" alt="Pigmentation factor illustration" width="600">
+        <img src="/assets/images/female-attraction/visualized-pigmentation.png" alt="Pigmentation. A dark-skinned man with short black hair wears a white shirt and light trousers in a sunlit courtyard." width="600">
     </figure>
 </div>
 
@@ -239,7 +239,7 @@ This is a factor that I was not expecting, yet it's fairly straightforward: it r
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/visualized-adiposity.png" alt="Adiposity factor illustration" width="600">
+        <img src="/assets/images/female-attraction/visualized-adiposity.png" alt="Adiposity. A heavyset man in a blue polo and khakis stands with his hands in his pockets on a terrace." width="600">
     </figure>
 </div>
 
@@ -261,7 +261,7 @@ This is another straightforward factor: it represents a preference for fat men, 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/visualized-bohemianism.png" alt="Bohemianism factor illustration" width="600">
+        <img src="/assets/images/female-attraction/visualized-bohemianism.png" alt="Bohemianism. A long-haired man in a patterned shirt and flowing trousers stands in a studio filled with books, paintings and a guitar." width="600">
     </figure>
 </div>
 
@@ -289,7 +289,7 @@ This factor indicates a preference for an artistic, expressive, unconventional p
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/visualized-virility.png" alt="Virility factor illustration" width="600">
+        <img src="/assets/images/female-attraction/visualized-virility.png" alt="Virility. A broad-shouldered, muscular man in a fitted white T-shirt stands on stone steps overlooking the sea." width="600">
     </figure>
 </div>
 
@@ -334,7 +334,7 @@ At this point, I should mention [acquiescence bias](/acquiescence/). Acquiescenc
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/acquiescence-opposite-pairs.png" width="600">
+        <img src="/assets/images/female-attraction/acquiescence-opposite-pairs.png" width="600" alt="Some respondents like or dislike both traits in an opposing pair, even for young versus older men and shy men versus the life of the party.">
     </figure>
 </div>
 
@@ -346,7 +346,7 @@ For this reason, I've modeled an acquiescence factor that affects all items equa
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/factor-correlation.png" alt="Correlations among the nine preference factors" width="800">
+        <img src="/assets/images/female-attraction/factor-correlation.png" alt="The strongest negative correlations are Ruggedness with Boyishness (−0.42) and Bohemianism with Virility (−0.37)." width="800">
     </figure>
 </div>
 
@@ -366,7 +366,7 @@ Let's take a look at some of the correlations[^correlation] between preferences 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/preference-personality.png" alt="Preferences and personality factor-score regressions" width="600">
+        <img src="/assets/images/female-attraction/preference-personality.png" alt="Most personality associations are small. Conscientiousness is negatively associated with preferences for Ruggedness and Adiposity, both around −0.20." width="600">
     </figure>
 </div>
 
@@ -383,7 +383,7 @@ The political items used were:
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/preference-politics.png" alt="Preferences and politics factor-score regressions" width="600">
+        <img src="/assets/images/female-attraction/preference-politics.png" alt="Preference for Bohemianism has the strongest political associations, negative for support for hierarchy (−0.42) and positive for equality (0.41)." width="600">
     </figure>
 </div>
 
@@ -397,7 +397,7 @@ Finally, social desirability:
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/female-attraction/social-desirability.png" alt="Social desirability factor-score regressions" width="600">
+        <img src="/assets/images/female-attraction/social-desirability.png" alt="Social desirability is most positively associated with preferences for Companionability and Intellect and most negatively with Ruggedness and Adiposity." width="600">
     </figure>
 </div>
 

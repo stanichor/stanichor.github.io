@@ -77,7 +77,7 @@ Parallel analysis suggested eight factors.[^eight] Expand each factor below for 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/visualized-curvaceousness.png" width="600">
+        <img src="/assets/images/male-attraction/visualized-curvaceousness.png" width="600" alt="Curvaceousness. A woman with a full bust and broad hips wears a white bikini top and a blue wrap skirt by a pool.">
     </figure>
 </div>
 
@@ -109,7 +109,7 @@ This factor indicates a preference for curvier physiques over more slender physi
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/visualized-vivacity.png" width="600">
+        <img src="/assets/images/male-attraction/visualized-vivacity.png" width="600" alt="Vivacity. A smiling woman dances with one arm raised and a drink in her other hand on a seaside terrace at night.">
     </figure>
 </div>
 
@@ -140,7 +140,7 @@ This factor indicates a preference for an extraverted, passionate, adventurous p
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/visualized-sophistication.png" width="600">
+        <img src="/assets/images/male-attraction/visualized-sophistication.png" width="600" alt="Sophistication. A dark-haired woman in a black jacket sits at a library desk surrounded by books, notes and a laptop.">
     </figure>
 </div>
 
@@ -170,7 +170,7 @@ This factor indicates a preference for intelligence in all its forms: education,
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/visualized-masculinity.png" width="600">
+        <img src="/assets/images/male-attraction/visualized-masculinity.png" width="600" alt="Masculinity. A broad-shouldered woman with short hair stands with her hands in the pockets of loose jeans, wearing a plain white T-shirt.">
     </figure>
 </div>
 
@@ -197,7 +197,7 @@ This factor indicates a preference for masculinity, or at least for a cluster of
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/visualized-motherliness.png" width="600">
+        <img src="/assets/images/male-attraction/visualized-motherliness.png" width="600" alt="Motherliness. A woman in a floral apron prepares food at a kitchen counter overlooking the sea.">
     </figure>
 </div>
 
@@ -227,7 +227,7 @@ This factor indicates a preference for traits associated with being a good mothe
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/visualized-petiteness.png" width="600">
+        <img src="/assets/images/male-attraction/visualized-petiteness.png" width="600" alt="Petiteness. A small-framed woman with a bob haircut wears a T-shirt, denim shorts and sneakers on a boardwalk.">
     </figure>
 </div>
 
@@ -254,7 +254,7 @@ This factor indicates a preference for physical smallness, which also seems to b
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/visualized-glamour.png" width="600">
+        <img src="/assets/images/male-attraction/visualized-glamour.png" width="600" alt="Glamour. A woman in a fitted black evening dress and high heels holds a cocktail at a rooftop bar at dusk.">
     </figure>
 </div>
 
@@ -282,7 +282,7 @@ This factor indicates a preference for a woman who invests a lot in her appearan
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/visualized-ingénue.png" width="600">
+        <img src="/assets/images/male-attraction/visualized-ingénue.png" width="600" alt="Ingénue. A smiling blonde cheerleader raises a pom-pom on a football field.">
     </figure>
 </div>
 
@@ -325,7 +325,7 @@ At this point, I should mention [acquiescence bias](/acquiescence/). Acquiescenc
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/acquiescence-opposite-pairs.png" width="600">
+        <img src="/assets/images/male-attraction/acquiescence-opposite-pairs.png" width="600" alt="Respondents sometimes like both dominant and submissive women, or dislike both extremely tall and short women. Opposite traits do not always draw opposite ratings.">
     </figure>
 </div>
 
@@ -337,7 +337,7 @@ For this reason, I’ve modeled an acquiescence factor that affects all items eq
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/factor-correlation.png" width="800">
+        <img src="/assets/images/male-attraction/factor-correlation.png" width="800" alt="Ingénue correlates negatively with Masculinity (−0.49) and Curvaceousness (−0.39). Motherliness correlates negatively with Masculinity (−0.35).">
     </figure>
 </div>
 
@@ -357,7 +357,7 @@ Let's take a look at some of the correlations[^correlation] between preferences 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/preference-personality.png" width="600">
+        <img src="/assets/images/male-attraction/preference-personality.png" width="600" alt="Preference for Vivacity stands out for its positive associations with both Extraversion and Openness, about 0.30 each.">
     </figure>
 </div>
 
@@ -374,7 +374,7 @@ The political items were:
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/preference-politics.png" width="600">
+        <img src="/assets/images/male-attraction/preference-politics.png" width="600" alt="Support for hierarchy is positively associated with preferences for Ingénue and Motherliness and negatively associated with a preference for Masculinity.">
     </figure>
 </div>
 
@@ -386,7 +386,7 @@ Finally, social desirability:
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/male-attraction/social-desirability.png" width="600">
+        <img src="/assets/images/male-attraction/social-desirability.png" width="600" alt="Vivacity has the strongest positive association with social desirability (+0.36) and Ingénue the strongest negative association (−0.21).">
     </figure>
 </div>
 

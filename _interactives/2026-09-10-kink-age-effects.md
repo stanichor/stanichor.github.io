@@ -127,10 +127,11 @@ related:
     <div class="kink-contrast-plot" data-role="contrast-plot"></div>
     <p class="kink-age-status" data-role="contrast-status" aria-live="polite">Loading contrast estimates…</p>
     <p class="kink-age-footnote">
-      The axes use the same symmetric scale in all three views. Hover over another point to inspect it, or tap one to select it.
+      The axes use the same symmetric scale in all three views. Hover or use the left and right arrows to inspect points. Tap or press Enter to select one.
     </p>
     <p class="sr-only" data-role="contrast-readout" aria-live="polite"></p>
   </section>
 </div>
 
-<script src="{{ '/assets/js/kink-age-effects.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/kink-age-effects.js' | relative_url }}" defer></script>

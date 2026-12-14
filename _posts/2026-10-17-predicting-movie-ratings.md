@@ -22,7 +22,7 @@ Let's see.
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/external-vs-official-fast-correlations.png">
-        <img src="/assets/images/predicting-movie-ratings/external-vs-official-fast-correlations.png" width="700" loading="lazy" alt="Correlations between movie-site ratings and my ratings, with 90% bootstrap intervals.">
+        <img src="/assets/images/predicting-movie-ratings/external-vs-official-fast-correlations.png" width="700" loading="lazy" alt="Metacritic audience scores correlate most with my ratings (0.51) and MUBI least (0.40). The 90% bootstrap intervals overlap substantially.">
     </a>
 </figure>
 
@@ -30,7 +30,7 @@ The correlations aren't great, but they're not bad either. It's particularly int
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/external-factor-vs-my-ratings.png">
-        <img src="/assets/images/predicting-movie-ratings/external-factor-vs-my-ratings.png" width="700" loading="lazy" alt="Movie-site ratings and their consensus factor correlated with my ratings, with 90% bootstrap intervals.">
+        <img src="/assets/images/predicting-movie-ratings/external-factor-vs-my-ratings.png" width="700" loading="lazy" alt="The consensus factor correlates 0.49 with my ratings, about the same as individual sites and just below Metacritic audience scores (0.51).">
     </a>
 </figure>
 
@@ -40,7 +40,7 @@ Still, we need to compare this with the predictions from my own predictors.
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/external-factor-and-elastic-net-vs-my-ratings.png">
-        <img src="/assets/images/predicting-movie-ratings/external-factor-and-elastic-net-vs-my-ratings.png" width="700" loading="lazy" alt="Elastic-net predictions, movie-site ratings, and the consensus factor compared with my ratings.">
+        <img src="/assets/images/predicting-movie-ratings/external-factor-and-elastic-net-vs-my-ratings.png" width="700" loading="lazy" alt="The elastic net using tags correlates 0.65 with my ratings, ahead of embeddings (0.58), the best individual site (0.51) and consensus (0.49).">
     </a>
 </figure>
 
@@ -50,7 +50,7 @@ But how good can they get? We should expect a predictor's accuracy to increase w
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/elastic-net-set-size-with-consensus.png">
-        <img src="/assets/images/predicting-movie-ratings/elastic-net-set-size-with-consensus.png" width="700" loading="lazy" alt="Elastic-net predictive correlation by training-set size, with a fitted trend and movie-site consensus benchmark.">
+        <img src="/assets/images/predicting-movie-ratings/elastic-net-set-size-with-consensus.png" width="700" loading="lazy" alt="Predictive correlation gains about 0.11 per doubling of the training set and passes the consensus benchmark of 0.47 at roughly 100 ratings.">
     </a>
 </figure>
 
@@ -66,7 +66,7 @@ Since I'm using elastic net on z-scored tags, the most relevant similarity measu
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/tagmetricity.png">
-        <img src="/assets/images/predicting-movie-ratings/tagmetricity.png" width="700" loading="lazy" alt="Tagmetricity estimates on a correlation-equivalent scale for several movie-similarity kernels.">
+        <img src="/assets/images/predicting-movie-ratings/tagmetricity.png" width="700" loading="lazy" alt="Tagmetricity estimates range from 0.68 for the cosine kernel to 0.78 for Mahalanobis, with overlapping 90% intervals.">
     </a>
 </figure>
 
@@ -76,7 +76,7 @@ Here's what that looks like compared to the predictors we've got so far:
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/external-factor-and-elastic-net-vs-my-ratings-with-tagmetricity.png">
-        <img src="/assets/images/predicting-movie-ratings/external-factor-and-elastic-net-vs-my-ratings-with-tagmetricity.png" width="700" loading="lazy" alt="Elastic-net and external-rating correlations compared with standardized-linear tagmetricity.">
+        <img src="/assets/images/predicting-movie-ratings/external-factor-and-elastic-net-vs-my-ratings-with-tagmetricity.png" width="700" loading="lazy" alt="The tag-based elastic net reaches 0.65, closer to the standardized linear tagmetricity estimate of 0.72 than embeddings or any movie site.">
     </a>
 </figure>
 
@@ -86,7 +86,7 @@ I'd be remiss if I didn't mention AI. Can AI predict how much I'll like a movie?
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/ai-vs-my-ratings.png">
-        <img src="/assets/images/predicting-movie-ratings/ai-vs-my-ratings.png" width="700" loading="lazy" alt="Correlations between GPT-6 model predictions and my ratings, grouped by model and reasoning effort.">
+        <img src="/assets/images/predicting-movie-ratings/ai-vs-my-ratings.png" width="700" loading="lazy" alt="Astra and Sol predictions correlate about 0.70 to 0.71 with my ratings across reasoning settings. Luna ranges from 0.62 to 0.66.">
     </a>
 </figure>
 
@@ -94,7 +94,7 @@ AI is much better at predicting my movie ratings than all the other methods we'v
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/external-factor-and-elastic-net-vs-my-ratings-with-tagmetricity-and-astra-high.png">
-        <img src="/assets/images/predicting-movie-ratings/external-factor-and-elastic-net-vs-my-ratings-with-tagmetricity-and-astra-high.png" width="700" loading="lazy" alt="GPT-6 Astra high, elastic-net, and external-rating correlations compared with standardized-linear tagmetricity.">
+        <img src="/assets/images/predicting-movie-ratings/external-factor-and-elastic-net-vs-my-ratings-with-tagmetricity-and-astra-high.png" width="700" loading="lazy" alt="GPT-6 Astra high reaches 0.71, just below tagmetricity at 0.72 and ahead of the tag-based elastic net at 0.65.">
     </a>
 </figure>
 
@@ -114,7 +114,7 @@ As previously mentioned, movie-site ratings are strongly unidimensional. With ni
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/one-factor-structure.png">
-        <img src="/assets/images/predicting-movie-ratings/one-factor-structure.png" width="700" loading="lazy" alt="One-factor structure of movie-site ratings, with nine loadings and residual correlations for the two critic scores and for Letterboxd and MUBI.">
+        <img src="/assets/images/predicting-movie-ratings/one-factor-structure.png" width="700" loading="lazy" alt="All nine rating systems load strongly on consensus. The two critic scores retain a residual correlation of 0.64, Letterboxd and MUBI 0.50.">
     </a>
 </figure>
 
@@ -122,7 +122,7 @@ Overall, high loadings all around. Though I did have to allow for some residual 
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/three-factor-structure.png">
-        <img src="/assets/images/predicting-movie-ratings/three-factor-structure.png" width="700" loading="lazy" alt="Three-factor structure of movie-site ratings, showing popular, cinephile, and critic factors, their loadings, and their correlations.">
+        <img src="/assets/images/predicting-movie-ratings/three-factor-structure.png" width="700" loading="lazy" alt="The popular, cinephile and critic factors correlate 0.86 to 0.94 with one another. Popular and cinephile ratings are the closest pair.">
     </a>
 </figure>
 
@@ -130,7 +130,7 @@ This model fits better than the one-factor model, but only by the teensiest of m
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/external-three-factors-vs-my-ratings.png">
-        <img src="/assets/images/predicting-movie-ratings/external-three-factors-vs-my-ratings.png" width="700" loading="lazy" alt="Correlations of the popular, critic, and cinephile factors and individual movie-site ratings with my ratings, with 90% bootstrap intervals.">
+        <img src="/assets/images/predicting-movie-ratings/external-three-factors-vs-my-ratings.png" width="700" loading="lazy" alt="Popular and critic factors each correlate 0.48 with my ratings, and the cinephile factor 0.49. Their intervals overlap almost completely.">
     </a>
 </figure>
 
@@ -140,7 +140,7 @@ Well, for reasons[^bifactor], I decided to use a bifactor model instead, separat
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/bifactor-ols-coefficients.png">
-        <img src="/assets/images/predicting-movie-ratings/bifactor-ols-coefficients.png" width="700" loading="lazy" alt="Standardized OLS coefficients for the general movie-consensus factor and the popular-, critic-, and cinephile-specific factors, with 90% confidence intervals.">
+        <img src="/assets/images/predicting-movie-ratings/bifactor-ols-coefficients.png" width="700" loading="lazy" alt="Holding the other factors fixed, a one-SD increase in general consensus predicts 0.48 SD higher ratings from me. Specific factors predict 0.08 to 0.11 SD each.">
     </a>
 </figure>
 
@@ -163,7 +163,7 @@ The formulas below are for the similarity of movies $i$ and $j$ *before* that fi
 
 <figure>
     <a href="/assets/images/predicting-movie-ratings/tag-metric-correlations.png">
-        <img src="/assets/images/predicting-movie-ratings/tag-metric-correlations.png" width="700" loading="lazy" alt="Correlation matrix for the tag-associated components of my ratings, movie-site consensus, and individual movie-site ratings.">
+        <img src="/assets/images/predicting-movie-ratings/tag-metric-correlations.png" width="700" loading="lazy" alt="The tag-associated part of my ratings correlates most with MovieLens and Rotten Tomatoes critics (both 0.50) and least with Letterboxd (0.11).">
     </a>
 </figure>
 

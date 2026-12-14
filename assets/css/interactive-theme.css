@@ -315,6 +315,7 @@
 :root .site-content .kink-age-explorer .kink-age-tooltip { color: var(--ui-text); }
 
 /* State rankings keeps the meaning of its red/green and blue gradients. */
+:root:not([data-theme="dark"]) .site-content .sr-app .sr-tooltip strong { color: inherit; }
 :root .site-content .sr-app :is(
   .sr-status, .sr-notice, .sr-filter-note, .sr-highlights,
   .sr-methodology, .sr-detail-heading > strong
@@ -714,7 +715,19 @@
 :root .site-content .task-information-interactive :is(.task-information-interval, .task-information-tick) {
   stroke: var(--ui-accent);
 }
-:root .site-content .task-information-interactive .task-information-curve-hit:focus-visible {
+/* Tint the existing hit area without changing its width or pointer target. */
+@media (hover: hover) {
+  .site-content :is(.task-information-curve-hit, .rating-information-curve-hit):hover:not(:focus-visible) {
+    stroke: var(--site-link);
+    stroke-opacity: .14;
+  }
+}
+/* These controls already draw focus on the curve, marker or label itself. */
+.site-content :is(.task-information-curve-hit, .task-information-marker, .media-taste-direct-label):focus {
+  outline: none;
+}
+.site-content .task-information-curve { pointer-events: none; }
+:root .site-content :is(.task-information-curve-hit, .rating-information-curve-hit):focus-visible {
   stroke: var(--ui-text);
 }
 

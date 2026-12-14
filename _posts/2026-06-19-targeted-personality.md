@@ -713,7 +713,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/artappreciation.png" width="1000" alt="Correlation heatmap for the Art Appreciation trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/artappreciation.png" width="1000" alt="Art appreciation correlates 0.72 with valuing art and −0.73 with finding paintings uninteresting.">
         </figure>
       </div>
     </div>
@@ -766,7 +766,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/orderliness.png" width="1000" alt="Correlation heatmap for the Orderliness trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/orderliness.png" width="1000" alt="Orderliness. Three tidiness items correlate 0.67 to 0.81 with each other but much less with planning and routines.">
         </figure>
       </div>
     </div>
@@ -811,7 +811,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/wellbeing.png" width="1000" alt="Correlation heatmap for the Well-Being trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/wellbeing.png" width="1000" alt="Well-being. Happiness correlates 0.71 with loving life and −0.55 with disliking oneself.">
         </figure>
       </div>
     </div>
@@ -842,7 +842,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/conservativism.png" width="1000" alt="Correlation heatmap for the Conservatism trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/conservativism.png" width="1000" alt="Political conservatism correlates 0.67 with wanting less immigration and −0.64 with voting for liberal candidates.">
         </figure>
       </div>
     </div>
@@ -913,7 +913,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/charisma.png" width="1000" alt="Correlation heatmap for the Charisma trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/charisma.png" width="1000" alt="Charisma. Skill in social situations correlates 0.67 with describing oneself as charismatic and −0.59 with reporting little talent for influencing people.">
         </figure>
       </div>
     </div>
@@ -962,7 +962,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/intellect.png" width="1000" alt="Correlation heatmap for the Intellect trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/intellect.png" width="1000" alt="Intellect. Understanding things quickly correlates 0.65 with grasping difficult topics at school and 0.59 with handling lots of information.">
         </figure>
       </div>
     </div>
@@ -1020,7 +1020,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/sociability.png" width="1000" alt="Correlation heatmap for the Sociability trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/sociability.png" width="1000" alt="Sociability correlates 0.60 with spending free time with others and −0.61 with avoiding company.">
         </figure>
       </div>
     </div>
@@ -1065,7 +1065,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/emotionalstability.png" width="1000" alt="Correlation heatmap for the Emotional Stability trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/emotionalstability.png" width="1000" alt="Emotional stability correlates −0.64 with feeling overwhelmed by emotions and 0.63 with having steady moods.">
         </figure>
       </div>
     </div>
@@ -1134,7 +1134,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/authoritarianism.png" width="1000" alt="Correlation heatmap for the Authoritarianism trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/authoritarianism.png" width="1000" alt="Authoritarianism. Respect for authority goes with support for enforcing laws and negatively with rebellion and unfavorable views of police.">
         </figure>
       </div>
     </div>
@@ -1179,7 +1179,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/attentionseeking.png" width="1000" alt="Correlation heatmap for the Attention-Seeking trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/attentionseeking.png" width="1000" alt="Attention-seeking. Disliking the spotlight correlates −0.56 with seeking attention and 0.60 with not wanting a big birthday or wedding celebration.">
         </figure>
       </div>
     </div>
@@ -1240,7 +1240,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/anxiety.png" width="1000" alt="Correlation heatmap for the Anxiety trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/anxiety.png" width="1000" alt="Anxiety. Worrying correlates 0.71 with self-described anxiety and 0.59 with feeling lonely.">
         </figure>
       </div>
     </div>
@@ -1270,7 +1270,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/emotionalexpressiveness.png" width="1000" alt="Correlation heatmap for the Emotional Expressiveness trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/emotionalexpressiveness.png" width="1000" alt="Emotional expressiveness correlates −0.56 with difficulty showing emotions and −0.53 with revealing little about oneself.">
         </figure>
       </div>
     </div>
@@ -1298,7 +1298,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/humor.png" width="1000" alt="Correlation heatmap for the Humor trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/humor.png" width="1000" alt="Humor. Describing oneself as humorous correlates −0.61 with seldom joking and 0.56 with laughing a lot.">
         </figure>
       </div>
     </div>
@@ -1327,7 +1327,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/honesty.png" width="1000" alt="Correlation heatmap for the Honesty trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/honesty.png" width="1000" alt="Honesty. Frequent lying correlates −0.62 with telling the truth. Cheating to get ahead correlates 0.59 with willingness to cheat on an exam.">
         </figure>
       </div>
     </div>
@@ -1356,7 +1356,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/creativity.png" width="1000" alt="Correlation heatmap for the Creativity trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/creativity.png" width="1000" alt="Creativity correlates 0.53 with generating new ideas, 0.48 with vivid imagination and 0.32 with creating explanatory visuals.">
         </figure>
       </div>
     </div>
@@ -1389,7 +1389,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/industriousness.png" width="1000" alt="Correlation heatmap for the Industriousness trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/industriousness.png" width="1000" alt="Industriousness. The two items about putting off housework correlate 0.72, much more strongly than either correlates with working hard.">
         </figure>
       </div>
     </div>
@@ -1419,7 +1419,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/selfcontrol.png" width="1000" alt="Correlation heatmap for the Self-Control trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/selfcontrol.png" width="1000" alt="Self-control. Resisting temptation correlates 0.59 with general self-control and 0.45 with rarely overindulging.">
         </figure>
       </div>
     </div>
@@ -1465,7 +1465,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/compassion.png" width="1000" alt="Correlation heatmap for the Compassion trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/compassion.png" width="1000" alt="Compassion. Concern for others correlates 0.59 with describing oneself as compassionate but only 0.15 with giving to homeless people.">
         </figure>
       </div>
     </div>
@@ -1493,7 +1493,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/introspection.png" width="1000" alt="Correlation heatmap for the Introspection trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/introspection.png" width="1000" alt="Introspection. Enjoying reflection correlates 0.46 with getting lost in thought. All six items correlate positively.">
         </figure>
       </div>
     </div>
@@ -1526,7 +1526,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/impulsivity.png" width="1000" alt="Correlation heatmap for the Impulsivity trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/impulsivity.png" width="1000" alt="Impulsivity correlates 0.64 with rash decisions, 0.43 with unplanned purchases and −0.27 with thinking before acting.">
         </figure>
       </div>
     </div>
@@ -1559,7 +1559,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/trust.png" width="1000" alt="Correlation heatmap for the Trust trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/trust.png" width="1000" alt="Trust. Trusting people correlates −0.73 with believing most people cannot be trusted and 0.37 with believing people are basically moral.">
         </figure>
       </div>
     </div>
@@ -1596,7 +1596,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/irritability.png" width="1000" alt="Correlation heatmap for the Irritability trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/irritability.png" width="1000" alt="Irritability. Getting angry easily correlates −0.71 with seldom getting mad and only 0.26 with anger about politics.">
         </figure>
       </div>
     </div>
@@ -1641,7 +1641,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/sensationseeking.png" width="1000" alt="Correlation heatmap for the Sensation-Seeking trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/sensationseeking.png" width="1000" alt="Sensation-seeking. Seeking adventure and excitement correlate 0.70. No other pair exceeds 0.45.">
         </figure>
       </div>
     </div>
@@ -1670,7 +1670,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/perfectionism.png" width="1000" alt="Correlation heatmap for the Perfectionism trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/perfectionism.png" width="1000" alt="Perfectionism. Wanting every detail handled and wanting everything perfect correlate 0.57. Both correlate only about 0.20 with being hard to satisfy.">
         </figure>
       </div>
     </div>
@@ -1700,7 +1700,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/conformity.png" width="1000" alt="Correlation heatmap for the Conformity trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/conformity.png" width="1000" alt="Conformity. Wanting to be seen as normal correlates 0.49 with seeing oneself as average and 0.40 with identifying as a conformist.">
         </figure>
       </div>
     </div>
@@ -1729,7 +1729,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/adaptability.png" width="1000" alt="Correlation heatmap for the Adaptability trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/adaptability.png" width="1000" alt="Adaptability correlates 0.34 with preferring variety and −0.40 with disliking change.">
         </figure>
       </div>
     </div>
@@ -1758,7 +1758,7 @@ A problem we see is that some items load very weakly on their respective traits.
       <strong>Item Correlation Matrix</strong>
       <div style="text-align: center;">
         <figure>
-          <img src="/assets/images/tpt/improved-factors/easygoingness.png" width="1000" alt="Correlation heatmap for the Easy-Goingness trait, showing relationships among the items assigned to that trait.">
+          <img src="/assets/images/tpt/improved-factors/easygoingness.png" width="1000" alt="Easy-goingness. A slow pace of life correlates 0.44 with doing nothing but only 0.21 with taking it easy.">
         </figure>
       </div>
     </div>

@@ -411,4 +411,5 @@ related:
   </details>
 </div>
 
-<script src="{{ '/assets/js/neighborhood-sorting.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/neighborhood-sorting.js' | relative_url }}" defer></script>

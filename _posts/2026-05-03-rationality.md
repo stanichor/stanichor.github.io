@@ -81,7 +81,7 @@ Estimating the correlation with the Cognitive Ability Composite4 yields 0.85. Th
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rationality/one-factor-jensen-method.png" width="800" alt="Scatterplot of CART subtest factor loadings against correlations with the overall cognitive-ability composite, with a positive fitted line.">
+        <img src="/assets/images/rationality/one-factor-jensen-method.png" width="800" alt="CART subtests with higher rationality loadings correlate more strongly with cognitive ability. Reflection versus intuition is near the top and ratio bias near the bottom.">
     </figure>
 </div>
 

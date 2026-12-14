@@ -130,7 +130,7 @@
     tooltip.hidden = false;
   }
 
-  function renderTrendTooltip(state, row, tooltip, hoverLayer, x, y, width) {
+  function renderTrendTooltip(state, row, tooltip, hoverLayer, x, y, width, announce = true) {
     const kind = state.kind;
     hoverLayer.replaceChildren(
       svgElement("line", {
@@ -173,14 +173,16 @@
     );
     addTooltipRow(tooltip, "Observations", String(row[4]));
     positionTooltip(tooltip, state.plot, x(row[0]), width);
+    state.hoverIndex = row[0];
+    if (!announce) return;
     state.readout.textContent = state.benchmark.name + ", " + dataset.months[row[0]] +
       ". Absolute posterior mean " + formatValue(row[1], kind) +
       ", 90 percent temporal-shape band " +
       formatValue(row[2], kind) + " to " + formatValue(row[3], kind) +
       ", absolute 90 percent marginal interval " +
       formatValue(row[6], kind) + " to " + formatValue(row[7], kind) +
+      ", Epoch static estimate " + formatValue(state.benchmark["epoch_" + kind], kind) +
       ", " + row[4] + " observations.";
-    state.hoverIndex = row[0];
   }
 
   function renderTrend(state) {
@@ -301,7 +303,7 @@
       fill: "transparent"
     });
     overlay.addEventListener("pointermove", function (event) {
-      renderTrendTooltip(state, rowFromPointer(event), tooltip, hoverLayer, x, y, width);
+      renderTrendTooltip(state, rowFromPointer(event), tooltip, hoverLayer, x, y, width, false);
     });
     overlay.addEventListener("pointerdown", function (event) {
       renderTrendTooltip(state, rowFromPointer(event), tooltip, hoverLayer, x, y, width);
@@ -313,6 +315,11 @@
       }
     });
     svg.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        tooltip.hidden = true;
+        hoverLayer.replaceChildren();
+        return;
+      }
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       let index = state.hoverIndex == null ? Math.floor(series.length / 2) :
@@ -328,6 +335,15 @@
 
     svg.append(grid, marks, hoverLayer, overlay);
     state.plot.replaceChildren(svg, tooltip);
+    const value = n => formatValue(n, state.kind);
+    const interval = (a, b) => value(a) + " to " + value(b);
+    const first = series[0], last = series[series.length - 1];
+    svg.setAttribute("aria-description", "Posterior mean from " + value(first[1]) + " in " +
+      dataset.months[first[0]] + " to " + value(last[1]) + " in " + dataset.months[last[0]] + ".");
+    chartData.table(state.plot, state.benchmark.name + " " + state.kind + " (Epoch estimate " + value(epochValue) + ")",
+      ["Month", "Mean", "90% temporal-shape band", "Absolute 90% interval", "Observations"],
+      () => series.map(row => [dataset.months[row[0]], value(row[1]), interval(row[2], row[3]),
+        interval(row[6], row[7]), row[4] || "Interpolated"]));
     state.title.textContent = state.benchmark.name + " " + state.kind + " over time";
     state.status.hidden = true;
     state.hoverIndex = null;
@@ -369,7 +385,7 @@
     selectBenchmark(state, root.dataset.defaultBenchmark);
   }
 
-  function renderScatterTooltip(entry, tooltip, hoverLayer, x, y, width) {
+  function renderScatterTooltip(entry, tooltip, hoverLayer, x, y, width, announce = true) {
     const change = entry.benchmark.change;
     hoverLayer.replaceChildren(svgElement("circle", {
       cx: x(change.discrimination_per_month),
@@ -397,11 +413,13 @@
       dataset.months[change.first_month] + " to " + dataset.months[change.last_month]
     );
     positionTooltip(tooltip, scatterState.plot, x(change.discrimination_per_month), width);
+    scatterState.hoverIndex = entry.index;
+    if (!announce) return;
     scatterState.readout.textContent = entry.benchmark.name + ". Average monthly discrimination change " +
       formatValue(change.discrimination_per_month, "discrimination-change") +
       ", average monthly EDI change " +
-      formatValue(change.difficulty_edi_per_month, "difficulty") + ".";
-    scatterState.hoverIndex = entry.index;
+      formatValue(change.difficulty_edi_per_month, "difficulty") + ", " +
+      dataset.months[change.first_month] + " to " + dataset.months[change.last_month] + ".";
   }
 
   function renderScatter() {
@@ -425,7 +443,7 @@
       viewBox: "0 0 " + width + " " + height,
       role: "img",
       tabindex: "0",
-      "aria-label": "Average monthly discrimination change by average monthly difficulty change across benchmarks. Use arrow keys to inspect points."
+      "aria-label": "Average monthly discrimination change by average monthly difficulty change across benchmarks. Use left and right arrows to inspect points and Enter to select a benchmark."
     });
     const grid = svgElement("g");
     const points = svgElement("g");
@@ -502,7 +520,7 @@
       fill: "transparent"
     });
     overlay.addEventListener("pointermove", function (event) {
-      renderScatterTooltip(nearestEntry(event), tooltip, hoverLayer, x, y, width);
+      renderScatterTooltip(nearestEntry(event), tooltip, hoverLayer, x, y, width, false);
     });
     overlay.addEventListener("pointerdown", function (event) {
       const entry = nearestEntry(event);
@@ -518,6 +536,18 @@
       }
     });
     svg.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        tooltip.hidden = true;
+        hoverLayer.replaceChildren();
+        return;
+      }
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        const entry = entries[scatterState.hoverIndex ?? 0];
+        renderScatterTooltip(entry, tooltip, hoverLayer, x, y, width);
+        trendStates.forEach(state => selectBenchmark(state, entry.benchmark.id));
+        return;
+      }
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
       let index = scatterState.hoverIndex == null ? 0 : scatterState.hoverIndex;
@@ -532,6 +562,11 @@
 
     svg.append(grid, points, hoverLayer, overlay);
     scatterState.plot.replaceChildren(svg, tooltip);
+    chartData.table(scatterState.plot, "Monthly benchmark changes",
+      ["Benchmark", "Discrimination/month", "EDI/month", "Start", "End"],
+      () => plotted.map(({name, change}) => [name, formatValue(change.discrimination_per_month, "discrimination-change"),
+        formatValue(change.difficulty_edi_per_month, "difficulty"),
+        dataset.months[change.first_month], dataset.months[change.last_month]]));
     if (dataset.change_correlations) {
       const correlations = dataset.change_correlations;
       scatterState.subtitle.textContent =

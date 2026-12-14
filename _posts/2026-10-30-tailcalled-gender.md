@@ -17,6 +17,7 @@ related:
 [Tailcalled](https://surveyanon.wordpress.com/) ran a "Gender satisfaction and other things" survey with responses from 185 cis men recruited on Prolific, and a "Gender themes" survey with responses from 188 cis men recruited on Prolific. Some respondents took both surveys, so we can combine the responses and analyze them as a whole.
 
 <link rel="stylesheet" href="{{ "/assets/css/tailcalled-gender.css" | relative_url }}">
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
 <script src="{{ "/assets/js/tailcalled-gender.js" | relative_url }}" defer></script>
 <script src="{{ "/assets/js/tailcalled-correlations.js" | relative_url }}" defer></script>
 <script src="{{ "/assets/js/tailcalled-implications.js" | relative_url }}" defer></script>
@@ -318,7 +319,7 @@ The splits seem reasonable, though the original relationships are reflected in t
 
 <figure class="tailcalled-higher-order-correlations">
   <img src="{{ "/assets/images/tailcalled-gender/higher-order-factor-correlations.svg" | relative_url }}"
-       alt="Correlation matrix for higher-order factors H1–H6, using the same factor orientations as the diagram above. Full factor names appear along the rows and correlations are shown to two decimal places.">
+       alt="Feminization versus masculine identification correlates −0.39 with Extraversion and −0.38 with Gender Conservatism. Most other correlations are smaller.">
 </figure>
 
 ## Implications

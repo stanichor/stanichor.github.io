@@ -135,9 +135,13 @@
       const pair = pairs.get(pairKey(shown.x, shown.y));
       const swapped = pair.factorIds[0] !== shown.x;
       const group = svgNode('g', { 'data-role': 'scatter-points' });
+      const rows = [];
+      let violations = 0;
       pair.points.forEach((point) => {
         const [x, y] = swapped ? [point[1], point[0]] : point;
         const distance = Math.max(0, Math.min(badX * x, badY * y));
+        rows.push([number(x), number(y), number(distance, 3)]);
+        if (distance > 0) violations++;
         const circle = svgNode('circle', { cx: positionX(x), cy: positionY(y), r: 3.3,
           fill: distance > 0 ? '#bb5943' : '#287d9b', 'fill-opacity': .65,
           stroke: '#fff', 'stroke-width': .5, 'data-violates': String(distance > 0) });
@@ -149,7 +153,10 @@
       svg.append(svgNode('text', { x: 29, y: T + size / 2, transform: `rotate(-90 29 ${T + size / 2})`,
         'text-anchor': 'middle', class: 'tailcalled-implication-axis' }, names.get(shown.y)));
       svg.append(svgNode('text', { x: L + size / 2, y: T + size + 81, 'text-anchor': 'middle', class: 'tailcalled-implication-tick' }, 'F20-adjusted scores · population SD units'));
+      svg.setAttribute('aria-description', `${violations} of ${rows.length} estimated score pairs violate this implication.`);
       plot.replaceChildren(svg);
+      chartData.table(plot, description(state, state.contrapositive) + ' (F20-adjusted scores)',
+        [names.get(shown.x) + ' (SD)', names.get(shown.y) + ' (SD)', 'Violation severity'], () => rows);
     }
     function render() {
       const shown = displayedSelection();

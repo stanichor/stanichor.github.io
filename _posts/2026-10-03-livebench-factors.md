@@ -148,7 +148,7 @@ However, some item pairs have no models in common, and others have only a few, m
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/livebench-factor-analysis/bayesian_mixed_correlation_parallel_analysis.png" width="1000">
+        <img src="/assets/images/livebench-factor-analysis/bayesian_mixed_correlation_parallel_analysis.png" width="1000" alt="The first eigenvalue is about 154 and the second about 54. Twelve components clear the 95% posterior support threshold in the Bayesian parallel analysis.">
     </figure>
 </div>
 
@@ -194,37 +194,37 @@ Even 12–13 factors is a lot for seven tasks. I would have expected something c
 
 <details class="task-parallel-analysis" name="task-parallel-analysis">
 <summary><span class="task-name">LCB Generation</span><span class="factor-count">2 factors</span></summary>
-<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/LCB_generation/bayesian_mixed_correlation_parallel_analysis.png" alt="Bayesian parallel analysis for LCB Generation" loading="lazy"></figure>
+<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/LCB_generation/bayesian_mixed_correlation_parallel_analysis.png" alt="LCB Generation retains two components in Bayesian parallel analysis. The first eigenvalue is roughly three times the second." loading="lazy"></figure>
 </details>
 
 <details class="task-parallel-analysis" name="task-parallel-analysis">
 <summary><span class="task-name">Coding Completion</span><span class="factor-count">2 factors</span></summary>
-<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/coding_completion/bayesian_mixed_correlation_parallel_analysis.png" alt="Bayesian parallel analysis for Coding Completion" loading="lazy"></figure>
+<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/coding_completion/bayesian_mixed_correlation_parallel_analysis.png" alt="Coding Completion retains two components. Support for a third falls short of 95%." loading="lazy"></figure>
 </details>
 
 <details class="task-parallel-analysis" name="task-parallel-analysis">
 <summary><span class="task-name">Connections</span><span class="factor-count">3 factors</span></summary>
-<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/connections/bayesian_mixed_correlation_parallel_analysis.png" alt="Bayesian parallel analysis for Connections" loading="lazy"></figure>
+<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/connections/bayesian_mixed_correlation_parallel_analysis.png" alt="Connections retains three components. Posterior support drops to nearly zero for a fourth." loading="lazy"></figure>
 </details>
 
 <details class="task-parallel-analysis" name="task-parallel-analysis">
 <summary><span class="task-name">Plot Unscrambling</span><span class="factor-count">2 factors</span></summary>
-<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/plot_unscrambling/bayesian_mixed_correlation_parallel_analysis.png" alt="Bayesian parallel analysis for Plot Unscrambling" loading="lazy"></figure>
+<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/plot_unscrambling/bayesian_mixed_correlation_parallel_analysis.png" alt="Plot Unscrambling retains two components, with the first eigenvalue more than ten times the second." loading="lazy"></figure>
 </details>
 
 <details class="task-parallel-analysis" name="task-parallel-analysis">
 <summary><span class="task-name">Typos</span><span class="factor-count">7 factors</span></summary>
-<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/typos/bayesian_mixed_correlation_parallel_analysis.png" alt="Bayesian parallel analysis for Typos" loading="lazy"></figure>
+<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/typos/bayesian_mixed_correlation_parallel_analysis.png" alt="Typos retains seven components. The eighth has about 80% posterior support, below the 95% cutoff." loading="lazy"></figure>
 </details>
 
 <details class="task-parallel-analysis" name="task-parallel-analysis">
 <summary><span class="task-name">Paraphrase</span><span class="factor-count">2 factors</span></summary>
-<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/paraphrase/bayesian_mixed_correlation_parallel_analysis.png" alt="Bayesian parallel analysis for Paraphrase" loading="lazy"></figure>
+<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/paraphrase/bayesian_mixed_correlation_parallel_analysis.png" alt="Paraphrase retains two components. Support for a third falls just short of the 95% cutoff." loading="lazy"></figure>
 </details>
 
 <details class="task-parallel-analysis" name="task-parallel-analysis">
 <summary><span class="task-name">Story Generation</span><span class="factor-count">2 factors</span></summary>
-<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/story_generation/bayesian_mixed_correlation_parallel_analysis.png" alt="Bayesian parallel analysis for Story Generation" loading="lazy"></figure>
+<figure><img src="/assets/images/livebench-factor-analysis/task-parallel-analysis/story_generation/bayesian_mixed_correlation_parallel_analysis.png" alt="Story Generation retains two components. Support for a third is under 50%." loading="lazy"></figure>
 </details>
 
 Although the Bayesian parallel analyses support more than one factor for every task, the first dimension dominates in six of them. The ratio of the first two (posterior-median) eigenvalues ranges from 3.1 to 10.6 for those tasks, compared with just 1.5 for Typos. The within-task item-correlation matrices offer another way to see this:
@@ -261,31 +261,31 @@ Although the Bayesian parallel analyses support more than one factor for every t
 
 <div class="task-matrix-gallery" role="region" aria-label="Task item-correlation matrices; scroll horizontally" tabindex="0">
   <figure class="task-matrix-card">
-    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/typos/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/typos/item_correlation_matrix.png" alt="Typos item-correlation matrix, ordered by task loading" loading="lazy"></a>
+    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/typos/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/typos/item_correlation_matrix.png" alt="Typos item correlations range from strongly positive to negative, with more negative pairs toward the low-loading end of the matrix." loading="lazy"></a>
     <figcaption>Typos</figcaption>
   </figure>
   <figure class="task-matrix-card">
-    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/LCB_generation/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/LCB_generation/item_correlation_matrix.png" alt="LCB Generation item-correlation matrix, ordered by task loading" loading="lazy"></a>
+    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/LCB_generation/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/LCB_generation/item_correlation_matrix.png" alt="LCB Generation items with high loadings correlate strongly. Several lower-loading items form bands of weak or negative correlations." loading="lazy"></a>
     <figcaption>LCB Generation</figcaption>
   </figure>
   <figure class="task-matrix-card">
-    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/coding_completion/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/coding_completion/item_correlation_matrix.png" alt="Coding Completion item-correlation matrix, ordered by task loading" loading="lazy"></a>
+    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/coding_completion/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/coding_completion/item_correlation_matrix.png" alt="Most Coding Completion items correlate positively, with a few weak or negative pairs among lower-loading items." loading="lazy"></a>
     <figcaption>Coding Completion</figcaption>
   </figure>
   <figure class="task-matrix-card">
-    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/connections/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/connections/item_correlation_matrix.png" alt="Connections item-correlation matrix, ordered by task loading" loading="lazy"></a>
+    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/connections/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/connections/item_correlation_matrix.png" alt="Connections correlations are mostly positive. Several rows of weaker correlations cut across the matrix, especially at low loadings." loading="lazy"></a>
     <figcaption>Connections</figcaption>
   </figure>
   <figure class="task-matrix-card">
-    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/plot_unscrambling/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/plot_unscrambling/item_correlation_matrix.png" alt="Plot Unscrambling item-correlation matrix, ordered by task loading" loading="lazy"></a>
+    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/plot_unscrambling/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/plot_unscrambling/item_correlation_matrix.png" alt="Plot Unscrambling items correlate strongly across almost the entire matrix, with only a few lighter bands." loading="lazy"></a>
     <figcaption>Plot Unscrambling</figcaption>
   </figure>
   <figure class="task-matrix-card">
-    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/paraphrase/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/paraphrase/item_correlation_matrix.png" alt="Paraphrase item-correlation matrix, ordered by task loading" loading="lazy"></a>
+    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/paraphrase/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/paraphrase/item_correlation_matrix.png" alt="Paraphrase correlations are strongest among high-loading items and more mixed, including some negative pairs, at the low-loading end." loading="lazy"></a>
     <figcaption>Paraphrase</figcaption>
   </figure>
   <figure class="task-matrix-card">
-    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/story_generation/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/story_generation/item_correlation_matrix.png" alt="Story Generation item-correlation matrix, ordered by task loading" loading="lazy"></a>
+    <a href="/assets/images/livebench-factor-analysis/task-correlation-matrices/story_generation/item_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-correlation-matrices/story_generation/item_correlation_matrix.png" alt="Story Generation has a block of strongly correlated high-loading items. Several low-loading items correlate weakly or negatively with that block." loading="lazy"></a>
     <figcaption>Story Generation</figcaption>
   </figure>
 </div>
@@ -407,13 +407,13 @@ In [my post about flagging suspicious questions in AI benchmarks](/benchmark-fla
     <label for="item-flag-story">Story Generation</label>
   </div>
   <div class="item-flag-panels">
-    <figure id="item-flag-panel-typos"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/typos.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/typos.png" alt="Histogram of corrected item–task correlations for Typos" loading="lazy"></a></figure>
-    <figure id="item-flag-panel-lcb"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/LCB_generation.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/LCB_generation.png" alt="Histogram of corrected item–task correlations for LCB Generation" loading="lazy"></a></figure>
-    <figure id="item-flag-panel-coding"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/coding_completion.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/coding_completion.png" alt="Histogram of corrected item–task correlations for Coding Completion" loading="lazy"></a></figure>
-    <figure id="item-flag-panel-connections"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/connections.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/connections.png" alt="Histogram of corrected item–task correlations for Connections" loading="lazy"></a></figure>
-    <figure id="item-flag-panel-plot"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/plot_unscrambling.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/plot_unscrambling.png" alt="Histogram of corrected item–task correlations for Plot Unscrambling" loading="lazy"></a></figure>
-    <figure id="item-flag-panel-paraphrase"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/paraphrase.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/paraphrase.png" alt="Histogram of corrected item–task correlations for Paraphrase" loading="lazy"></a></figure>
-    <figure id="item-flag-panel-story"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/story_generation.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/story_generation.png" alt="Histogram of corrected item–task correlations for Story Generation" loading="lazy"></a></figure>
+    <figure id="item-flag-panel-typos"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/typos.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/typos.png" alt="Corrected Typos item–task correlations center near 0.39. Three are negative and two are undefined." loading="lazy"></a></figure>
+    <figure id="item-flag-panel-lcb"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/LCB_generation.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/LCB_generation.png" alt="Corrected LCB Generation item–task correlations have a median of 0.53. Only one defined correlation is below 0.20." loading="lazy"></a></figure>
+    <figure id="item-flag-panel-coding"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/coding_completion.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/coding_completion.png" alt="Coding Completion has a median corrected item–task correlation of 0.52. All 50 correlations are positive." loading="lazy"></a></figure>
+    <figure id="item-flag-panel-connections"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/connections.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/connections.png" alt="Connections has a median corrected item–task correlation of 0.58. Only two of 100 fall below 0.20." loading="lazy"></a></figure>
+    <figure id="item-flag-panel-plot"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/plot_unscrambling.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/plot_unscrambling.png" alt="Plot Unscrambling correlations cluster tightly around 0.80. All 90 exceed 0.20." loading="lazy"></a></figure>
+    <figure id="item-flag-panel-paraphrase"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/paraphrase.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/paraphrase.png" alt="Paraphrase has a median corrected item–task correlation of 0.44. Three of 50 fall below 0.20." loading="lazy"></a></figure>
+    <figure id="item-flag-panel-story"><a href="/assets/images/livebench-factor-analysis/item-task-correlations/story_generation.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-task-correlations/story_generation.png" alt="Story Generation has a median corrected item–task correlation of 0.42. One is negative and three more are below 0.20." loading="lazy"></a></figure>
   </div>
 </div>
 
@@ -448,7 +448,7 @@ Time to look at the factor structure. I'll exclude the items I found problems wi
 The item loadings in the correlated-task model look like this:
 
 <figure>
-  <a href="/assets/images/livebench-factor-analysis/correlated_tasks_item_loadings.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/correlated_tasks_item_loadings.png" alt="Item loading distributions by task in the correlated-task model; points show posterior medians and vertical bars show 90% intervals, with zero-crossing intervals distinguished from positive intervals." loading="lazy"></a>
+  <a href="/assets/images/livebench-factor-analysis/correlated_tasks_item_loadings.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/correlated_tasks_item_loadings.png" alt="Median loadings range from about 0.51 for Story Generation to 0.80 for LCB Generation. Typos has the widest spread, including a negative loading." loading="lazy"></a>
 </figure>
 
 Fourteen items have 90% loading intervals that include zero which warrants a closer look.
@@ -486,7 +486,7 @@ Fourteen items have 90% loading intervals that include zero which warrants a clo
 Moving on, the task-factor correlations look like this:
 
 <figure>
-  <a href="/assets/images/livebench-factor-analysis/correlated_tasks_factor_correlations.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/correlated_tasks_factor_correlations.png" alt="Posterior correlations among the seven task factors; each cell shows the median correlation and its 90% interval on a vivid red-to-green scale." loading="lazy"></a>
+  <a href="/assets/images/livebench-factor-analysis/correlated_tasks_factor_correlations.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/correlated_tasks_factor_correlations.png" alt="All seven task factors correlate positively. LCB Generation and Coding Completion correlate most strongly (0.88), Paraphrase and Plot Unscrambling least (0.29)." loading="lazy"></a>
 </figure>
 
 There's a clear positive manifold, and parallel analysis of the *task-factor correlation matrix* supports a single factor. This would imply a hierarchical model in which a higher-order factor explains the correlation among tasks. However, since LiveBench groups tasks into categories, we might instead add Coding, Language, and Instruction Following domain factors. Those domains could correlate freely or load on an even higher-order factor.
@@ -500,7 +500,7 @@ Unfortunately, each of these models fits worse than the correlated-task model (s
 The domain estimates help explain why. In the correlated-domains model, the domain correlations are quite high:
 
 <figure>
-  <a href="/assets/images/livebench-factor-analysis/domain_correlations.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/domain_correlations.png" alt="Posterior correlations among the Coding, Language, and Instruction Following domains, with medians and 90% intervals." loading="lazy"></a>
+  <a href="/assets/images/livebench-factor-analysis/domain_correlations.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/domain_correlations.png" alt="Coding and Instruction Following correlate 0.97. Language correlates 0.56 with Coding and 0.74 with Instruction Following." loading="lazy"></a>
 </figure>
 
 Even so, they can't account for some of the task-factor correlations, as we'll see below. In the grand-factor model, all three domain loadings are *very* close to 1; the lowest loading is *0.9993*. That leaves little domain-specific variance, so modeling the categories doesn't seem to add much.
@@ -510,7 +510,7 @@ That brings us back to the hierarchical model. It also fits worse than the corre
 To see which links might be worth including, I fit an exploratory hierarchical model with positive-only shrinkage priors on all 21 task-residual correlations:
 
 <figure>
-  <a href="/assets/images/livebench-factor-analysis/exploratory_residual_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/exploratory_residual_correlation_matrix.png" alt="Positive-only shrinkage fit: residual correlations among all seven task factors, with posterior medians and 90% intervals." loading="lazy"></a>
+  <a href="/assets/images/livebench-factor-analysis/exploratory_residual_correlation_matrix.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/exploratory_residual_correlation_matrix.png" alt="After accounting for general ability, Plot Unscrambling and Typos have the largest residual correlation (0.52). Most other estimates are near zero." loading="lazy"></a>
 </figure>
 
 The largest estimated residual correlations are Plot Unscrambling–Typos (+.52), LCB Generation–Coding Completion (+.29), and Connections–Story Generation (+.27). However, since Coding Completion's loading on the general factor is almost one, there's virtually no task-specific variance. So, it's +.29 residual correlation only adds about +.002 to the implied correlation between the two tasks. Because of this, I'll include the Plot-Typos and Connections-Story residual correlations, but not the LCB-Coding one.
@@ -529,7 +529,7 @@ In the final hierarchical model, only those two residual correlations are estima
 Comparing the new model with the previous ones:
 
 <figure>
-  <a href="/assets/images/livebench-factor-analysis/waic_elpd_vs_correlated_tasks.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/waic_elpd_vs_correlated_tasks.png" alt="WAIC expected log predictive density differences from correlated task factors, including the hierarchy with Plot–Typos and Connections–Story residual links; bars show one paired pointwise standard error." loading="lazy"></a>
+  <a href="/assets/images/livebench-factor-analysis/waic_elpd_vs_correlated_tasks.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/waic_elpd_vs_correlated_tasks.png" alt="All alternatives have lower estimated predictive accuracy than correlated tasks. Adding two residual links narrows the hierarchy’s deficit from 42 to 12 ELPD points." loading="lazy"></a>
 </figure>
 
 The two residual correlations improve the hierarchical model's fit.
@@ -549,7 +549,7 @@ The loadings of the seven tasks on the general factor in this fit are:
 We can also ask how much of each task's total-score variance is attributable to the general factor, its task-specific factor, or item-specific variation. This decomposition is for an equal-weighted sum of *underlying* item responses, not the observed mixed-format LiveBench score:
 
 <figure>
-  <a href="/assets/images/livebench-factor-analysis/task_variance_decomposition.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task_variance_decomposition.png" alt="Stacked bars for each task showing the posterior mean percentages of latent total-score variance attributable to the general factor, task-specific factor, and item-specific variation." loading="lazy"></a>
+  <a href="/assets/images/livebench-factor-analysis/task_variance_decomposition.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task_variance_decomposition.png" alt="General ability accounts for 97% of Coding Completion variance but only 49% of Plot Unscrambling variance. Plot Unscrambling has the largest task-specific share." loading="lazy"></a>
 </figure>
 
 ### Correlations with the ECI
@@ -557,7 +557,7 @@ We can also ask how much of each task's total-score variance is attributable to 
 This compares Epoch's ECI with posterior-mean factor scores from the selected hierarchical fit.[^eci-one-version-match] The general factor correlates strongly with ECI. The task factors do too, though much of that correlation appears to come from their shared general component. Once that component is removed, only the Plot Unscrambling and Paraphrase residuals have 90% intervals entirely above zero.
 
 <figure>
-  <a href="/assets/images/livebench-factor-analysis/eci_task_factor_correlations.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/eci_task_factor_correlations.png" alt="Pearson correlations with ECI for the general factor and, for each of seven tasks, the full task factor and its task-specific residual, with 90% bootstrap intervals and matched-model counts." loading="lazy"></a>
+  <a href="/assets/images/livebench-factor-analysis/eci_task_factor_correlations.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/eci_task_factor_correlations.png" alt="The general factor correlates about 0.80 with ECI. Task-specific residuals correlate less strongly, from slightly negative for Coding Completion to about 0.50 for Paraphrase." loading="lazy"></a>
 </figure>
 
 <p class="display-note">Blue: full task factor · Orange: task residual after removing the general factor · General factor at left. Bars show 90% bootstrap intervals; counts include direct task responses only.</p>
@@ -574,7 +574,7 @@ That distinction is much less apparent for the AI models and tasks tested here. 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/livebench-factor-analysis/classical_mixed_correlation_parallel_analysis.png" width="1000">
+        <img src="/assets/images/livebench-factor-analysis/classical_mixed_correlation_parallel_analysis.png" width="1000" alt="Classical parallel analysis retains 19 components. The first eigenvalue is about 154, followed by a steep drop to about 54.">
     </figure>
 </div>
 
@@ -621,7 +621,7 @@ Since I can only inspect archived answers for a subset of items and models, I ca
 ### Initial Model Comparison
 
 <figure>
-  <a href="/assets/images/livebench-factor-analysis/waic_elpd_vs_correlated_tasks_without_residual_links.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/waic_elpd_vs_correlated_tasks_without_residual_links.png" alt="WAIC expected log predictive density differences from the correlated-task reference for the single higher-order factor, correlated domains, and grand-factor-over-domains models, with bars showing one paired standard error." loading="lazy"></a>
+  <a href="/assets/images/livebench-factor-analysis/waic_elpd_vs_correlated_tasks_without_residual_links.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/waic_elpd_vs_correlated_tasks_without_residual_links.png" alt="Correlated tasks lead on WAIC. The correlated-domain model trails by 27 ELPD points, the grand factor by 36 and the single higher-order factor by 42." loading="lazy"></a>
 </figure>
 
 ### Loadings vs Difficulties
@@ -706,13 +706,13 @@ These plots place each item's task-factor loading against its estimated difficul
     <label for="item-difficulty-story">Story Generation</label>
   </div>
   <div class="item-difficulty-panels">
-    <figure id="item-difficulty-panel-lcb"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/LCB_generation.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/LCB_generation.png" alt="LCB Generation item loadings versus difficulty" loading="lazy"></a></figure>
-    <figure id="item-difficulty-panel-coding"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/coding_completion.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/coding_completion.png" alt="Coding Completion item loadings versus difficulty" loading="lazy"></a></figure>
-    <figure id="item-difficulty-panel-connections"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/connections.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/connections.png" alt="Connections item loadings versus difficulty" loading="lazy"></a></figure>
-    <figure id="item-difficulty-panel-plot"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/plot_unscrambling.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/plot_unscrambling.png" alt="Plot Unscrambling item loadings versus difficulty" loading="lazy"></a></figure>
-    <figure id="item-difficulty-panel-typos"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/typos.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/typos.png" alt="Typos item loadings versus difficulty" loading="lazy"></a></figure>
-    <figure id="item-difficulty-panel-paraphrase"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/paraphrase.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/paraphrase.png" alt="Paraphrase item loadings versus difficulty" loading="lazy"></a></figure>
-    <figure id="item-difficulty-panel-story"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/story_generation.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/story_generation.png" alt="Story Generation item loadings versus difficulty" loading="lazy"></a></figure>
+    <figure id="item-difficulty-panel-lcb"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/LCB_generation.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/LCB_generation.png" alt="Harder LCB Generation items tend to load more strongly on the task factor (Spearman ρ = 0.61, 73 items)." loading="lazy"></a></figure>
+    <figure id="item-difficulty-panel-coding"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/coding_completion.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/coding_completion.png" alt="Coding Completion loadings tend to rise with difficulty, with considerable scatter (Spearman ρ = 0.32, 50 items)." loading="lazy"></a></figure>
+    <figure id="item-difficulty-panel-connections"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/connections.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/connections.png" alt="Harder Connections items tend to have slightly lower loadings (Spearman ρ = −0.14, 100 items)." loading="lazy"></a></figure>
+    <figure id="item-difficulty-panel-plot"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/plot_unscrambling.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/plot_unscrambling.png" alt="Plot Unscrambling loadings cluster around 0.7 to 0.8 across difficulty levels (Spearman ρ = −0.05, 90 items)." loading="lazy"></a></figure>
+    <figure id="item-difficulty-panel-typos"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/typos.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/typos.png" alt="Typos loadings vary widely at similar difficulty levels, with little overall trend (Spearman ρ = −0.08, 96 items)." loading="lazy"></a></figure>
+    <figure id="item-difficulty-panel-paraphrase"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/paraphrase.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/paraphrase.png" alt="Paraphrase difficulty has almost no association with item loading (Spearman ρ = −0.03, 50 items)." loading="lazy"></a></figure>
+    <figure id="item-difficulty-panel-story"><a href="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/story_generation.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/item-loadings-by-difficulty/story_generation.png" alt="Most Story Generation loadings fall between 0.4 and 0.7, with little association with difficulty (Spearman ρ = −0.11, 23 items)." loading="lazy"></a></figure>
   </div>
 </div>
 
@@ -809,9 +809,10 @@ The seven task-factor information curves are overlaid on the same axes, so their
 </style>
 
 <div class="task-information-interactive" data-livebench-task-information data-src="/assets/jsons/livebench_task_information.json">
-  <div class="task-information-viewport"><a href="/assets/images/livebench-factor-analysis/task-information-curves/overview.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-information-curves/overview.png" alt="Seven overlaid task-factor information curves on shared score and information axes" loading="lazy"></a></div>
+  <div class="task-information-viewport"><a href="/assets/images/livebench-factor-analysis/task-information-curves/overview.png" target="_blank" rel="noopener"><img src="/assets/images/livebench-factor-analysis/task-information-curves/overview.png" alt="Plot Unscrambling has constant information near 112. Connections peaks near 65 and LCB Generation near 55, both above the mean task score." loading="lazy"></a></div>
   <div class="task-information-detail" aria-live="polite">Loading interactive model markers…</div>
 </div>
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
 <script src="/assets/js/livebench-task-information.js" defer></script>
 <nav class="task-information-links" aria-label="Full-size task information plots">
   <a href="/assets/images/livebench-factor-analysis/task-information-curves/LCB_generation.png" target="_blank" rel="noopener">LCB Generation</a>

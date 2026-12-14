@@ -90,6 +90,16 @@
           'stroke-linejoin': 'round', 'data-curve': field }));
       }
       chart.replaceChildren(svg);
+      const visible = SERIES.filter(([key]) => !hidden.has(key));
+      const end = evaluate(weeks, weight, rate, exponent);
+      const summary = visible.map(([key, label]) =>
+        `${label} at week ${weeks}: ${(end[key] * 100).toFixed(2)}% of initial total.`).join(' ');
+      svg.setAttribute('aria-label', svg.getAttribute('aria-label') + ' ' + (summary || 'All curves hidden.'));
+      chartData.table(chart, 'Weekly interest as a percentage of initial total',
+        ['Week', ...visible.map(([, label]) => label)],
+        () => curve({ weight, rate, exponent, weeks }, weeks).map(point =>
+          [point.week, ...visible.map(([key]) => (100 * point[key]).toFixed(2) + '%')]));
+
     }
 
     function schedule() {

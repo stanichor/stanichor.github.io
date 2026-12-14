@@ -256,7 +256,10 @@
           const block = element('div', 'movie-explorer-tooltip-movie');
           const name = element('strong', '', movie.title); name.style.setProperty('--film-color', COLORS[i]); block.append(name);
           const point = movie.points[selectedWeek - movie.first];
-          if (!point) { block.append(element('span', '', 'Outside fitted period')); }
+          if (!point) {
+            block.append(element('span', '', 'Outside fitted period'));
+            spoken.push(movie.title + ': Outside fitted period');
+          }
           else {
             const date = new Date(Date.parse(`${movie.peakDate}T00:00:00Z`) + selectedWeek * 7 * DAY);
             block.append(element('span', 'movie-explorer-date', new Intl.DateTimeFormat('en-US', {
@@ -271,7 +274,7 @@
               const interval = `90% interval: ${format(point.lower)}–${format(point.upper)}`;
               block.append(element('span', '', interval)); values.push(interval);
             }
-            spoken.push(`${movie.title}: ${values.length ? values.join('; ') : 'all series hidden'}`);
+            spoken.push(`${movie.title}, ${date.toISOString().slice(0, 10)}: ${values.length ? values.join('; ') : 'all series hidden'}`);
           }
           tooltip.append(block);
         }
@@ -325,6 +328,13 @@
       }
       const styles = element('div', 'movie-explorer-styles');
       const keys = [['total', 'Fitted total'], ['exponential', 'Exponential'], ['power', 'Power law'], ['observed', 'Weekly data'], ['interval', '90% credible band']];
+      const columns = keys.filter(([kind]) => shows(kind));
+      chartData.table(chart, 'Weekly movie interest (' + units.selectedOptions[0].text + ')',
+        ['Film', 'Week from peak', ...columns.map(([, label]) => label)],
+        () => visible.flatMap(movie => movie.points.map(point => [
+          movie.title, point.week, ...columns.map(([kind]) => kind === 'interval'
+            ? format(point.lower) + '–' + format(point.upper) : format(point[kind]))
+        ])));
       for (const [kind, text] of keys) {
         const label = legendButton(kind, 'movie-explorer-style', !shows(kind), () => toggle(hiddenKinds, kind));
         label.append(element('i', `movie-explorer-swatch ${kind}`), document.createTextNode(text)); styles.append(label);

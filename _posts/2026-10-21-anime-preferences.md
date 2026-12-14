@@ -65,6 +65,7 @@ The interactive below shows the estimated distribution of preference coefficient
   </div>
   <span class="preference-prior-status" data-role="status" aria-live="polite"></span>
 </section>
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
 <script src="/assets/js/movie-preference-prior.js" defer></script>
 
 ## Which Genre Preferences Go Together?
@@ -160,6 +161,6 @@ We might also wonder what kinds of users have 'good taste.' If we use agreement 
 
 <link rel="stylesheet" href="/assets/css/anime-consensus.css">
 <figure class="anime-consensus-chart">
-  <img src="/assets/images/anime-preferences/genre-consensus-correlations.png" width="840" height="680" alt="Bar chart of correlations between users' genre preferences and their preference for genre-adjusted consensus. Drama and Slice of Life have the strongest positive correlations, both 0.55; Ecchi and Horror have the strongest negative correlations, about minus 0.36.">
+  <img src="/assets/images/anime-preferences/genre-consensus-correlations.png" width="840" height="680" alt="Genre preference correlations with preference for consensus range from +0.55 for both Drama and Slice of Life to −0.36 for Ecchi and −0.35 for Horror.">
   <figcaption>The ten strongest positive and four strongest negative correlations in the fitted preference prior.</figcaption>
 </figure>

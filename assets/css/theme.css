@@ -147,9 +147,9 @@ a { color: var(--site-link); }
     cursor: pointer;
   }
 
-  /* An outline also works on filled buttons and selected tabs without
-     changing their selected colors or moving adjacent controls. */
-  .markdown-body :is(button, select, textarea, input, [role="button"], [role="tab"]):hover:not(:disabled, [aria-disabled="true"], :focus-visible),
+  /* Chart marks and help icons have their own feedback. A rectangular
+     outline around an SVG path can span most of the plot. */
+  .markdown-body :is(button, select, textarea, input, [role="button"], [role="tab"]):hover:not(:disabled, [aria-disabled="true"], :focus-visible, svg, svg *, .ns-help),
   .anime-rankings-modes label:hover input:enabled:not(:focus-visible) + span,
   .preference-upload-file:hover:not(:focus-within) .preference-upload-file-button {
     outline: 1px solid var(--site-link);

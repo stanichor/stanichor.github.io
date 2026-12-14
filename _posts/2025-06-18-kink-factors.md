@@ -656,7 +656,7 @@ Since the factors are themselves correlated, I performed a second factor analysi
   <summary class="h3" style="margin: 16px 0 8px; line-height: 1.25;">Cis Men</summary>
   <div class="higher-order-layout">
     <figure>
-      <img src="/assets/images/kink-factors/cis_men/cfa_factor_correlations.png" loading="lazy" alt="CFA factor-correlation matrix for Cis Men.">
+      <img src="/assets/images/kink-factors/cis_men/cfa_factor_correlations.png" loading="lazy" alt="Cis men. Violence and Death correlates 0.73 with both Domination and Coercion and Bodily Filth, but only 0.08 with Romance and Sensuality.">
     </figure>
     <div class="higher-order-loadings">
       <h4>General-kink loadings</h4>
@@ -685,7 +685,7 @@ Since the factors are themselves correlated, I performed a second factor analysi
   <summary class="h3" style="margin: 16px 0 8px; line-height: 1.25;">Cis Women</summary>
   <div class="higher-order-layout">
     <figure>
-      <img src="/assets/images/kink-factors/cis_women/cfa_factor_correlations.png" loading="lazy" alt="CFA factor-correlation matrix for Cis Women.">
+      <img src="/assets/images/kink-factors/cis_women/cfa_factor_correlations.png" loading="lazy" alt="Cis women. Toys correlates 0.77 with Submission and Masochism. Romance and Sensuality has near-zero correlations with Horror and Violence and with Nonconsent.">
     </figure>
     <div class="higher-order-loadings">
       <h4>General-kink loadings</h4>
@@ -714,7 +714,7 @@ Since the factors are themselves correlated, I performed a second factor analysi
   <summary class="h3" style="margin: 16px 0 8px; line-height: 1.25;">Trans Men</summary>
   <div class="higher-order-layout">
     <figure>
-      <img src="/assets/images/kink-factors/trans_men/cfa_factor_correlations.png" loading="lazy" alt="CFA factor-correlation matrix for Trans Men.">
+      <img src="/assets/images/kink-factors/trans_men/cfa_factor_correlations.png" loading="lazy" alt="Trans men. Submission and Masochism correlates 0.82 with Toys and Sensation. Nonconsent correlates 0.79 with Incest and Ageplay.">
     </figure>
     <div class="higher-order-loadings">
       <h4>General-kink loadings</h4>
@@ -742,7 +742,7 @@ Since the factors are themselves correlated, I performed a second factor analysi
   <summary class="h3" style="margin: 16px 0 8px; line-height: 1.25;">Trans Women</summary>
   <div class="higher-order-layout">
     <figure>
-      <img src="/assets/images/kink-factors/trans_women/cfa_factor_correlations.png" loading="lazy" alt="CFA factor-correlation matrix for Trans Women.">
+      <img src="/assets/images/kink-factors/trans_women/cfa_factor_correlations.png" loading="lazy" alt="Trans women. Sexual Fluids and Group Sex correlates 0.77 with Women and Genderplay. Romance and Sensuality correlates only 0.13 with Incest and Ageplay.">
     </figure>
     <div class="higher-order-loadings">
       <h4>General-kink loadings</h4>
@@ -819,105 +819,105 @@ The following plots are what I call "Tailcalled diagrams". We create a standardi
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Nonhumans & Transformation</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/nonhumans_transformation.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Nonhumans & Transformation.">
+    <img src="/assets/images/kink-factors/cis_men/nonhumans_transformation.png" width="700" loading="lazy" alt="Cis Men: Nonhumans &amp; Transformation. Scores bunch at the low end. Interest in fictional creatures rises earlier along the scale than interest in body horror.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Romance & Sensuality</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/romance_sensuality.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Romance & Sensuality.">
+    <img src="/assets/images/kink-factors/cis_men/romance_sensuality.png" width="700" loading="lazy" alt="Cis Men: Romance &amp; Sensuality. Below-average scores already correspond to high median ratings for gentle sensuality and long makeouts. Scores pile up again near the high end.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Domination & Coercion</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/domination_coercion.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Domination & Coercion.">
+    <img src="/assets/images/kink-factors/cis_men/domination_coercion.png" width="700" loading="lazy" alt="Cis Men: Domination &amp; Coercion. Scores form a roughly symmetric bell. Around the middle, respondents rate being dominant higher than financial domination.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Incest & Ageplay</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/incest_ageplay.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Incest & Ageplay.">
+    <img src="/assets/images/kink-factors/cis_men/incest_ageplay.png" width="700" loading="lazy" alt="Cis Men: Incest &amp; Ageplay. Scores have a long upper tail. At the center of the scale, student–teacher roleplay has a higher median rating than the incest items.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Group & Public Sex</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/group_public_sex.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Group & Public Sex.">
+    <img src="/assets/images/kink-factors/cis_men/group_public_sex.png" width="700" loading="lazy" alt="Cis Men: Group &amp; Public Sex. Scores peak near zero. Interest in multiple partners rises earlier than interest in cuckoldry.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Bodily Filth</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/bodily_filth.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Bodily Filth.">
+    <img src="/assets/images/kink-factors/cis_men/bodily_filth.png" width="700" loading="lazy" alt="Cis Men: Bodily Filth. A large spike marks the lowest score. For most items, the median rating stays at the bottom of the response scale well past zero.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Homosexuality</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/homosexuality.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Homosexuality.">
+    <img src="/assets/images/kink-factors/cis_men/homosexuality.png" width="700" loading="lazy" alt="Cis Men: Homosexuality. Scores cluster below zero. As interest in men rises, the median rating for two women together moves in the opposite direction.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Huge Breasts & Butts</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/huge_breasts_butts.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Huge Breasts & Butts.">
+    <img src="/assets/images/kink-factors/cis_men/huge_breasts_butts.png" width="700" loading="lazy" alt="Cis Men: Huge Breasts &amp; Butts. Scores peak near zero. Large breasts receive higher median ratings than implants through much of the scale.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Genderplay</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/genderplay.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Genderplay.">
+    <img src="/assets/images/kink-factors/cis_men/genderplay.png" width="700" loading="lazy" alt="Cis Men: Genderplay. The distribution is broad near the center. Interest in being submissive rises earlier than interest in misgendering.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Toys</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/toys.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Toys.">
+    <img src="/assets/images/kink-factors/cis_men/toys.png" width="700" loading="lazy" alt="Cis Men: Toys. Scores cluster around zero. Interest in toys in general rises at much lower scores than interest in sounding.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Sexual Fluids & Breeding</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/sexual_fluids_breeding.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Sexual Fluids & Breeding.">
+    <img src="/assets/images/kink-factors/cis_men/sexual_fluids_breeding.png" width="700" loading="lazy" alt="Cis Men: Sexual Fluids &amp; Breeding. At average scores, creampies receive higher median ratings than forced breeding. The histogram peaks near zero.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Violence & Death</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/violence_death.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Violence & Death.">
+    <img src="/assets/images/kink-factors/cis_men/violence_death.png" width="700" loading="lazy" alt="Cis Men: Violence &amp; Death. A spike at the lowest score dwarfs the rest of the distribution. Most median responses remain at the lowest rating even above zero.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Ethnicities</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/ethnicities.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Ethnicities.">
+    <img src="/assets/images/kink-factors/cis_men/ethnicities.png" width="700" loading="lazy" alt="Cis Men: Ethnicities. Scores form several distinct spikes. At the center of the scale, scenarios involving Asian people rate higher than those involving Black people.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Femininity</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/femininity.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Femininity.">
+    <img src="/assets/images/kink-factors/cis_men/femininity.png" width="700" loading="lazy" alt="Cis Men: Femininity. Interest in skirts and pigtails rises with the score while interest in receiving pain falls.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Clothing & Sensation</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_men/clothing_sensation.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Men: Clothing & Sensation.">
+    <img src="/assets/images/kink-factors/cis_men/clothing_sensation.png" width="700" loading="lazy" alt="Cis Men: Clothing &amp; Sensation. Interest in leather or latex rises at lower scores than interest in receiving pain.">
   </figure>
 </details>
 
@@ -929,105 +929,105 @@ The following plots are what I call "Tailcalled diagrams". We create a standardi
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Bodily Filth & Disgust</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/bodily_filth_disgust.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Bodily Filth & Disgust.">
+    <img src="/assets/images/kink-factors/cis_women/bodily_filth_disgust.png" width="700" loading="lazy" alt="Cis Women: Bodily Filth &amp; Disgust. Scores trail off toward the high end. The median rating for scat and flatulence stays at the lowest level across most of the scale.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Romance & Sensuality</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/romance_sensuality.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Romance & Sensuality.">
+    <img src="/assets/images/kink-factors/cis_women/romance_sensuality.png" width="700" loading="lazy" alt="Cis Women: Romance &amp; Sensuality. The distribution has a second peak at the upper end. Gentle sensuality receives high median ratings even below zero.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Submission & Masochism</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/submission_masochism.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Submission & Masochism.">
+    <img src="/assets/images/kink-factors/cis_women/submission_masochism.png" width="700" loading="lazy" alt="Cis Women: Submission &amp; Masochism. Scores are roughly bell-shaped. At average scores, submission rates higher than humiliation or heavy bondage.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Nonhumans & Transformation</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/nonhumans_transformation.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Nonhumans & Transformation.">
+    <img src="/assets/images/kink-factors/cis_women/nonhumans_transformation.png" width="700" loading="lazy" alt="Cis Women: Nonhumans &amp; Transformation. A spike at the low end precedes a broad hump. Interest in mythical creatures rises earlier than interest in human-to-animal transformations.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Incest & Ageplay</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/incest_ageplay.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Incest & Ageplay.">
+    <img src="/assets/images/kink-factors/cis_women/incest_ageplay.png" width="700" loading="lazy" alt="Cis Women: Incest &amp; Ageplay. The histogram has a separate spike at its lower limit. Ratings for student–teacher roleplay rise earlier than those for the incest items.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Genderplay</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/genderplay.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Genderplay.">
+    <img src="/assets/images/kink-factors/cis_women/genderplay.png" width="700" loading="lazy" alt="Cis Women: Genderplay. Scores peak near zero. Interest in two men together rises at lower scores than interest in gender transformation.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Cum & Masculinity</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/cum_masculinity.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Cum & Masculinity.">
+    <img src="/assets/images/kink-factors/cis_women/cum_masculinity.png" width="700" loading="lazy" alt="Cis Women: Cum &amp; Masculinity. Interest in masculinity rises well before interest in semen as scores increase. The distribution peaks near zero.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Clothing & Sensation</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/clothing_sensation.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Clothing & Sensation.">
+    <img src="/assets/images/kink-factors/cis_women/clothing_sensation.png" width="700" loading="lazy" alt="Cis Women: Clothing &amp; Sensation. The histogram is roughly symmetric. Interest in specific clothing rises at lower scores than interest in high heels or pigtails.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Ethnicities</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/ethnicities.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Ethnicities.">
+    <img src="/assets/images/kink-factors/cis_women/ethnicities.png" width="700" loading="lazy" alt="Cis Women: Ethnicities. Two narrow spikes dominate the histogram. Median responses to the three named groups follow similar patterns.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Women / Femininity</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/women_femininity.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Women / Femininity.">
+    <img src="/assets/images/kink-factors/cis_women/women_femininity.png" width="700" loading="lazy" alt="Cis Women: Women / Femininity. Scores pile up near zero and at the top of the scale. Interest in women rises earlier than interest in skirts.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Huge Breasts & Butts</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/huge_breasts_butts.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Huge Breasts & Butts.">
+    <img src="/assets/images/kink-factors/cis_women/huge_breasts_butts.png" width="700" loading="lazy" alt="Cis Women: Huge Breasts &amp; Butts. Many scores cluster near the lower limit. Interest in large breasts rises at much lower scores than interest in implants.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Toys</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/toys.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Toys.">
+    <img src="/assets/images/kink-factors/cis_women/toys.png" width="700" loading="lazy" alt="Cis Women: Toys. At average scores, the median rating for toys in general is higher than for sounding, which rises only toward the upper end.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Group & Public Sex</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/group_public_sex.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Group & Public Sex.">
+    <img src="/assets/images/kink-factors/cis_women/group_public_sex.png" width="700" loading="lazy" alt="Cis Women: Group &amp; Public Sex. Scores peak near zero with a separate low-end spike. Interest in multiple partners rises at lower scores than interest in cuckoldry.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Horror & Violence</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/horror_violence.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Horror & Violence.">
+    <img src="/assets/images/kink-factors/cis_women/horror_violence.png" width="700" loading="lazy" alt="Cis Women: Horror &amp; Violence. A sharp low-end peak dominates. Median ratings for horror and body horror rise earlier than those for zombies or corpses.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Nonconsent</summary>
   <figure>
-    <img src="/assets/images/kink-factors/cis_women/nonconsent.png" width="700" loading="lazy" alt="Tailcalled diagram for Cis Women: Nonconsent.">
+    <img src="/assets/images/kink-factors/cis_women/nonconsent.png" width="700" loading="lazy" alt="Cis Women: Nonconsent. Scores peak near zero. The median rating for master/slave dynamics rises earlier than the rating for scenarios involving clear nonconsent.">
   </figure>
 </details>
 
@@ -1039,91 +1039,91 @@ The following plots are what I call "Tailcalled diagrams". We create a standardi
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Nonhumans & Transformation</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/nonhumans_transformation.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Nonhumans & Transformation.">
+    <img src="/assets/images/kink-factors/trans_women/nonhumans_transformation.png" width="700" loading="lazy" alt="Trans Women: Nonhumans &amp; Transformation. Most scores cluster near zero with a separate spike around −2. Interest in monsters and mythical creatures rises earlier than interest in animal transformations.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Romance & Sensuality</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/romance_sensuality.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Romance & Sensuality.">
+    <img src="/assets/images/kink-factors/trans_women/romance_sensuality.png" width="700" loading="lazy" alt="Trans Women: Romance &amp; Sensuality. The tallest spike is at the upper limit. Gentle sensuality and long makeouts receive high ratings even at below-average scores.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Submission & Coercion</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/submission_coercion.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Submission & Coercion.">
+    <img src="/assets/images/kink-factors/trans_women/submission_coercion.png" width="700" loading="lazy" alt="Trans Women: Submission &amp; Coercion. Scores form a single central peak. Interest in submission rises earlier along the scale than interest in most coercion items.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Sexual Fluids & Group Sex</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/sexual_fluids_group_sex.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Sexual Fluids & Group Sex.">
+    <img src="/assets/images/kink-factors/trans_women/sexual_fluids_group_sex.png" width="700" loading="lazy" alt="Trans Women: Sexual Fluids &amp; Group Sex. Scores peak near zero. At average scores, multiple partners receive higher median ratings than cuckoldry.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Toys & Sensation</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/toys_sensation.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Toys & Sensation.">
+    <img src="/assets/images/kink-factors/trans_women/toys_sensation.png" width="700" loading="lazy" alt="Trans Women: Toys &amp; Sensation. Scores cluster near zero. Interest in ordinary toys rises earlier than interest in intense toys or sounding.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Men / Masculinity</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/men_masculinity.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Men / Masculinity.">
+    <img src="/assets/images/kink-factors/trans_women/men_masculinity.png" width="700" loading="lazy" alt="Trans Women: Men / Masculinity. As scores rise, median ratings for men and masculinity increase while those for women and femininity decrease.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Women & Genderplay</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/women_genderplay.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Women & Genderplay.">
+    <img src="/assets/images/kink-factors/trans_women/women_genderplay.png" width="700" loading="lazy" alt="Trans Women: Women &amp; Genderplay. Interest in women rises at lower scores than interest in gender transformations. Scores peak close to zero.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Incest & Ageplay</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/incest_ageplay.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Incest & Ageplay.">
+    <img src="/assets/images/kink-factors/trans_women/incest_ageplay.png" width="700" loading="lazy" alt="Trans Women: Incest &amp; Ageplay. Scores taper toward the upper end. Interest in student–teacher roleplay rises earlier than interest in the incest items.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Bodily Filth</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/bodily_filth.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Bodily Filth.">
+    <img src="/assets/images/kink-factors/trans_women/bodily_filth.png" width="700" loading="lazy" alt="Trans Women: Bodily Filth. The histogram has a low-end spike and a broad central peak. Median interest in feet rises earlier than interest in scat.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Huge Breasts & Butts</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/huge_breasts_butts.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Huge Breasts & Butts.">
+    <img src="/assets/images/kink-factors/trans_women/huge_breasts_butts.png" width="700" loading="lazy" alt="Trans Women: Huge Breasts &amp; Butts. Scores peak near zero. Interest in large breasts rises much earlier than interest in implants.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Horror & Violence</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/horror_violence.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Horror & Violence.">
+    <img src="/assets/images/kink-factors/trans_women/horror_violence.png" width="700" loading="lazy" alt="Trans Women: Horror &amp; Violence. Most scores lie below zero. Ratings for brutality and violence rise earlier than those for corpses or zombies.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Dominance & Sadism</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/dominance_sadism.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Dominance & Sadism.">
+    <img src="/assets/images/kink-factors/trans_women/dominance_sadism.png" width="700" loading="lazy" alt="Trans Women: Dominance &amp; Sadism. Scores fall into distinct clusters. Interest in giving pain and being dominant rises as interest in submission falls.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Ethnicities</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_women/ethnicities.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Women: Ethnicities.">
+    <img src="/assets/images/kink-factors/trans_women/ethnicities.png" width="700" loading="lazy" alt="Trans Women: Ethnicities. The three named groups have similar response patterns, with scores clustered around zero and a smaller spike below −1.">
   </figure>
 </details>
 
@@ -1135,98 +1135,98 @@ The following plots are what I call "Tailcalled diagrams". We create a standardi
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Nonconsent</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/nonconsent.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Nonconsent.">
+    <img src="/assets/images/kink-factors/trans_men/nonconsent.png" width="700" loading="lazy" alt="Trans Men: Nonconsent. Scores peak near zero. Interest in multiple partners rises at lower scores than interest in scenarios involving clear nonconsent.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Romance & Sensuality</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/romance_sensuality.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Romance & Sensuality.">
+    <img src="/assets/images/kink-factors/trans_men/romance_sensuality.png" width="700" loading="lazy" alt="Trans Men: Romance &amp; Sensuality. A sharp peak marks the upper limit. Median ratings for gentle sensuality and long makeouts are already high below zero.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Women / Femininity</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/women_femininity.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Women / Femininity.">
+    <img src="/assets/images/kink-factors/trans_men/women_femininity.png" width="700" loading="lazy" alt="Trans Men: Women / Femininity. Scores peak near zero. Interest in women and femininity rises earlier than interest in large breasts.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Nonhumans & Transformation</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/nonhumans_transformation.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Nonhumans & Transformation.">
+    <img src="/assets/images/kink-factors/trans_men/nonhumans_transformation.png" width="700" loading="lazy" alt="Trans Men: Nonhumans &amp; Transformation. Scores peak close to zero, with a separate low-end spike. Interest in tails and horns rises earlier than interest in animal transformations.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Horror & Violence</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/horror_violence.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Horror & Violence.">
+    <img src="/assets/images/kink-factors/trans_men/horror_violence.png" width="700" loading="lazy" alt="Trans Men: Horror &amp; Violence. The tallest spike is at the lower limit. Median interest in blood rises earlier than interest in corpses.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Bodily Filth & Disgust</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/bodily_filth_disgust.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Bodily Filth & Disgust.">
+    <img src="/assets/images/kink-factors/trans_men/bodily_filth_disgust.png" width="700" loading="lazy" alt="Trans Men: Bodily Filth &amp; Disgust. Scores bunch at the low end and trail off above zero. The median rating for scat stays at the lowest level across most of the scale.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Huge Breasts & Butts</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/huge_breasts_butts.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Huge Breasts & Butts.">
+    <img src="/assets/images/kink-factors/trans_men/huge_breasts_butts.png" width="700" loading="lazy" alt="Trans Men: Huge Breasts &amp; Butts. The highest bars lie below zero. Interest in large breasts rises earlier than interest in breast implants.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Submission & Masochism</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/submission_masochism.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Submission & Masochism.">
+    <img src="/assets/images/kink-factors/trans_men/submission_masochism.png" width="700" loading="lazy" alt="Trans Men: Submission &amp; Masochism. Scores cluster around zero. At average scores, being submissive receives higher median ratings than giving pain.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Cum & Men</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/cum_men.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Cum & Men.">
+    <img src="/assets/images/kink-factors/trans_men/cum_men.png" width="700" loading="lazy" alt="Trans Men: Cum &amp; Men. Scores peak near zero. Interest in men and masculinity rises earlier than interest in semen.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Toys & Sensation</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/toys_sensation.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Toys & Sensation.">
+    <img src="/assets/images/kink-factors/trans_men/toys_sensation.png" width="700" loading="lazy" alt="Trans Men: Toys &amp; Sensation. The histogram is roughly bell-shaped. Interest in toys in general and light bondage rises earlier than interest in intense toys.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Genderplay</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/genderplay.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Genderplay.">
+    <img src="/assets/images/kink-factors/trans_men/genderplay.png" width="700" loading="lazy" alt="Trans Men: Genderplay. Scores peak near zero with a second spike at the lower limit. Median ratings rise sooner for gender transformation than for bimbofication.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Incest & Ageplay</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/incest_ageplay.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Incest & Ageplay.">
+    <img src="/assets/images/kink-factors/trans_men/incest_ageplay.png" width="700" loading="lazy" alt="Trans Men: Incest &amp; Ageplay. The tallest spike is at the lower limit. Interest in student–teacher roleplay rises earlier than interest in the incest items.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Feminine Clothing</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/feminine_clothing.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Feminine Clothing.">
+    <img src="/assets/images/kink-factors/trans_men/feminine_clothing.png" width="700" loading="lazy" alt="Trans Men: Feminine Clothing. Interest in skirts rises earlier along the scale than interest in pigtails or high heels. Scores cluster near zero.">
   </figure>
 </details>
 
 <details>
   <summary class="h4" style="margin: 8px 0; line-height: 1.25;">Ethnicities</summary>
   <figure>
-    <img src="/assets/images/kink-factors/trans_men/ethnicities.png" width="700" loading="lazy" alt="Tailcalled diagram for Trans Men: Ethnicities.">
+    <img src="/assets/images/kink-factors/trans_men/ethnicities.png" width="700" loading="lazy" alt="Trans Men: Ethnicities. The histogram has several peaks below zero. Median ratings for the three named groups rise at broadly similar scores.">
   </figure>
 </details>
 

@@ -27,23 +27,23 @@ With that out of the way, let's get to the main question: when will we see a new
 
 The simplest place to start is to ignore all the complications and look at the long-run average rate of amendments. This gives us a useful baseline: what would we expect if amendments did not cluster at all? There have been 27 amendments ratified since the Constitution took effect 237 years ago[^semiquincentennial] (in 1789). That's a rate of 0.11 amendments per year. At that rate, the median year for the next amendment would be around 2032, while the expected waiting time would put it around 2035.
 
-![Estimated odds of at least one new U.S. amendment by year](/assets/images/amendments/amendment-odds-through-2100.png)
+![The chance of another U.S. amendment reaches 50% around 2032 counting individual amendments, or 2036 counting years with amendments.](/assets/images/amendments/amendment-odds-through-2100.png)
 
 But we might count the Bill of Rights as quite unusual: they were created right after the Constitution went into effect and came as a package deal. If we exclude them, we get a rate of 0.07 amendments per year. At that rate, the median year for the next amendment would be 2036, while the expected waiting time puts it around 2040.
 
-![Estimated odds of at least one new U.S. amendment by year (ignoring the Bill of Rights)](/assets/images/amendments/amendment-odds-through-2100-excluding-bill-of-rights.png)
+![Excluding the Bill of Rights brings the two curves together. Both put the median year for the next amendment around 2036.](/assets/images/amendments/amendment-odds-through-2100-excluding-bill-of-rights.png)
 
 ## The Lindy Estimate
 
 The long-run average rate throws away an important fact about our current situation: we haven't had an amendment in quite a while. It may be that amendment gaps are more informative than the amendment rate, so, using the Lindy Principle, we should use the length of the current gap to improve our prediction. The most recent amendment was ratified in 1992, which (in the year 2026) was 34 years ago. The Lindy principle tells us that we should expect our current amendment-less period to last another 34 years, that is, until 2060. If you only look at previous long gaps, though, the comparable range is more like 2035-2053, with an average around 2044.
 
-![Lindy-style estimate for the next U.S. amendment](/assets/images/amendments/lindy-amendment-estimate.png)
+![Starting from 1992, the naive Lindy estimate puts the next amendment in 2060. Historical long gaps suggest 2044.](/assets/images/amendments/lindy-amendment-estimate.png)
 
 If we exclude that problematic 27th Amendment, we get a current gap of 55 years, pushing the Lindy estimate to 2081. There is only one previous gap at least this long: the 61-year gap between the 12th and 13th Amendments.
 
 <div style="text-align: center;">
   <figure>
-    <img src="/assets/images/amendments/lindy-amendment-estimate-since-26th.png" alt="Lindy-style estimate for the next U.S. amendment, excluding the 27th Amendment." width="1000" />
+    <img src="/assets/images/amendments/lindy-amendment-estimate-since-26th.png" alt="Starting from 1971 instead, the naive Lindy estimate moves out to 2081, while the historical estimate moves up to 2032." width="1000" />
   </figure>
 </div>
 
@@ -51,7 +51,7 @@ If we exclude that problematic 27th Amendment, we get a current gap of 55 years,
 
 Going back to the long-run average model, it assumes the amendment rate is constant, which, looking at when the amendments were ratified, is obviously wrong. There are periods of high amendment activity and periods of low amendment activity. So, naturally, we should try to see what happens if we let the amendment rate vary over time, which I investigate using a time-varying Poisson model.
 
-![Estimated annual Poisson rate of U.S. amendments](/assets/images/amendments/poisson-gp-amendment-rate.png)
+![The estimated amendment rate rises around Reconstruction, the early 1900s and the 1960s, then falls again toward the end of the series.](/assets/images/amendments/poisson-gp-amendment-rate.png)
 
 
 Well, I tried to do this with all the years, but the Bill of Rights makes it so that the length-scale gets very small; when I exclude the Bill of Rights, we get better results, though the model still does not sharply separate amendment-producing periods from amendment-less periods. The result is suggestive but unsatisfying: the model wants the amendment rate to vary, but not in a way that cleanly identifies amendment “moments.”
@@ -62,7 +62,7 @@ So, looking at the Poisson model, it does seem like we can see four periods of i
 
 I fit a 3-state model, where the states ended up being: the Bill of Rights (10 amendments in 1 year!), an active regime (1 amendment every ~6 years), and a dormant regime (no amendments being ratified). It looks like we're 33 years into a dormant period, with the previous dormant periods lasting 60 and 42 years. If the Markov assumption is roughly right, then being 33 years into a dormant period doesn't mean we're “due”; instead, one might expect several more decades before we enter another amendment-active period.
 
-![Viterbi-decoded amendment regimes](/assets/images/amendments/hmm-viterbi-path.png)
+![The model identifies a distinct spike for the Bill of Rights and three dormant periods, the latest beginning just after 1992.](/assets/images/amendments/hmm-viterbi-path.png)
 
 ## What the Models Suggest
 

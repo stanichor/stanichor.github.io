@@ -30,7 +30,7 @@ What's interesting is that we don't need such a complicated story to explain Jap
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/galaxy-brain/jfv_gdp_growth.png" width="600" alt="Six-panel line chart comparing GDP growth, working-age population share, GDP per capita, total population, GDP per working-age adult, and working-age population across seven countries from 1991 to 2019.">
+        <img src="/assets/images/galaxy-brain/jfv_gdp_growth.png" width="600" alt="From 1991 to 2019 Japan falls behind in GDP per capita as its working-age population shrinks. Growth per working-age adult is much closer to its peers.">
     </figure>
 </div>
 

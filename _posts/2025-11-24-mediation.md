@@ -31,7 +31,7 @@ In the paper, [Leveraging a more nuanced view of personality: Narrow characteris
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/mediation/personality-predictive-validity-fig-1.png" width="700" alt="Table comparing predictive strength for personality domain, facet, and item models across multiple life outcomes.">
+        <img src="/assets/images/mediation/personality-predictive-validity-fig-1.png" width="700" alt="Item models outperform broad personality domains for several outcomes, including education and BMI. Even after removing domain and facet effects, items retain predictive power.">
     </figure>
 </div>
 
@@ -47,7 +47,7 @@ In the study, [Predicting training success: not much more than g](https://www.we
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/mediation/intelligence-predictive-validity-fig-1.png" width="600" alt="Regression results table comparing training-success models that use only g-like ability versus models that also include non-g components.">
+        <img src="/assets/images/mediation/intelligence-predictive-validity-fig-1.png" width="600" alt="Variance explained in training success falls from 39.5% for M1 to 17.5% for M6. All six models are statistically significant.">
     </figure>
 </div>
 
@@ -97,7 +97,7 @@ In the common pathway model, genetic and environmental influences on the indicat
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/mediation/independent-vs-common-pathway-models.png" width="800" alt="Side-by-side path diagrams of a common-pathway genetic model and an independent-pathway genetic model for twin data.">
+        <img src="/assets/images/mediation/independent-vs-common-pathway-models.png" width="800" alt="In the common-pathway twin model, genetic and environmental effects pass through a shared trait. In the independent-pathway model they load directly on the three measures.">
         <figcaption>A common pathway (left) and an independent pathway (right) genetic factor model.</figcaption>
     </figure>
 </div>

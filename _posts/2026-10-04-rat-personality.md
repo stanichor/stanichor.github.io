@@ -39,7 +39,7 @@ For my representative sample, I'll use [Bogg & Vo (2014)](https://www.frontiersi
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-personality/lesswrong-2012-big-five-raw-comparison.png" alt="Mean Big Five raw scores for LessWrong, the online test's assumed distribution, and a representative U.S. sample" width="1000">
+        <img src="/assets/images/rat-personality/lesswrong-2012-big-five-raw-comparison.png" alt="LessWrong’s mean Openness is above both comparison groups. Its mean Conscientiousness and Extraversion are below both." width="1000">
     </figure>
 </div>
 
@@ -55,7 +55,7 @@ So, using the U.S. means and SDs, the median LessWrong score on each trait comes
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-personality/lesswrong-2012-big-five-us-z-histograms-normal-overlay-1.png" alt="Histograms of reconstructed LessWrong Big Five scores standardized to U.S. norms, with median and interquartile range marked for each trait" width="1000">
+        <img src="/assets/images/rat-personality/lesswrong-2012-big-five-us-z-histograms-normal-overlay-1.png" alt="Relative to U.S. norms, LessWrong scores shift right for Openness and left for Conscientiousness and Extraversion. Neuroticism is closer to the U.S. center." width="1000">
     </figure>
 </div>
 

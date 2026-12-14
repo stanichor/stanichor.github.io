@@ -23,7 +23,7 @@ related:
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/lesswrong-gender.png" width="700" alt="Stacked time-series chart showing the gender composition of LessWrong survey respondents by year.">
+        <img src="/assets/images/rat-demographics/lesswrong-gender.png" width="700" alt="Cis men account for roughly three-quarters to nearly nine-tenths of LessWrong respondents, with the highest shares in the earliest surveys.">
     </figure>
 </div>
 
@@ -31,7 +31,7 @@ related:
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/ssc-acx-gender.png" width="700" alt="Stacked time-series chart showing the gender composition of SSC and ACX survey respondents by year.">
+        <img src="/assets/images/rat-demographics/ssc-acx-gender.png" width="700" alt="Cis men remain about 85% of SSC/ACX respondents. The share of cis women edges up from about 9% to 11%.">
     </figure>
 </div>
 
@@ -39,7 +39,7 @@ related:
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/ea-gender.png" width="700" alt="Stacked time-series chart showing the gender composition of Effective Altruism survey respondents by year.">
+        <img src="/assets/images/rat-demographics/ea-gender.png" width="700" alt="Men make up about 70% to 75% of EA respondents. The share of women rises toward 30% before dipping in the last survey.">
     </figure>
 </div>
 
@@ -59,7 +59,7 @@ Overall, SSC/ACX is the most cis-male-dominated community, followed closely by L
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/lesswrong-race.png" width="700" alt="Stacked time-series chart showing the racial composition of LessWrong survey respondents by year.">
+        <img src="/assets/images/rat-demographics/lesswrong-race.png" width="700" alt="The share of LessWrong respondents identifying as white falls from over 90% to just under 80%. The Asian share rises.">
     </figure>
 </div>
 
@@ -67,7 +67,7 @@ Overall, SSC/ACX is the most cis-male-dominated community, followed closely by L
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/ssc-acx-race.png" width="700" alt="Stacked time-series chart showing the racial composition of SSC and ACX survey respondents by year.">
+        <img src="/assets/images/rat-demographics/ssc-acx-race.png" width="700" alt="About nine in ten SSC/ACX respondents identify as white throughout the series, with a slight decline over time.">
     </figure>
 </div>
 
@@ -75,7 +75,7 @@ Overall, SSC/ACX is the most cis-male-dominated community, followed closely by L
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/ea-race.png" width="700" alt="Stacked time-series chart showing the racial composition of Effective Altruism survey respondents by year.">
+        <img src="/assets/images/rat-demographics/ea-race.png" width="700" alt="The white share of EA respondents peaks in the second survey and then declines slightly. Asian respondents are the next largest group.">
     </figure>
 </div>
 
@@ -96,7 +96,7 @@ Overall, both LessWrong and SSC/ACX remain heavily White-dominated, while EA is 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/lesswrong-religion.png" width="700" alt="Stacked time-series chart showing the religious composition of LessWrong survey respondents by year.">
+        <img src="/assets/images/rat-demographics/lesswrong-religion.png" width="700" alt="The share of LessWrong respondents who are atheist and not spiritual falls from about 82% to 64%.">
     </figure>
 </div>
 
@@ -104,7 +104,7 @@ Overall, both LessWrong and SSC/ACX remain heavily White-dominated, while EA is 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/ssc-acx-religion.png" width="700" alt="Stacked time-series chart showing the religious composition of SSC and ACX survey respondents by year.">
+        <img src="/assets/images/rat-demographics/ssc-acx-religion.png" width="700" alt="The atheist and nonspiritual share of SSC/ACX respondents falls from 56% to 49%, while the agnostic share rises from 16% to 19%.">
     </figure>
 </div>
 
@@ -112,7 +112,7 @@ Overall, both LessWrong and SSC/ACX remain heavily White-dominated, while EA is 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/ea-religion.png" width="700" alt="Stacked time-series chart showing the religious composition of Effective Altruism survey respondents by year.">
+        <img src="/assets/images/rat-demographics/ea-religion.png" width="700" alt="Over 80% of EA respondents in each survey are atheist, agnostic or nonreligious. The share declines slightly overall.">
     </figure>
 </div>
 
@@ -139,7 +139,7 @@ Overall, LessWrong remains the least religious community, followed closely by EA
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/lesswrong-education.png" width="700" alt="Stacked time-series chart showing the educational attainment of LessWrong survey respondents by year.">
+        <img src="/assets/images/rat-demographics/lesswrong-education.png" width="700" alt="The share of LessWrong respondents without a bachelor’s degree falls from about 39% to 30%. Doctoral or professional degrees rise from about 8% to 12%.">
     </figure>
 </div>
 
@@ -147,7 +147,7 @@ Overall, LessWrong remains the least religious community, followed closely by EA
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/ssc-acx-education.png" width="700" alt="Stacked time-series chart showing the educational attainment of SSC and ACX survey respondents by year.">
+        <img src="/assets/images/rat-demographics/ssc-acx-education.png" width="700" alt="Among SSC/ACX respondents, master’s degrees rise from about 22% to 28% and doctoral or professional degrees from 16% to 21%.">
     </figure>
 </div>
 
@@ -176,7 +176,7 @@ Overall, SSC/ACX users show higher educational attainment than LessWrong users.
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/lesswrong-politics.png" width="700" alt="Stacked time-series chart showing the political identification of LessWrong survey respondents by year.">
+        <img src="/assets/images/rat-demographics/lesswrong-politics.png" width="700" alt="Libertarians lead on LessWrong in 2009, socialists and social democrats in 2014 and 2016, and liberals in 2024.">
     </figure>
 </div>
 
@@ -184,7 +184,7 @@ Overall, SSC/ACX users show higher educational attainment than LessWrong users.
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/ssc-acx-politics.png" width="700" alt="Stacked time-series chart showing the political identification of SSC and ACX survey respondents by year.">
+        <img src="/assets/images/rat-demographics/ssc-acx-politics.png" width="700" alt="Liberals rise to 35% of SSC/ACX respondents by 2024, overtaking socialists and social democrats. The libertarian share falls to about 20%.">
     </figure>
 </div>
 
@@ -192,7 +192,7 @@ Overall, SSC/ACX users show higher educational attainment than LessWrong users.
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/ea-politics.png" width="700" alt="Stacked time-series chart showing the political identification of Effective Altruism survey respondents by year.">
+        <img src="/assets/images/rat-demographics/ea-politics.png" width="700" alt="Center-left overtakes left among EA survey respondents between 2015 and 2017. By 2024, about 47% identify as center-left and 28% as left.">
     </figure>
 </div>
 

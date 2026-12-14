@@ -182,4 +182,5 @@ When you select a state, the adjacent list compares it with every other state. T
 
 </details>
 
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/state-rankings.js' | relative_url }}?v=22" defer></script>

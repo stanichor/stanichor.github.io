@@ -376,10 +376,10 @@ Unfortunately, I first ended up doing taking the 'convenient' approach of settin
 
 <div class="model-comparison-figures">
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-1-map.png' | relative_url }}" alt="Epoch parameters compared with Model 1 Bayesian MAP estimates">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-1-map.png' | relative_url }}" alt="Model 1 MAP estimates lie almost exactly on Epoch’s values for benchmark discrimination, difficulty and model capability.">
   </figure>
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-1-mcmc-mean.png' | relative_url }}" alt="Epoch parameters compared with Model 1 Bayesian posterior means">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-1-mcmc-mean.png' | relative_url }}" alt="Model 1 posterior means diverge sharply from Epoch’s values. Estimated capabilities cluster in a narrow band across nearly the entire Epoch range.">
   </figure>
 </div>
 
@@ -406,10 +406,10 @@ For any value of $\sigma_\varepsilon$, the model has the same variance-to-penalt
 
 <div class="model-comparison-figures">
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-2-map.png' | relative_url }}" alt="Epoch parameters compared with Model 2 Bayesian MAP estimates">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-2-map.png' | relative_url }}" alt="Model 2 MAP estimates closely reproduce Epoch’s discrimination, difficulty and capability estimates across all three panels.">
   </figure>
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-2-mcmc-mean.png' | relative_url }}" alt="Epoch parameters compared with Model 2 Bayesian posterior means">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-2-mcmc-mean.png' | relative_url }}" alt="Model 2 posterior means agree closely with Epoch for high capabilities but pull the lowest capabilities and difficulties upward.">
   </figure>
 </div>
 
@@ -442,10 +442,10 @@ Nevertheless, it's still a useful intermediate model. If we're to model changes 
 
 <div class="model-comparison-figures">
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-3-map.png' | relative_url }}" alt="Epoch parameters compared with Model 3 Bayesian MAP estimates">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-3-map.png' | relative_url }}" alt="Model 3 MAP estimates follow Epoch’s values almost exactly, including at the low end of the capability scale.">
   </figure>
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-3-mcmc-mean.png' | relative_url }}" alt="Epoch parameters compared with Model 3 Bayesian posterior means">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-3-mcmc-mean.png' | relative_url }}" alt="Model 3 posterior means track Epoch closely except at the low end, where some of the lowest capabilities and difficulties are estimated higher.">
   </figure>
 </div>
 
@@ -496,10 +496,10 @@ This identifies the multiplicative scale. This static model becomes the foundati
 
 <div class="model-comparison-figures">
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-4-map.png' | relative_url }}" alt="Epoch parameters compared with Model 4 Bayesian MAP estimates">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-4-map.png' | relative_url }}" alt="Model 4 MAP estimates track Epoch more closely for difficulty and capability than for discrimination. Most high discriminations fall below the diagonal.">
   </figure>
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-4-mcmc-mean.png' | relative_url }}" alt="Epoch parameters compared with Model 4 Bayesian posterior means">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-4-mcmc-mean.png' | relative_url }}" alt="Model 4 posterior means largely follow Epoch’s estimates, with one conspicuously high discrimination and several low capability outliers.">
   </figure>
 </div>
 
@@ -566,10 +566,10 @@ When a single discrimination is needed for a model (such as in the following gra
 
 <div class="model-comparison-figures">
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-5-map.png' | relative_url }}" alt="Epoch parameters compared with Model 5 Bayesian MAP estimates">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-5-map.png' | relative_url }}" alt="Model 5 MAP estimates are generally higher than Epoch’s at low discrimination and lower at high discrimination. Capability estimates agree more closely.">
   </figure>
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-5-mcmc-mean.png' | relative_url }}" alt="Epoch parameters compared with Model 5 Bayesian posterior means">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-5-mcmc-mean.png' | relative_url }}" alt="Model 5 posterior means follow Epoch closely at high capabilities. One benchmark’s discrimination is far above the line of agreement.">
   </figure>
 </div>
 
@@ -680,10 +680,10 @@ This results in our final estimates, which, when we ignore changes in discrimina
 
 <div class="model-comparison-figures">
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-6-map.png' | relative_url }}" alt="Epoch parameters compared with Model 6 Bayesian MAP estimates">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-6-map.png' | relative_url }}" alt="Model 6 MAP estimates fall below Epoch’s for most highly discriminating benchmarks and many low-capability models.">
   </figure>
   <figure>
-    <img src="{{ '/assets/images/benchmark-dif/models/model-6-mcmc-mean.png' | relative_url }}" alt="Epoch parameters compared with Model 6 Bayesian posterior means">
+    <img src="{{ '/assets/images/benchmark-dif/models/model-6-mcmc-mean.png' | relative_url }}" alt="Model 6 posterior means track Epoch closely for high capabilities, with more scatter at low capabilities and one unusually high discrimination estimate.">
   </figure>
 </div>
 
@@ -691,4 +691,5 @@ This results in our final estimates, which, when we ignore changes in discrimina
 
 [^vocab]: Marc Brysbaert, Paweł Mandera, Samantha F. McCormick, and Emmanuel Keuleers, “Word Prevalence Norms for 62,000 English Lemmas,” Behavior Research Methods 51 (2019): 467–479, https://doi.org/10.3758/s13428-018-1077-9
 
-<script src="{{ '/assets/js/benchmark-dif.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/benchmark-dif.js' | relative_url }}" defer></script>

@@ -221,4 +221,5 @@ categories:
   </section>
 </div>
 
-<script src="{{ '/assets/js/body-fat-calculator.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/body-fat-calculator.js' | relative_url }}" defer></script>

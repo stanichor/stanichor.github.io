@@ -14,7 +14,7 @@ related:
 
 In a conversation with a [friend](https://whybyfire.net/), he mentioned that TV shows seem to have less staying power than they used to. That is, they remain relevant for less time, we move on from them more quickly, and they don't seem to have the same cultural impact they once did. This is an interesting hypothesis and fits with a broader sense that culture has accelerated in modern times, both in the pace of everyday life and in how quickly we cycle through, e.g., trends.
 
-[![The Rise of Dopamine Culture, a chart by Ted Gioia comparing traditional, modern, and dopamine culture]({{ '/assets/images/movie-staying-power/rise_of_dopamine_culture.png' | relative_url }})](https://www.honest-broker.com/p/the-state-of-the-culture-2024)
+[![Ted Gioia’s progression from traditional to modern to dopamine culture includes playing a sport, watching it, then betting on it, and moving from films to short video reels.]({{ '/assets/images/movie-staying-power/rise_of_dopamine_culture.png' | relative_url }})](https://www.honest-broker.com/p/the-state-of-the-culture-2024)
 
 But the thing about interesting hypotheses is that they're seldom investigated and oftentimes wrong. We should do better. We should actually try to find out whether this one is correct. So, let's do that.
 
@@ -91,6 +91,7 @@ To get an intuition for how each of the three parameters affects the shape of th
   </div>
   <p class="movie-demo-note">Illustrative values, not estimates for a particular movie.</p>
 </div>
+<script src="{{ '/assets/js/chart-data.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/movie-decay-demo.js' | relative_url }}?v=1" defer></script>
 
 What's nice about this model is that it allows us to distinguish between two senses in which a movie might have staying power. A movie might be unusually successful at remaining a topic of conversation in the days following its release, yet be unremarkable in the extent to which people remember it a decade later (low $\lambda$, high $k$), or vice versa.
@@ -100,31 +101,31 @@ What's nice about this model is that it allows us to distinguish between two sen
 
 When investigating the staying power of a movie, then, we might care about both of these parameters: how quickly the initial hype dies down and how quickly the movie fades from public consciousness. First, let's look at how $\lambda$ has changed over time.
 
-![Exponential decay rate lambda by release year, with a fitted regression line and 90% confidence interval]({{ '/assets/images/movie-staying-power/lambda_by_year.png' | relative_url }})
+![The fitted initial decay rate falls from 0.56 in 2004 to 0.30 in 2024, indicating slower loss of attention just after the peak.]({{ '/assets/images/movie-staying-power/lambda_by_year.png' | relative_url }})
 
 So, there's *very* strong evidence of a negative slope in $\lambda$ over time. Looking at the line of best fit, we go from a value of 0.558 in 2004 to a value of 0.301 in 2024. That corresponds to a half-life for transient attention of about 1.24 weeks in 2004 and 2.30 weeks in 2024. That is, a movie's hype is now more spread out over time.
 
 Now, let's look at how $k$ has changed over time.
 
-![Power-law exponent k by release year, with a fitted regression line and 90% confidence interval]({{ '/assets/images/movie-staying-power/k_by_year.png' | relative_url }})
+![The fitted power-law exponent rises from 0.62 in 2004 to 0.80 in 2024, indicating faster long-term decay.]({{ '/assets/images/movie-staying-power/k_by_year.png' | relative_url }})
 
 So, there's *very* strong evidence of a positive slope in $k$ over time. Looking at the line of best fit, we go from a value of 0.62 in 2004 to a value of 0.80 in 2024. That means that, over longer timescales, in 2004 we'd expect a doubling of elapsed time to result in a 35% decrease in sustained attention; in 2024, we'd expect that same doubling to result in a 43% decrease. While a movie's initial hype may last longer nowadays, its sustained attention fades more quickly.
 
 There's something we're missing, though. While we've looked at how quickly interest in a movie decays, we haven't looked at how high interest peaks in the first place. What does that look like?
 
-![Distribution of log2 peak interest, with zero set to the lowest movie peak]({{ '/assets/images/movie-staying-power/log_peak_histogram.png' | relative_url }})
+![Peak interest varies more than a hundredfold across 206 films, from Despicable Me 3 to Avengers: Endgame. The median is about four doublings above the minimum.]({{ '/assets/images/movie-staying-power/log_peak_histogram.png' | relative_url }})
 
 Note that the horizontal axis of this histogram is on a logarithmic scale, with each unit corresponding to a doubling of interest. The movie with the highest peak (*Avengers: Endgame* (2019)) received 106 times as much relative search interest at its peak as the movie with the lowest peak (*Despicable Me 3* (2017)) did at its peak[^calibration].
 
 Peak interest is positively correlated with the power-law exponent (meaning that movies with higher peaks also tend to lose sustained attention more rapidly), but it isn't appreciably correlated with the exponential decay rate.
 
-![Log2 peak interest versus power-law exponent k, with a linear trendline, 90% confidence band, and the correlation with its 90% credible interval]({{ '/assets/images/movie-staying-power/log_peak_by_k.png' | relative_url }})
+![Films with higher peak interest tend to lose sustained attention faster. The estimated correlation is about 0.30.]({{ '/assets/images/movie-staying-power/log_peak_by_k.png' | relative_url }})
 
-![Log2 peak interest versus exponential decay rate lambda, with a linear trendline, 90% confidence band, and the correlation with its 90% credible interval]({{ '/assets/images/movie-staying-power/log_peak_by_lambda.png' | relative_url }})
+![Peak interest has little relationship to the initial decay rate. The estimated correlation is 0.04 and its interval includes zero.]({{ '/assets/images/movie-staying-power/log_peak_by_lambda.png' | relative_url }})
 
 At the same time, more recent movies tend to have higher peaks. We might wonder, then, whether the relationship between release year and the power-law exponent can be partly explained by the height of these peaks.
 
-![Bayesian model averaging predicting k from lambda, log peak interest, and release year]({{ '/assets/images/movie-staying-power/k_bma_overview.png' | relative_url }})
+![Release year and peak interest each have over 97% inclusion probability for long-term decay. Initial decay has little support.]({{ '/assets/images/movie-staying-power/k_bma_overview.png' | relative_url }})
 
 The effect of release year ends up being slightly weaker, but release year and log peak still end up being about as important as each other in predicting $k$[^bma]. In other words, more recent movies and movies with higher peaks tend to lose sustained attention more rapidly, even after accounting for the relationship between the two. The exponential decay rate—how quickly the initial hype dies down—doesn't seem to tell us much about how quickly sustained attention fades.
 
@@ -132,7 +133,7 @@ Of course, there's another big potential factor we're missing: how much people l
 
 Another thing that might matter is a movie's budget[^budgets]. Movies with bigger budgets tend to have more money behind their promotion. We might expect this to affect how long the initial hype lasts while having little to no effect on how quickly sustained attention fades (except, perhaps, insofar as a bigger budget makes for a better movie). Let's also look at which factors predict the exponential decay rate while we're at it.
 
-![Bayesian model averaging for k and lambda, showing effects, 90% credible intervals, and inclusion probabilities for log peak, release year, adjusted IMDb rating, and inflation-adjusted budget]({{ '/assets/images/movie-staying-power/k_and_lambda_bma.png' | relative_url }})
+![Higher IMDb ratings predict slower long-term decay. Later release years predict slower initial decay but faster long-term decay.]({{ '/assets/images/movie-staying-power/k_and_lambda_bma.png' | relative_url }})
 
 And so, now we have some idea of what predicts how quickly a movie's hype dies down and what predicts its staying power. If you want to make a movie with long-lasting hype, make a recent, cheap movie that doesn't attract too much attention at its peak. You don't even need to worry much about whether it's actually *good*.
 
@@ -165,7 +166,7 @@ Select a movie to see its fitted curve and its exponential and power-law compone
   <p class="movie-explorer-note" data-role="note" hidden>Click legend items to hide/show them. Lines show posterior medians. Hover, tap, or use arrow keys to inspect a week.</p>
   <div class="movie-explorer-parameters" data-role="parameters" hidden></div>
   <div class="movie-explorer-fallback" data-role="fallback">
-    <img src="{{ '/assets/images/movie-staying-power/frozen-explorer.png' | relative_url }}?v=2" alt="Frozen (2013): posterior median fitted total, exponential component, and power-law component, on a linear scale.">
+    <img src="{{ '/assets/images/movie-staying-power/frozen-explorer.png' | relative_url }}?v=2" alt="Frozen’s fitted attention drops sharply in the first few weeks. The exponential component fades toward zero while the power-law component sustains a long tail.">
   </div>
 </div>
 <script src="{{ '/assets/js/movie-staying-power.js' | relative_url }}?v=2" defer></script>
@@ -174,7 +175,7 @@ Select a movie to see its fitted curve and its exponential and power-law compone
 
 After looking at many charts and numbers, I've come to suspect that sequels have higher-than-average $k$ values. That is, their sustained attention fades more quickly. But sequels are also released later than their originals (shockingly), and more recent movies tend to have higher $k$ values. Does that explain the difference? No.
 
-![Adjusted differences in transient and sustained attention decay between 25 originals and their first sequels, with regression summaries and 90% credible intervals.]({{ '/assets/images/movie-staying-power/original_sequel_pairs.png' | relative_url }})
+![After adjustment, sequels lose initial attention more slowly on average but sustained attention faster. The sustained decay difference is positive for 24 of 25 pairs.]({{ '/assets/images/movie-staying-power/original_sequel_pairs.png' | relative_url }})
 
 After adjusting for release year, peak interest, IMDb rating, and movie budget, sequels tend to have lower $\lambda$ values and higher $k$ values than their originals. If the original movie had median $\lambda$ and $k$ values, we'd expect its sequel to have a $\lambda$ value in the 24th percentile and a $k$ value in the 96th percentile. That corresponds to an increase in the half-life of transient attention from 1.7 weeks to 3.1 weeks. On the other hand, if both movies started off with equal amounts of sustained attention, after three months the sequel would have about half as much sustained attention remaining as the original. After a year, only a third as much.
 

@@ -25,7 +25,7 @@ For example, in the figure below, on the first item, Participant 1 mostly looked
 
 <div style="text-align: center;"> 
     <figure> 
-        <img src="/assets/images/oblique/eye-tracking.jpg" alt="Eye-tracking scan paths for a participant solving two Raven's Matrices items, contrasting a matrix-focused strategy with frequent back-and-forth looks between the matrix and answer choices." width="650"> 
+        <img src="/assets/images/oblique/eye-tracking.jpg" alt="Eye movements for three participants solving Raven’s items 1, 34 and 36. Some scans concentrate on the matrix while others repeatedly cross into the answer choices." width="650">
         <figcaption>Eye-tracking scanpaths from Raven’s Advanced Progressive Matrices. </figcaption>
     </figure> 
 </div>
@@ -40,7 +40,7 @@ He finds that out-of-sample predictions of intelligence from MMPI responses, usi
 
 <div style="text-align: center;"> 
     <figure> 
-        <img src="/assets/images/oblique/mmpi-figure-4.png" alt="Scatterplot of out-of-sample intelligence predictions from MMPI items against measured intelligence, with a smooth fit and strong positive association." width="650">  
+        <img src="/assets/images/oblique/mmpi-figure-4.png" alt="Out-of-sample predictions from MMPI items correlate 0.84 with measured intelligence. The fitted relationship flattens at both extremes." width="650">
     </figure> 
 </div>
 
@@ -48,7 +48,7 @@ And you don’t even need that many items: the correlation reaches **0.80** with
 
 <div style="text-align: center;"> 
     <figure> 
-        <img src="/assets/images/oblique/mmpi-figure-6.png" alt="Line graph showing cross-validated prediction accuracy as the number of MMPI items in the model increases." width="650"> 
+        <img src="/assets/images/oblique/mmpi-figure-6.png" alt="Cross-validated accuracy rises sharply over the first 100 MMPI items, levels off around 0.84 and dips slightly with the largest item sets." width="650">
     </figure> 
 </div>
 

@@ -50,7 +50,7 @@ Rounders (those who gave answers like 10%, 15%, etc) systematically overestimate
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/jury-theorems/rounders-vs-non-rounders.png" width="600" alt="Two-panel bar chart comparing how much official statistics are over- or underreported by rounders and non-rounders across European countries.">
+        <img src="/assets/images/jury-theorems/rounders-vs-non-rounders.png" width="600" alt="Rounders overreport in every country shown, by more than 20% in France. Non-rounders cluster much closer to the official figures and often underreport.">
     </figure>
 </div>
 

@@ -40,6 +40,7 @@
     const y = (information) => layout.bottom - information / informationMax * (layout.bottom - layout.top);
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 1040 478");
+    svg.setAttribute("role", "group");
     svg.setAttribute("class", "task-information-svg");
     svg.setAttribute("aria-label", "Overlaid task information curves with selectable tasks and model markers");
     add(svg, "title", {}, "Task information across seven LiveBench tasks");
@@ -96,7 +97,10 @@
       }
       const activeCurve = curveNodes.get(task.id);
       curves.appendChild(activeCurve.line);
-      curves.appendChild(activeCurve.hit);
+      // Reparenting a focused hit target would drop keyboard focus.
+      svg.setAttribute("aria-description", task.label + " highlighted. Peak information " + format(task.peak) + ".");
+      chartData.table(viewport, task.label + " task information", ["Task-factor score", "Information"],
+        () => task.theta.map((score, i) => [score.toFixed(3), task.information[i].toFixed(3)]));
       selectedFill.setAttribute("d", `${activeCurve.d} L${x(task.theta[task.theta.length - 1])},${layout.bottom} L${x(task.theta[0])},${layout.bottom} Z`);
       selectedFill.setAttribute("fill", colors[task.id]);
       markerLayer.replaceChildren();

@@ -17,7 +17,7 @@ Surveys of sexual interests frequently show a positive manifold: many items corr
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/general-kink-factor/item-corr.png" width="700" alt="Correlation heatmap showing the positive manifold among sexual-interest items.">
+        <img src="/assets/images/general-kink-factor/item-corr.png" width="700" alt="Nearly all the item correlations are positive, including those between questions about different interests.">
     </figure>
 </div>
 
@@ -45,8 +45,8 @@ I test these models using items from Tailcalled’s Gender Satisfaction survey. 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/general-kink-factor/factor-corr-base.png" width="400" alt="Correlation heatmap of the baseline kink factors before adding a general kink factor.">
-        <img src="/assets/images/general-kink-factor/partial-factor-corr-base.png" width="400" alt="Partial-correlation heatmap of the baseline kink factors before adding a general kink factor.">
+        <img src="/assets/images/general-kink-factor/factor-corr-base.png" width="400" alt="In the baseline model, BDSM interest correlates about 0.30 with each of gender role insecurity, homosexuality and autogynephilia, but only 0.03 with masculine norm endorsement.">
+        <img src="/assets/images/general-kink-factor/partial-factor-corr-base.png" width="400" alt="Controlling for the other factors leaves BDSM interest positively correlated with all four, including masculine norm endorsement (0.20).">
         <figcaption>The factor correlation (left) and the factor partial correlation (right) matrices.</figcaption>
     </figure>
 </div>
@@ -155,8 +155,8 @@ Right off the bat, I'm wary of this model. It's very similar to a bifactor model
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/general-kink-factor/factor-corr-2b.png" width="400" alt="Correlation heatmap of the kink factors under Model 2b, with a freely loading general factor orthogonal to the specific factors.">
-        <img src="/assets/images/general-kink-factor/partial-factor-corr-2b.png" width="400" alt="Partial-correlation heatmap of the kink factors under Model 2b, with a freely loading general factor orthogonal to the specific factors.">
+        <img src="/assets/images/general-kink-factor/factor-corr-2b.png" width="400" alt="With Model 2b’s independent, freely weighted general factor, BDSM interest correlates −0.02 with homosexuality and −0.08 with autogynephilia.">
+        <img src="/assets/images/general-kink-factor/partial-factor-corr-2b.png" width="400" alt="Model 2b partial correlations with BDSM interest are highest for gender role insecurity (0.28) and lowest for autogynephilia (−0.14).">
         <figcaption>The factor correlation (left) and the factor partial correlation (right) matrices for Model 2b.</figcaption>
     </figure>
 </div>
@@ -291,8 +291,8 @@ Model 2a is almost the same as Model 2b, except that the general factor is allow
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/general-kink-factor/factor-corr-2a.png" width="400" alt="Correlation heatmap of the kink factors under Model 2a, with a freely loading general factor allowed to correlate with the specific factors.">
-        <img src="/assets/images/general-kink-factor/partial-factor-corr-2a.png" width="400" alt="Partial-correlation heatmap of the kink factors under Model 2a, with a freely loading general factor allowed to correlate with the specific factors.">
+        <img src="/assets/images/general-kink-factor/factor-corr-2a.png" width="400" alt="In Model 2a the freely weighted general factor correlates most with autogynephilia (0.46) and BDSM interest (0.41).">
+        <img src="/assets/images/general-kink-factor/partial-factor-corr-2a.png" width="400" alt="In Model 2a the general factor still correlates about 0.40 with both BDSM interest and autogynephilia after adjustment, while those two correlate −0.09 with each other.">
         <figcaption>The factor correlation (left) and the factor partial correlation (right) matrices for Model 2a.</figcaption>
     </figure>
 </div>
@@ -425,8 +425,8 @@ I have more hope for this model because it is similar to the one I use to model 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/general-kink-factor/factor-corr-1b.png" width="400" alt="Correlation heatmap of the kink factors under Model 1b, with an equal-loading general factor orthogonal to the specific factors.">
-        <img src="/assets/images/general-kink-factor/partial-factor-corr-1b.png" width="400" alt="Partial-correlation heatmap of the kink factors under Model 1b, with an equal-loading general factor orthogonal to the specific factors.">
+        <img src="/assets/images/general-kink-factor/factor-corr-1b.png" width="400" alt="With Model 1b’s independent, equally weighted general factor, BDSM interest correlates positively with homosexuality (0.19) and negatively with autogynephilia (−0.15).">
+        <img src="/assets/images/general-kink-factor/partial-factor-corr-1b.png" width="400" alt="In Model 1b, adjusting for the other factors strengthens the associations of BDSM interest with gender role insecurity (0.34) and autogynephilia (−0.25).">
         <figcaption>The factor correlation (left) and the factor partial correlation (right) matrices for Model 1b.</figcaption>
     </figure>
 </div>
@@ -559,8 +559,8 @@ Since Model 1b worked relatively well, it is natural to ask what happens when th
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/general-kink-factor/factor-corr-1a.png" width="400" alt="Correlation heatmap of the kink factors under Model 1a, with an equal-loading general factor allowed to correlate with the specific factors.">
-        <img src="/assets/images/general-kink-factor/partial-factor-corr-1a.png" width="400" alt="Partial-correlation heatmap of the kink factors under Model 1a, with an equal-loading general factor allowed to correlate with the specific factors.">
+        <img src="/assets/images/general-kink-factor/factor-corr-1a.png" width="400" alt="In Model 1a the equally weighted general factor correlates 0.47 with BDSM interest and 0.41 with autogynephilia. The two specific factors correlate −0.07.">
+        <img src="/assets/images/general-kink-factor/partial-factor-corr-1a.png" width="400" alt="Model 1a partial correlations are 0.52 for general kink with BDSM interest and 0.45 with autogynephilia. BDSM interest and autogynephilia correlate −0.33 after adjustment.">
         <figcaption>The factor correlation (left) and the factor partial correlation (right) matrices for Model 1a.</figcaption>
     </figure>
 </div>

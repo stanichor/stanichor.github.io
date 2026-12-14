@@ -110,22 +110,53 @@
     element.hidden = false;
   }
 
+  // One tab stop per map or ranking. Each ranking uses its displayed sort order.
+  function enableArrows(buttons) {
+    let active = 0;
+    buttons.forEach((button, index) => {
+      button.tabIndex = index === active ? 0 : -1;
+      button.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight ArrowUp ArrowDown Home End");
+      button.addEventListener("focus", () => {
+        buttons[active].tabIndex = -1;
+        active = index;
+        button.tabIndex = 0;
+      });
+      button.addEventListener("keydown", event => {
+        const next = {ArrowLeft: index - 1, ArrowUp: index - 1, ArrowRight: index + 1,
+          ArrowDown: index + 1, Home: 0, End: buttons.length - 1};
+        if (Object.hasOwn(next, event.key)) {
+          event.preventDefault();
+          buttons[(next[event.key] + buttons.length) % buttons.length].focus();
+        }
+      });
+    });
+  }
+
   function selectState(index) {
+    const source = ranking.contains(document.activeElement) ? scoreMap :
+      connections.contains(document.activeElement) ? affinityMap : null;
     selected = selected === index ? null : index;
     focusSelect.value = selected === null ? "" : String(selected);
     if (current) renderCurrent();
+    // The selected ranking row disappears when the list changes to pair comparisons.
+    if (source) {
+      const paths = source === scoreMap ? scorePaths : affinityPaths;
+      (baseline.states[index].abbr === "DC" ? paths.dcDot : paths[index]).focus();
+    }
   }
 
   const insetTransforms = {AK: "translate(120 -85)", HI: "translate(46 -85)"};
 
   function setupMap(svg, collection, isScore) {
+    svg.setAttribute("role", "group");
+    svg.setAttribute("aria-description", "Use arrow keys to browse states alphabetically. Enter or Space toggles selection.");
     const stateLayer = makeSvg("g", {class: "sr-state-layer"});
     svg.appendChild(stateLayer);
     baseline.states.forEach((state, index) => {
       const feature = geometry.states[String(state.fips)];
       if (!feature) return;
       const path = makeSvg("path", {
-        d: feature.path, class: "sr-state", tabindex: "0", role: "button",
+        d: feature.path, class: "sr-state", tabindex: "-1", role: "button",
         "aria-label": state.name,
         ...(!isScore ? {fill: "#dae7e3"} : {}),
       });
@@ -161,7 +192,27 @@
     dot.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectState(dc); }
     });
+    // DC has both a geographic path and a larger hit area. Expose just the dot.
+    collection[dc].removeAttribute("tabindex");
+    collection[dc].removeAttribute("role");
+    collection[dc].setAttribute("aria-hidden", "true");
     stateLayer.appendChild(dot);
+    const order = baseline.states.map((state, i) => ({name: state.name, i}))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const buttons = order.map(({i}) => i === dc ? dot : collection[i]);
+    const hint = isScore ? tooltip : networkTooltip;
+    enableArrows(buttons);
+    buttons.forEach((button, index) => {
+      button.addEventListener("focus", () => {
+        const rect = button.getBoundingClientRect();
+        const position = {clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2};
+        (isScore ? showStateTooltip : showAffinityTooltip)(position, order[index].i);
+      });
+      button.addEventListener("blur", () => { hint.hidden = true; });
+      button.addEventListener("keydown", event => {
+        if (event.key === "Escape") hint.hidden = true;
+      });
+    });
     collection.dcDot = dot;
     const selectionOutline = makeSvg("path", {
       class: "sr-selection-outline", visibility: "hidden", "aria-hidden": "true",
@@ -220,17 +271,23 @@
 
   function showAffinityTooltip(event, index) {
     if (!current) return;
+    if (!current) return;
     networkTooltip.innerHTML = `<strong>${baseline.states[index].name}</strong>${affinityDescription(index)}`;
     placeTooltip(event, networkTooltip);
   }
 
   function renderScoreMap() {
+    tooltip.hidden = true;
+    const ranks = [...current.theta.keys()].sort((a, b) => current.theta[b] - current.theta[a]);
+    chartData.table(legend, "Revealed desirability",
+      ["Rank", "State", "Relative desirability"],
+      () => ranks.map((i, rank) => [rank + 1, baseline.states[i].name, formatScore(current.theta[i])]));
     const limit = Math.max(.4, ...current.theta.map(Math.abs));
     current.theta.forEach((theta, index) => {
       const path = scorePaths[index];
       if (!path) return;
       path.setAttribute("fill", scoreColor(theta, limit));
-      path.setAttribute("aria-label", `${baseline.states[index].name}: ${formatScore(theta)} relative desirability`);
+      path.setAttribute("aria-label", `${baseline.states[index].name}: ${formatScore(theta)} relative desirability, rank ${ranks.indexOf(index) + 1} of ${ranks.length}`);
       path.setAttribute("aria-pressed", selected === index ? "true" : "false");
       path.classList.toggle("is-selected", selected === index);
     });
@@ -311,6 +368,10 @@
       <span class="sr-affinity-legend-ticks"><span>≤0.1×</span><span>1×</span><span>100×</span></span>
       <span class="sr-affinity-legend-caption">Relative to median pair affinity · gray means no estimate</span>`;
     const isOverall = selected === null;
+    chartData.table(affinityLegend, isOverall ? "Estimated state pairs" : "Pairs with " + baseline.states[selected].name,
+      ["State", "Partner", "Affinity relative to median"],
+      () => edges.filter(({i, j}) => isOverall || selected === i || selected === j)
+        .map(({i, j, value}) => [baseline.states[i].name, baseline.states[j].name, (value / typical).toFixed(2) + "×"]));
     const shown = isOverall ? edges.slice(0, 50).map((edge) => ({
       name: `${baseline.states[edge.i].abbr}–${baseline.states[edge.j].abbr}`,
       title: `${baseline.states[edge.i].name}–${baseline.states[edge.j].name}`,
@@ -346,6 +407,7 @@
       li.appendChild(row);
       connections.appendChild(li);
     });
+    enableArrows(connections.querySelectorAll("button"));
     if (lastAffinityFocus !== selected) connections.scrollTop = 0;
     lastAffinityFocus = selected;
   }
@@ -409,11 +471,13 @@
         button.className = "sr-rank-button sr-pair-row";
         button.title = `${state.name}: raw ${formatRatio(raw)}; population-adjusted ${formatRatio(adjusted)}` +
           (samples === undefined ? "" : ` · ${formatNumber(samples)} sampled movers in this pair`);
+        button.setAttribute("aria-label", button.title);
         button.innerHTML = `<span class="sr-rank-number">${adjusted === null ? "—" : `${rank + 1}.`}</span><span class="sr-rank-name">${state.name}</span><span class="sr-pair-value">${formatRatio(raw)}</span><span class="sr-pair-value sr-pair-adjusted">${formatRatio(adjusted)}</span>`;
         button.addEventListener("click", () => selectState(index));
         ranking.appendChild(button);
       });
     }
+    enableArrows(ranking.querySelectorAll("button"));
     if (lastRankingFocus !== selected) ranking.scrollTop = 0;
     lastRankingFocus = selected;
   }
@@ -480,6 +544,14 @@
         }
         if (message.insufficient) {
           current = null;
+          for (const map of [scoreMap, affinityMap]) {
+            map.querySelectorAll(".sr-state").forEach(node => {
+              node.setAttribute("aria-label", node.getAttribute("aria-label").split(":")[0] + ": insufficient data");
+            });
+          }
+          chartData.clear(legend);
+          chartData.clear(affinityLegend);
+          tooltip.hidden = true;
           setStatus(`Fewer than 300 reportable sampled movers match these filters. Choose a broader group to show a state ranking.`, "warning");
           sampleCount.textContent = `≥${formatNumber(message.sampledMovers)} reportable sampled movers`;
           ranking.replaceChildren();

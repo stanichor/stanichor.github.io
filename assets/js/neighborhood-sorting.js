@@ -1208,9 +1208,17 @@
     context.fill();
   }
 
+  const historyGrid = root.querySelector(".ns-index-chart-grid");
+  elements.indexValues.forEach(output => output.setAttribute("aria-live", "off"));
+
   function drawHistory() {
     const history = simulation.segregationHistory[currentSegregationView];
     const latest = history[history.length - 1];
+
+    chartData.table(historyGrid, "Segregation by " + currentSegregationView,
+      ["Round", ...SEGREGATION_SERIES.map(series => series.label)],
+      start => history.slice(start).map(point => [point.round, ...SEGREGATION_SERIES.map(({key}) =>
+        point[key] === null ? "N/A" : formatNumber(point[key], 3))]), history);
 
     SEGREGATION_SERIES.forEach(function (series) {
       const canvas = elements.indexCharts.find(function (candidate) {
@@ -1230,6 +1238,9 @@
       change.textContent = latest && initial && latest[series.key] !== null && initial[series.key] !== null
         ? comparisonText(initial[series.key], latest[series.key], 3)
         : "Initial N/A";
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", currentSegregationView + " " + series.label +
+        ", round " + latest.round + ": " + output.value + ". " + change.textContent);
       drawSegregationChart(canvas, history, series);
     });
   }
@@ -1294,6 +1305,10 @@
     }).join("");
   }
 
+  function describeRows(rows) {
+    return rows.map(([label, value]) => label + " " + value).join(", ") + ".";
+  }
+
   function describeCell(cell) {
     const agentId = simulation.grid[cell];
     const row = Math.floor(cell / GRID_SIZE) + 1;
@@ -1308,9 +1323,7 @@
     if (agentId === -1) {
       return {
         html: "<strong>Vacant cell · row " + row + ", column " + column + "</strong>" + tooltipRows(commonRows),
-        text: "Vacant cell, row " + row + ", column " + column +
-          ". Price " + formatSigned(snapshot.price[cell], 2) +
-          ", neighbor status " + formatSigned(snapshot.neighborStatus[cell], 2) + "."
+        text: "Vacant cell, row " + row + ", column " + column + ". " + describeRows(commonRows)
       };
     }
 
@@ -1327,10 +1340,7 @@
 
     return {
       html: "<strong>Agent · row " + row + ", column " + column + "</strong>" + tooltipRows(rows),
-      text: GROUP_NAMES[agent.color] + " agent, row " + row + ", column " + column +
-        ". Status " + formatSigned(agent.status, 2) +
-        ", wealth " + formatSigned(agent.wealth, 2) +
-        ", housing price " + formatSigned(snapshot.price[cell], 2) + "."
+      text: "Agent, row " + row + ", column " + column + ". " + describeRows(rows)
     };
   }
 
@@ -1339,7 +1349,6 @@
     const description = describeCell(cell);
     elements.tooltip.innerHTML = description.html;
     elements.tooltip.hidden = false;
-    elements.board.setAttribute("aria-label", description.text);
 
     const boardRectangle = elements.board.getBoundingClientRect();
     const wrapRectangle = elements.board.parentElement.getBoundingClientRect();
@@ -1355,6 +1364,7 @@
 
     // Redraw only the board so the selected-cell outline follows the pointer.
     if (boardRectangle.width > 0) drawBoard();
+    return description.text;
   }
 
   function cellFromPointer(event) {
@@ -1372,7 +1382,7 @@
     const column = cell % GRID_SIZE;
     const clientX = rectangle.left + ((column + 0.5) / GRID_SIZE * rectangle.width);
     const clientY = rectangle.top + ((row + 0.5) / GRID_SIZE * rectangle.height);
-    showCellTooltip(cell, clientX, clientY);
+    cellReadout.textContent = showCellTooltip(cell, clientX, clientY);
   }
 
   elements.run.addEventListener("click", toggleRunning);
@@ -1380,7 +1390,9 @@
   elements.step.addEventListener("click", function () {
     stopAnimation();
     const result = runOneRound();
-    if (result && result.finishedReason === null) elements.runStatus.textContent = statusForResult(result);
+    if (result && result.finishedReason === null) {
+      elements.runStatus.textContent = "Round " + simulation.round + ". " + statusForResult(result);
+    }
     renderAll();
   });
 
@@ -1442,15 +1454,6 @@
           String(otherButton.dataset.segregationView === currentSegregationView)
         );
       });
-      elements.indexCharts.forEach(function (canvas) {
-        const series = SEGREGATION_SERIES.find(function (candidate) {
-          return candidate.key === canvas.dataset.indexChart;
-        });
-        canvas.setAttribute(
-          "aria-label",
-          "Line chart of " + currentSegregationView + " " + series.label.toLowerCase() + " by round"
-        );
-      });
       drawHistory();
     });
   });
@@ -1464,19 +1467,27 @@
     showCellTooltip(cellFromPointer(event), event.clientX, event.clientY);
   });
 
-  elements.board.addEventListener("pointerleave", function (event) {
-    if (event.pointerType === "touch") return;
+  const cellReadout = document.createElement("span");
+  cellReadout.className = "chart-readout";
+  cellReadout.setAttribute("role", "status");
+  elements.board.after(cellReadout);
+  elements.board.setAttribute("aria-description", "Use arrow keys to inspect cells. Escape dismisses the tooltip.");
+
+  function dismissCell() {
+    cellReadout.textContent = "";
     selectedCell = null;
     elements.tooltip.hidden = true;
-    elements.board.setAttribute(
-      "aria-label",
-      "A 36 by 36 toroidal grid containing " + simulation.agentCount.toLocaleString() +
-        " agents and " + simulation.vacancyCount.toLocaleString() + " vacancies"
-    );
     drawBoard();
+  }
+
+  elements.board.addEventListener("focus", () => showKeyboardCell(selectedCell ?? 0));
+  elements.board.addEventListener("blur", dismissCell);
+  elements.board.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "touch" && document.activeElement !== elements.board) dismissCell();
   });
 
   elements.board.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") return dismissCell();
     const arrows = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
     if (!arrows.includes(event.key)) return;
     event.preventDefault();

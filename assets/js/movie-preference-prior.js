@@ -195,6 +195,11 @@
         return option;
       }));
 
+      chartData.table(root.querySelector('.preference-prior-units'), 'Preference coefficients across users',
+        ['Dimension', 'Mean', 'SD', 'Positive', 'Middle 90%'],
+        () => dimensions.map(d => [d.name, signed(d.mean), d.sd.toFixed(displayDigits),
+          (100 * d.positive_probability).toFixed(1) + '%', d.range_90.map(v => signed(v)).join(' to ')]));
+
       function relatedButton(item) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -205,7 +210,10 @@
         correlation.className = 'preference-prior-related-r';
         correlation.textContent = signed(item.r, 2);
         button.append(name, correlation);
-        button.addEventListener('click', () => show(item.number - 1));
+        button.addEventListener('click', () => {
+          show(item.number - 1);
+          select.focus();
+        });
         return button;
       }
 
@@ -223,7 +231,7 @@
         relatedNegative.replaceChildren(...dimension.related_negative.map(relatedButton));
         previous.disabled = index === 0;
         next.disabled = index === dimensions.length - 1;
-        status.textContent = `Showing preference dimension ${dimension.number}: ${dimension.name}`;
+        status.textContent = chart.getAttribute('aria-label');
         if (notify) {
           document[selectionKey] = index;
           document.dispatchEvent(new CustomEvent(syncEvent, {

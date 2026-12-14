@@ -1,0 +1,39 @@
+{%- comment -%}
+  Add attributes to both Markdown and HTML images before the browser starts
+  fetching. Keep src as the full-size original for links and the image viewer.
+  _scripts/image-sizes.cjs builds the optional metadata and WebP previews.
+{%- endcomment -%}
+{%- assign pieces = content | split: '<img ' -%}
+{{- pieces.first -}}
+{%- assign intro_words = pieces.first | strip_html | number_of_words -%}
+{%- for piece in pieces offset:1 -%}
+  {%- assign tag = piece | split: '>' | first -%}
+  {%- assign src = tag | split: 'src="' | last | split: '"' | first | split: '?' | first -%}
+  {%- assign image = site.data.image_sizes[src] -%}
+  {%- if image -%}
+    {%- assign display_width = image.width -%}
+    {%- if tag contains 'width="' -%}
+      {%- assign display_width = tag | split: 'width="' | last | split: '"' | first | plus: 0 -%}
+    {%- endif -%}
+    {%- assign display_height = image.height | times: 1.0 | times: display_width | divided_by: image.width | round -%}
+  {%- endif -%}
+  {%- capture attrs -%}
+    {% unless tag contains 'loading=' -%}
+      {%- if forloop.first and intro_words < 160 -%}
+        {%- unless pieces.first contains '<details' -%}loading="eager" {% else %}loading="lazy" {% endunless -%}
+      {%- else -%}loading="lazy" {% endif -%}
+    {%- endunless -%}
+    {%- unless tag contains 'decoding=' -%}decoding="async" {% endunless -%}
+    {%- if image -%}
+      {%- unless tag contains 'width="' -%}width="{{ display_width }}" {% endunless -%}
+      {%- unless tag contains 'height="' -%}height="{{ display_height }}" {% endunless -%}
+      {%- unless tag contains 'srcset=' -%}
+        {%- if image.sizes.size > 0 -%}
+          sizes="(max-width: {{ display_width }}px) 100vw, {{ display_width }}px"
+          srcset="{% for w in image.sizes %}/assets/previews/{{ image.hash }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% if image.sizes.last == 800 and image.width > 800 %}, {{ src }} {{ image.width }}w{% endif %}"
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  <img {{ attrs | strip }} {{ piece }}
+{%- endfor -%}

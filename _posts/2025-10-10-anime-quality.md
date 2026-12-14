@@ -36,7 +36,7 @@ An anime can belong to multiple genres. Broad genres (e.g., Comedy, Action, Fant
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/anime-quality/genre-counts.png" width="600" alt="Bar chart showing how many anime in the dataset belong to each genre.">
+        <img src="/assets/images/anime-quality/genre-counts.png" width="600" alt="Comedy leads with about 6,000 titles, followed by Action with about 4,000. Most genres have fewer than 1,000.">
     </figure>
 </div>
 
@@ -46,7 +46,7 @@ I regress anime quality on binary genre indicators yielding the following estima
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/anime-quality/multiple-regression-coefs.png" width="600" alt="Dot-and-error-bar plot of genre regression coefficients for anime quality, with 95 percent confidence intervals and a vertical zero line.">
+        <img src="/assets/images/anime-quality/multiple-regression-coefs.png" width="600" alt="Thriller has the largest positive coefficient and Yaoi the most negative. Several estimates near zero have wide 95% confidence intervals.">
     </figure>
 </div>
 

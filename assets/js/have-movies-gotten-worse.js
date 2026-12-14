@@ -191,6 +191,12 @@
   function ageChart(root, data) {
     const viewport = root.querySelector(".media-taste-viewport");
     const groups = data.ageGroups;
+    chartData.table(viewport, "Smoothed average ratings by viewer age",
+      ["Release year", ...groups.map(group => group.label)],
+      () => Array.from({ length: data.endYear - data.startYear + 1 }, (_, i) => {
+        const year = data.startYear + i;
+        return [year, ...groups.map(group => group.mean[group.years.indexOf(year)]?.toFixed(3))];
+      }));
     let selectedAge = null;
     const buttons = new Map();
     let chart, series, lastWidth = 0;
@@ -279,6 +285,8 @@
   function histogram(root, data) {
     const viewport = root.querySelector(".media-taste-viewport");
     const { years, counts } = data.histogram;
+    chartData.table(viewport, "MovieLens films by release year", ["Year", "Films"],
+      () => years.map((year, i) => [year, counts[i]]));
     const tooltip = htmlNode(viewport, "div", "media-taste-tooltip");
     tooltip.id = `${root.id}-tooltip`;
     tooltip.setAttribute("role", "tooltip");

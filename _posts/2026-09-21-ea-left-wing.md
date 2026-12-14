@@ -27,7 +27,7 @@ An obvious place to look is the political leanings of effective altruists themse
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/rat-demographics/ea-politics.png" width="700" alt="Stacked time-series chart showing the political identification of Effective Altruism survey respondents by year.">
+        <img src="/assets/images/rat-demographics/ea-politics.png" width="700" alt="Center-left overtakes left among EA survey respondents between 2015 and 2017. By 2024, about 47% identify as center-left and 28% as left.">
     </figure>
 </div>
 

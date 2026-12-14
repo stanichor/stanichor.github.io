@@ -85,6 +85,10 @@
     histogram.append(svg, ticks, node('div', 'tailcalled-axis-label', 'Factor score (population SD units)'));
     histogramRow.append(histogramLabel, histogram);
     root.append(histogramRow);
+    const binAt = value => Math.min(factor.binCounts.length - 1, Math.floor((value - minimum) / binWidth + 1e-9));
+    const edges = Array.from({length: factor.binCounts.length + 1}, (_, i) => (minimum + i * binWidth).toFixed(1));
+    const summary = chartData.histogram(histogramRow, factor.name + ' scores', factor.binCounts, edges, ' SD');
+    svg.setAttribute('aria-label', svg.getAttribute('aria-label') + '. ' + summary);
     let histogramMarker;
 
     const categoryAt = (item, value) => item.categories.find((category) =>
@@ -94,7 +98,8 @@
       score = Math.max(minimum, Math.min(maximum, value));
       slider.value = score.toFixed(2);
       output.value = `${signed(score)} SD`;
-      slider.setAttribute('aria-valuetext', `${signed(score)} population standard deviations`);
+      const bin = binAt(score);
+      slider.setAttribute('aria-valuetext', `${signed(score)} population standard deviations. ${factor.binCounts[bin]} of ${factor.participants} participants from ${edges[bin]} to ${edges[bin + 1]} SD.`);
       root.style.setProperty('--tailcalled-score', `${position(score)}%`);
       if (histogramMarker) {
         const x = position(score) / 100 * histogramWidth;
@@ -103,7 +108,7 @@
       rows.forEach((row) => {
         const selected = categoryAt(row.item, score);
         row.current.textContent = `At ${signed(score)} SD: ${selected.label}`;
-        row.band.setAttribute('aria-label', `${row.item.name}. At ${signed(score)} SD: ${selected.label}. Click to select a score; use the slider for keyboard adjustment.`);
+        row.band.setAttribute('aria-label', `${row.item.name}. At ${signed(score)} SD: ${selected.label}. Click to select a score or press Enter to adjust the slider.`);
         row.keyRows.forEach(([category, element]) => element.classList.toggle('is-current', category === selected));
       });
     }
@@ -179,7 +184,10 @@
       const keyRows = item.categories.map((category) => {
         const entry = node('li'); const swatch = node('i'); swatch.style.backgroundColor = category.color;
         swatch.setAttribute('aria-hidden', 'true');
-        entry.append(swatch, node('span', '', category.label)); key.append(entry);
+        entry.append(swatch, node('span', '', category.label + ' (' +
+          (category.lower === null ? 'below ' + signed(category.upper) :
+            category.upper === null ? signed(category.lower) + ' and above' :
+              signed(category.lower) + ' to ' + signed(category.upper)) + ' SD)')); key.append(entry);
         return [category, entry];
       });
       details.append(key);
@@ -191,6 +199,7 @@
       question.addEventListener('click', toggleDetails);
       band.addEventListener('click', (event) => {
         if (event.detail) selectScore(scoreFromPointer(event, band));
+        else slider.focus();
         hideTooltip();
       });
       band.addEventListener('pointerover', (event) => {
@@ -205,7 +214,16 @@
     root.append(node('p', 'tailcalled-note',
       'Colors follow the displayed response order; negative-loading items run in reverse. Bands use fitted response cutpoints.'
       + (factor.items.some((item) => item.repeated) ? ' † Repeated questions appear once.' : '')));
-    slider.addEventListener('input', () => { hideTooltip(); selectScore(Number(slider.value)); });
+    function showSliderBin() {
+      if (!slider.matches(':focus-visible')) return;
+      const rect = svg.getBoundingClientRect();
+      showTooltip({ clientX: rect.left + rect.width * position(score) / 100, clientY: rect.top },
+        slider.getAttribute('aria-valuetext'));
+    }
+    slider.addEventListener('input', () => { selectScore(Number(slider.value)); showSliderBin(); });
+    slider.addEventListener('focus', showSliderBin);
+    slider.addEventListener('blur', hideTooltip);
+    slider.addEventListener('keydown', event => { if (event.key === 'Escape') hideTooltip(); });
     reset.addEventListener('click', () => { hideTooltip(); selectScore(0); });
     const observer = new ResizeObserver(drawHistogram); observer.observe(histogram);
     drawHistogram();

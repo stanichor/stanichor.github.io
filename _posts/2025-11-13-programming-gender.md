@@ -153,7 +153,7 @@ Two shared parameters determine how smoothing occurs:
     </label>
   </div>
   <figure class="programming-gender-chart">
-    <img data-role="image" src="{{ '/assets/images/prog-lang-gender/2022/trans-women-graph.png' | relative_url }}" width="900" loading="lazy" alt="Point-and-error-bar chart showing the estimated share of trans women among users of each programming language in 2022, ordered from highest to lowest, with 94 percent credible intervals.">
+    <img data-role="image" src="{{ '/assets/images/prog-lang-gender/2022/trans-women-graph.png' | relative_url }}" width="900" loading="lazy" alt="Estimated share of trans women among users of each language in 2022. APL (4.2%) and Crystal (2.9%) rank highest. Bars show 94% credible intervals.">
     <figcaption><a data-role="full-size" href="{{ '/assets/images/prog-lang-gender/2022/trans-women-graph.png' | relative_url }}">Open full-size chart</a></figcaption>
   </figure>
 </div>

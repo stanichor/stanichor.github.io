@@ -363,9 +363,10 @@
     svg.replaceChildren();
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
     svg.setAttribute("role", "img");
+    const distribution = chartData.histogram(svg, "NHANES body fat", histogram.counts, histogram.bin_edges, "%");
     svg.setAttribute("aria-label", "NHANES body-fat histogram with the estimated mean at " +
       estimate.mean.toFixed(1) + " percent and a posterior predictive standard deviation of " +
-      estimate.sd.toFixed(1) + " percentage points.");
+      estimate.sd.toFixed(1) + " percentage points. " + distribution);
 
     for (let tick = 0; tick <= 50; tick += 10) {
       const gridLine = svgElement("line", {

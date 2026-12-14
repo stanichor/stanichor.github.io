@@ -42,12 +42,14 @@
         entry.hit.setAttribute("aria-pressed", String(selected.has(id)));
         buttons.get(id).setAttribute("aria-pressed", String(selected.has(id)));
       }
+      // Raise only the visible curves so the hit targets retain focus and tab order.
       for (const id of selected) {
         lineLayer.appendChild(entries.get(id).line);
-        hitLayer.appendChild(entries.get(id).hit);
       }
       const active = data.series.filter((series) => selected.has(series.id));
       status.textContent = active.length ? `${active.map((series) => series.label).join(" and ")} highlighted.` : "All rating systems shown equally.";
+      viewport.querySelector("svg").setAttribute("aria-description", (active.length ? active : data.series)
+        .map(s => s.label + " peak information " + Math.max(...s.information).toFixed(2)).join(". "));
     }
 
     function select(id) {
@@ -71,6 +73,9 @@
       buttons.set(series.id, button);
     }
     root.insertBefore(controls, viewport);
+    chartData.table(viewport, "Fisher information by rating system",
+      ["Latent movie quality", ...data.series.map(s => s.label)],
+      () => data.theta.map((score, i) => [score.toFixed(3), ...data.series.map(s => s.information[i].toFixed(3))]));
 
     function draw() {
       const width = Math.round(viewport.clientWidth);
@@ -82,6 +87,7 @@
       const y = (value) => frame.bottom - value / maximum * (frame.bottom - frame.top);
       const svg = document.createElementNS(NS, "svg");
       svg.setAttribute("class", "rating-information-svg");
+      svg.setAttribute("role", "group");
       svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
       svg.setAttribute("aria-labelledby", "rating-information-svg-title rating-information-svg-desc");
       add(svg, "title", { id: "rating-information-svg-title" }, "Movie Rating Information Functions");
