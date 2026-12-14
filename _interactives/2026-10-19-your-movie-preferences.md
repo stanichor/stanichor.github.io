@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Upload a CSV or TSV of movie ratings to see your scores on 28 movie preference factors and review how the calculator matched your films."
 blurb: "Upload your movie ratings to see where you fall along 28 dimensions of movie taste."
 title: "Describing Your Movie Preferences"
 date: 2026-10-19

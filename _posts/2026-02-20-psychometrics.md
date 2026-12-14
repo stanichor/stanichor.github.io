@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "A reading guide to psychometrics covering correlation, factor analysis, item response theory, measurement invariance and differential item functioning."
 blurb: "I’d like more people to understand what I’m talking about when I write about psychometrics. Here are some resources I’ve found useful."
 title: "Resources for Understanding Psychometrics"
 date: 2026-02-20

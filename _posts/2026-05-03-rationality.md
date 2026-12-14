@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "How well does the Comprehensive Assessment of Rational Thinking separate rationality from intelligence? Can we tell whether rationality training works?"
 blurb: "Academia has failed to measure rationality. LessWrong has failed to measure rationality. Maybe rationality is unmeasurable?"
 title: "We Still Can't Measure Rationality"
 date: 2026-05-03

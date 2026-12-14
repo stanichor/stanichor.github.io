@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Compare how interest in individual kinks varies with age among cis and trans men and women, adjusting for general interest in kink."
 blurb: "Explore how interest in various kinks differs by age, sex, and gender identity, controlling for general kinkiness."
 title: "Kink Age Effects"
 date: 2026-09-10

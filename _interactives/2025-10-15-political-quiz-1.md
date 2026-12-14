@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Answer political survey questions to estimate how liberal you are and which political party you’re most likely to identify with."
 blurb: "Answer a series of political questions to see how liberal you are and which political party you're most likely to identify with."
 title: "Political Quiz #1"
 date: 2025-10-15

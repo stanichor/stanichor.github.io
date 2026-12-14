@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "A reanalysis of Apple Pie’s survey finds nine factors in what women find attractive in men and compares them with the original results."
 blurb: "What do scars, sweat, and a cocky attitude have in common? They all load on the same factor in a survey of what women find attractive in men."
 title: "Factors of Attraction Towards Men: A Replication"
 date: 2026-09-25

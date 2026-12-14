@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Which answers to Tailcalled’s gender surveys tend to go together? Explore 20 factors, their correlations and the broader patterns they form."
 blurb: "I factor analyzed Tailcalled’s gender surveys in the hopes of better understanding the nature of gender. Unfortunately, I still don’t understand the nature of gender."
 title: "A Factor Analysis of Tailcalled’s Gender Surveys"
 date: 2026-10-30

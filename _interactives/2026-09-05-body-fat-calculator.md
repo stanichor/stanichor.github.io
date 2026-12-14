@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Estimate body fat percentage for adult men from the measurements you have. Bayesian model averaging gives a prediction and an uncertainty range."
 blurb: "Estimate your body fat percentage from your body measurements using Bayesian model averaging."
 title: "Bayesian Body Fat Calculator"
 date: 2026-09-05

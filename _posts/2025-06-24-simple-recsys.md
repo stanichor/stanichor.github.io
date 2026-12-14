@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "How to use your ratings, item embeddings and ridge regression to predict which movies, books and anime you’ll enjoy."
 blurb: "No point in reading this one. Just add Claude for media recommendations."
 title: "Building a Simple Recommendation System"
 date: 2025-06-24

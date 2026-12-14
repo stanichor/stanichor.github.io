@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "A factor analysis of seven LiveBench tasks finds that one general ability explains much of the variation in AI performance across tasks."
 blurb: "If I tell you how good an LLM is at fixing typos, what does that tell you about how good it is at programming? Quite a bit, actually."
 title: "LiveBench Mostly Measures One General Ability"
 date: 2026-10-03

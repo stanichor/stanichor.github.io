@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Rank the 50 US states and Washington, DC by where people moved in 2022–2024. Select a state to compare migration flows with every other state."
 blurb: "I rank U.S. states by how desirable they are to live in using interstate migration data from 2022–2024."
 title: "A Revealed-Preference Ranking of U.S. States"
 date: 2026-10-06

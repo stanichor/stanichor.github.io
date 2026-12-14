@@ -19,43 +19,51 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.2'
-          bundler-cache: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
 
+      # Use the prebuilt Pages environment for both renders.
       - name: Discover images in rendered posts
-        run: bundle exec jekyll build --future
+        uses: actions/jekyll-build-pages@v1
+        with:
+          future: true
 
       - name: Generate WebP previews and dimensions
         run: |
           npm install --prefix "$RUNNER_TEMP/previews" --no-save --no-package-lock sharp@0.34.5
           NODE_PATH="$RUNNER_TEMP/previews/node_modules" node _scripts/image-sizes.cjs
 
-      - name: Check the new build and commit generated files
-        id: commit
+      - name: Check for changes to generated files
+        id: previews
         run: |
           git add -- _data/image_sizes.json assets/previews/
           if git diff --cached --quiet; then
             echo "Previews are up to date."
             exit 0
           fi
-          bundle exec jekyll build --future
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the site with updated previews
+        if: steps.previews.outputs.changed == 'true'
+        uses: actions/jekyll-build-pages@v1
+        with:
+          future: true
+
+      - name: Commit generated files
+        if: steps.previews.outputs.changed == 'true'
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Update image previews and dimensions"
           git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # Pushes made with GITHUB_TOKEN do not trigger branch-based Pages builds.
       - name: Rebuild GitHub Pages
-        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.previews.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

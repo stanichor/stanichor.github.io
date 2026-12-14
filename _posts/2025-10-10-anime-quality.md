@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Which anime genres get the highest ratings, and which work well together? An analysis of genre combinations using MyAnimeList ratings."
 blurb: "Which genres of anime are best? Which genres go particularly well together? Let's find out."
 title: "What makes a good anime?"
 date: 2025-10-10

@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Compare gender, race, religion, education and politics across surveys of LessWrong readers, SSC and ACX readers, and effective altruists."
 blurb: "How do LessWrong readers, SSC/ACX readers, and effective altruists differ demographically? I plot the survey results going back as far as I could find them."
 title: "Rationalist(-Adjacent) Demographics"
 date: 2025-07-17

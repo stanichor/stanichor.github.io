@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "How well can review sites, 1,128 MovieLens tags and language models predict my movie ratings? An elastic net model roughly tied the cheapest GPT model I tested."
 blurb: "I used 1,128 MovieLens tags and elastic net regression to predict how much I’d like a movie. This worked about as well as asking the cheapest GPT model I tried and took considerably more effort. Just ask an AI what to watch."
 title: "Predicting My Movie Ratings"
 date: 2026-10-17

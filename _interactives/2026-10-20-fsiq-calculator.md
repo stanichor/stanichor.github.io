@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Enter your Open Psychometrics overall, memory, verbal and spatial scores to estimate IQ using data from people who also took the WASI-II."
 blurb: "Get a better estimate of your IQ from your Open Psychometrics test results using data from a study in which participants also took the WASI-II."
 title: "Open Psychometrics FSIQ Calculator"
 date: 2026-10-20

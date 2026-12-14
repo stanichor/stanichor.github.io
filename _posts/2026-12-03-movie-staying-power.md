@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Google Trends data for box office hits from 2004 to 2024 suggest that initial hype lasts longer while long-term interest fades faster."
 blurb: "The hype surrounding a movie lasts about twice as long as it did 20 years ago. But the forgetting is happening more quickly."
 title: "Are Movies Losing Their Staying Power?"
 date: 2026-12-03

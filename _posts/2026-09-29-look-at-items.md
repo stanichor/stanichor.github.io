@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "A claim about intelligence and weaker moral foundations looks different once you read the questions used to measure morality."
 blurb: "There’s so much alpha in reading the questions psychologists ask people. So much alpha."
 title: "#AlwaysLookAtTheItems"
 date: 2026-09-29

@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Simulate how wealth differences and preferences for high-status or same-group neighbors affect residential segregation. Track three measures as the city changes."
 blurb: "A simulation of how preferences for high-status neighbors, differences in wealth, and preferences for one's own group contribute to residential segregation."
 title: "Status, Wealth, and Neighborhood Sorting"
 date: 2026-09-19

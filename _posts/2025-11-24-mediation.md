@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "How much can individual tests still predict after accounting for a general factor? A comparison of intelligence, personality and athleticism."
 blurb: "Why is a general factor of intelligence more \"real\" than a general factor of athleticism? It has to do with what the individual tests can still predict once you’ve controlled for the general factor."
 title: "Mediation as a Test of a Good Construct"
 date: 2025-11-24

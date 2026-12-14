@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "Scott Alexander’s advice to reverse advice hinges on self-selection. The people drawn to a recommendation may be the ones who most need its opposite."
 blurb: "Almost everyone uses \"reverse this advice\" wrong. This is because they're larpers who haven't read the source material. But I have, and I'm here to set things right."
 title: "Contra Seemingly Everyone on Reversing Advice"
 date: 2026-06-25

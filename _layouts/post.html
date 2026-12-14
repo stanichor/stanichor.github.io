@@ -6,15 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
 {%- capture metadata -%}{% seo %}{%- endcapture -%}
-{%- if page.blurb and page.description == nil -%}
-  {% comment %}Jekyll SEO uses the excerpt or site description. Replace that value in the meta tags and JSON-LD.{% endcomment %}
+{%- assign search_description = page.seo_description | default: page.blurb -%}
+{%- if search_description and page.description == nil -%}
+  {% comment %}Keep the blurb for social cards. Use plain text for search and structured data.{% endcomment %}
   {%- assign fallback = metadata | split: '<meta name="description" content="' | last | split: '"' | first -%}
-  {%- assign blurb = page.blurb | markdownify | strip_html | normalize_whitespace | escape_once -%}
+  {%- assign social = page.blurb | default: search_description | markdownify | strip_html | normalize_whitespace | escape_once -%}
+  {%- assign search = page.seo_description | default: social | normalize_whitespace -%}
   {%- assign fallback_attr = fallback | prepend: 'content="' | append: '"' -%}
-  {%- assign blurb_attr = blurb | prepend: 'content="' | append: '"' -%}
+  {%- assign social_attr = social | prepend: 'content="' | append: '"' -%}
+  {%- assign new_meta = search | escape_once | prepend: '<meta name="description" content="' | append: '"' -%}
   {%- assign fallback_json = fallback | jsonify | prepend: '"description":' -%}
-  {%- assign blurb_json = blurb | jsonify | prepend: '"description":' -%}
-  {%- assign metadata = metadata | replace: fallback_attr, blurb_attr | replace: fallback_json, blurb_json -%}
+  {%- assign search_json = search | jsonify | prepend: '"description":' -%}
+  {%- assign metadata = metadata | replace: fallback_attr, social_attr | replace: fallback_json, search_json -%}
+  {%- assign social_meta = social_attr | prepend: '<meta name="description" ' -%}
+  {%- assign metadata = metadata | replace: social_meta, new_meta -%}
 {%- endif %}
 {{ metadata }}
     {% feed_meta %}

@@ -1,5 +1,6 @@
 ---
 layout: post
+seo_description: "LessWrong survey data tell three different stories about diagnosed autism, prevalence inferred from questionnaire scores and elevated autistic traits."
 blurb: "Depending on your priors and estimation method, around 5% of rationalists are autistic. Yeah, the 'autists' are mostly normies."
 title: "How Autistic Are Rationalists?"
 date: 2026-05-05
