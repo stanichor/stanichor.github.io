@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "How far left does effective altruism lean? Evidence from EA surveys, popular causes, political donations and candidates for office."
 blurb: "Duh. In which year did the proportion of EA Survey respondents identifying as right or center-right exceed 5%? Trick question."
 title: "EA Is Pretty Left-Wing, Actually"

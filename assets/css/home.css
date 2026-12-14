@@ -1,10 +1,56 @@
-.home-index > p:first-child {
-  max-width: 895px;
-  margin: 0 auto 2rem;
+.home-intro > p {
+  max-width: 52rem;
+  margin-bottom: .9rem;
 }
 
-.home-index > ul {
-  max-width: 895px;
+.home-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+
+.home-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .4rem .8rem;
+  color: var(--site-link);
+  border: 1px solid color-mix(in srgb, var(--site-muted) 65%, var(--site-bg));
+  border-radius: 2rem;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.home-socials svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.home-index .home-socials a:is(:hover, :focus-visible) {
+  color: var(--site-link-hover);
+  border-color: currentColor;
+  background: var(--site-soft);
+  text-decoration: none;
+}
+
+.home-favorites ul {
+  margin-bottom: 0;
+}
+
+@media (max-width: 50rem) {
+  .home-socials a {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+
+  .home-socials svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .home-socials span { display: none; }
 }
 
 .home-index h2 {

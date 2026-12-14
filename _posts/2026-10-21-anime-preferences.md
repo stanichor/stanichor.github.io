@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "Nearly 45 million MyAnimeList ratings reveal 16 patterns in anime genre preferences and which shows viewers rate higher than their genres predict."
 blurb: "Who has better taste in anime, Slice of Life fans or Ecchi fans? Depends on how we define good taste. Fortunately, I get to define good taste."
 title: "The Structure of Anime Preferences"

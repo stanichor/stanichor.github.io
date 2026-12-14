@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, TechArticle]
 seo_description: "How to flag possible answer key errors in AI benchmarks by examining question difficulty, discrimination and which wrong answers stronger models choose."
 blurb: "Suppose the better an AI model is, the more likely it is to pick a particular “wrong” answer. At some point you might want to check the answer key."
 title: "How to Spot Suspicious Questions in AI Benchmarks"

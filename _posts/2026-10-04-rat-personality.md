@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "Using US norms to reinterpret the 2012 LessWrong survey puts the median respondent at the 10th percentile for conscientiousness."
 blurb: "Using the wrong norms, the median LessWronger looks slightly below-aveage in Conscientiousness. Using U.S. norms, they’re at the 10th percentile. Anyways, remember all those posts about akrasia?"
 title: "Revisiting the 2012 LessWrong Personality Results"

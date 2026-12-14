@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "Four models use the history of US constitutional amendments to estimate how long it might take to ratify the 28th Amendment."
 blurb: "How much longer will we have to wait for the 28th Amendment? I try four ways of answering this question. I wouldn’t hold my breath."
 title: "Waiting for the 28th Amendment"

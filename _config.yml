@@ -25,13 +25,26 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://stanichor.net" # the base hostname & protocol for your site, e.g. http://example.com
 github_username:  stanichor
 
+author:
+  name: Stanichor
+  type: Person
+  url: https://stanichor.net/about/
+  twitter: stanichor79
+  sameAs:
+    - https://www.lesswrong.com/users/stanichor
+    - https://x.com/stanichor79
+    - https://substack.com/@stanichor
+
+twitter:
+  username: stanichor79
+
 navigation:
   - text: "Home"
     url: "/"
   - text: "Archive"
     url: "/archive/"
   - text: "About"
-    url: "/about"
+    url: "/about/"
 
 collections:
   interactives:

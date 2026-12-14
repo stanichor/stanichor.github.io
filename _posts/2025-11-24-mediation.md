@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, TechArticle]
 seo_description: "How much can individual tests still predict after accounting for a general factor? A comparison of intelligence, personality and athleticism."
 blurb: "Why is a general factor of intelligence more \"real\" than a general factor of athleticism? It has to do with what the individual tests can still predict once you’ve controlled for the general factor."
 title: "Mediation as a Test of a Good Construct"
@@ -84,9 +85,9 @@ Residual invariance means that for each item, the residual variance, which is th
 
 For concrete examples of the levels of measurement invariance, we can look at some of my earlier posts.
 
-For configural invariance, consider the [Kink Factor Analysis](https://stanichor.net/kink-factor-analysis/). Configural invariance is violated because the factor structure differs between cis men and women[^grumble]. There is a different number of factors (9 for cis men and 14 for cis women), and even when factors appear similar, different items load onto them. For example, dominance-themed items loaded onto the cis men's BDSM factor, while submission-themed items loaded onto the cis women's BDSM factor.
+For configural invariance, consider the [Kink Factor Analysis](https://stanichor.net/kink-factors/). Configural invariance is violated because the factor structure differs between cis men and women[^grumble]. There is a different number of factors (9 for cis men and 14 for cis women), and even when factors appear similar, different items load onto them. For example, dominance-themed items loaded onto the cis men's BDSM factor, while submission-themed items loaded onto the cis women's BDSM factor.
 
-For metric and scalar invariance, consider the [Nerd Scale](https://stanichor.net/nerd-scale/). When comparing loadings between groups, I found that item #15, "I have started writing a novel," had substantially different loadings for men and women (higher for women). This means that nerdiness has a stronger effect on novel-writing for women than for men. To construct a measurement-invariant scale, the item should be removed, which I did for later analyses. When checking item biases by gender, several items showed bias. For example, item #19, "I have played a lot of video games," indicates that even holding nerdiness constant, men are more likely to play video games. Including such an item would bias the scale, because at the same level of nerdiness, men would be more likely to endorse the item, making them appear nerdier than they are.
+For metric and scalar invariance, consider the [Nerd Scale](https://stanichor.net/nerd/). When comparing loadings between groups, I found that item #15, "I have started writing a novel," had substantially different loadings for men and women (higher for women). This means that nerdiness has a stronger effect on novel-writing for women than for men. To construct a measurement-invariant scale, the item should be removed, which I did for later analyses. When checking item biases by gender, several items showed bias. For example, item #19, "I have played a lot of video games," indicates that even holding nerdiness constant, men are more likely to play video games. Including such an item would bias the scale, because at the same level of nerdiness, men would be more likely to endorse the item, making them appear nerdier than they are.
 
 I don't check residual invariance, and to be honest, most researchers don't either.
 

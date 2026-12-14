@@ -6,6 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
 {%- capture metadata -%}{% seo %}{%- endcapture -%}
+{% comment %}Changing seo.type directly drops mainEntityOfPage in jekyll-seo-tag 2.8.{% endcomment %}
+{%- if page.schema_type -%}
+  {%- assign post_type = page.schema_type | jsonify | prepend: '"@type":' -%}
+  {%- if page.schema_type contains 'WebApplication' -%}
+    {%- capture post_type -%}
+      {{ post_type }},
+      "name": {{ page.title | jsonify }},
+      "applicationCategory": {{ page.application_category | jsonify }},
+      "applicationSubCategory": {{ page.application_subcategory | jsonify }},
+      "operatingSystem": {{ page.operating_system | jsonify }},
+      "isAccessibleForFree": {{ page.is_accessible_for_free | jsonify }}
+    {%- endcapture -%}
+  {%- endif -%}
+  {%- assign metadata = metadata | replace_first: '"@type":"BlogPosting"', post_type -%}
+{%- endif -%}
+{%- include author-metadata.html -%}
 {%- assign search_description = page.seo_description | default: page.blurb -%}
 {%- if search_description and page.description == nil -%}
   {% comment %}Keep the blurb for social cards. Use plain text for search and structured data.{% endcomment %}

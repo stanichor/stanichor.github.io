@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "How much of the correlation between two kinks reflects a broader interest in kink? Five models separate general and specific interests in Tailcalled’s survey."
 blurb: "Suppose people who are into your kink are disproportionately likely to be into my kink. How much of this is just due to the fact that some people are really kinky?"
 title: "Modeling the General Kink Factor"

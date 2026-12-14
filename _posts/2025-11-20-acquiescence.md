@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, TechArticle]
 seo_description: "How a tendency to agree with survey questions distorts correlations and factor analyses, and how questionnaire design and statistical models can help."
 blurb: "Some people will agree with just about anything you ask them, including the opposite of something they just agreed with. What does this do to your survey data? (Terrible things.)"
 title: "Understanding Acquiescence Bias"

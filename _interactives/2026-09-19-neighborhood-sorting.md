@@ -1,5 +1,10 @@
 ---
 layout: post
+schema_type: [WebApplication, LearningResource]
+application_category: EducationalApplication
+application_subcategory: Educational simulation
+operating_system: Any
+is_accessible_for_free: true
 seo_description: "Simulate how wealth differences and preferences for high-status or same-group neighbors affect residential segregation. Track three measures as the city changes."
 blurb: "A simulation of how preferences for high-status neighbors, differences in wealth, and preferences for one's own group contribute to residential segregation."
 title: "Status, Wealth, and Neighborhood Sorting"

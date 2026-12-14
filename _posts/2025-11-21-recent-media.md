@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "Why watch a show as it airs when so many great shows already exist? A response to Gwern on the value of sharing an audience."
 blurb: "If there’s already more good stuff than I could watch in a lifetime, why watch a show as it airs? Well, for one thing, that’s when everyone else is watching it."
 title: "Why Consume Recent Media?"

@@ -1,0 +1,7 @@
+{% comment %}Jekyll SEO emits the author name, type and URL but omits profile links.{% endcomment %}
+{%- unless page.author or page.authors -%}
+  {%- if site.author.sameAs.size > 0 -%}
+    {%- assign author_start = site.author.sameAs | jsonify | prepend: '"author":{"sameAs":' | append: ',' -%}
+    {%- assign metadata = metadata | replace_first: '"author":{', author_start -%}
+  {%- endif -%}
+{%- endunless -%}

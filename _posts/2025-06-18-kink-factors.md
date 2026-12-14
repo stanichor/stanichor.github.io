@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "Separate factor analyses of Aella’s kink survey find a similar romance factor across cis and trans men and women. Other preferences cluster differently."
 blurb: "I factor analyzed Aella's kink survey separately for cis/trans men/women. The romance factor looks the same across all four groups. A lot of other factors don't."
 title: "Factor Analysis of Kink Preferences"

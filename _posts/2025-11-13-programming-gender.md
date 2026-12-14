@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "What share of Rust users are trans women? Compare programming languages by the gender breakdown of their users in Stack Overflow surveys from 2017 to 2022."
 blurb: "Is Rust really the trans woman programming language? Or is there a secret language They’ve been hiding from us? (Yes.)"
 title: "Programming Language Use by Gender Identity"

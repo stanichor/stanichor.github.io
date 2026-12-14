@@ -1,5 +1,10 @@
 ---
 layout: post
+schema_type: WebApplication
+application_category: EducationalApplication
+application_subcategory: Calculator
+operating_system: Any
+is_accessible_for_free: true
 seo_description: "Enter your Open Psychometrics overall, memory, verbal and spatial scores to estimate IQ using data from people who also took the WASI-II."
 blurb: "Get a better estimate of your IQ from your Open Psychometrics test results using data from a study in which participants also took the WASI-II."
 title: "Open Psychometrics FSIQ Calculator"

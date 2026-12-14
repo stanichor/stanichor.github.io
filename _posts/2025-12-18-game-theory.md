@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "Game theory can explain when cooperation pays. Can it also tell us which outcomes we ought to want, or whether others will act morally?"
 blurb: "You can't derive morality from game theory. Not unless you're willing to endorse racism."
 title: "Game theory does not imply we get (or do) nice things"

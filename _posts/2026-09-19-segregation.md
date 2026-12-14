@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "A replication of Massey and Denton’s analysis finds three dimensions of residential segregation in a national sample of US metro areas, down from five."
 blurb: "The US federal government is *wrong* about how many dimensions of segregation there are. All because they never bothered to replicate a paper from decades ago. But I did."
 title: "Factor Analysis of Segregation Measures: A Replication"
@@ -242,7 +243,7 @@ Suppose we wanted each tract to have the same two-group composition as the metro
 
 $$D=\frac{1}{2}\sum_i\left|\frac{x_i}{X}-\frac{y_i}{Y}\right|$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -260,7 +261,7 @@ Rather than comparing the composition of each tract to that of the metropolitan 
 
 $$G=\frac{\sum_i\sum_j t_i t_j|p_i-p_j|}{2T^2P(1-P)}$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -280,7 +281,7 @@ Let $E(q)=-q\log q-(1-q)\log(1-q)$ be the entropy of a Bernoulli distribution wi
 
 $$H=1-\frac{\sum_i t_iE(p_i)}{TE(P)}$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -298,7 +299,7 @@ The Atkinson index is actually a family of indices, parameterized by $b$. Differ
 
 $$A_b=1-\frac{P}{1-P}\left[\frac{\sum_i t_i p_i^b(1-p_i)^{1-b}}{PT}\right]^{1/(1-b)},\qquad b=0.1$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -316,7 +317,7 @@ This is the Atkinson index with $b=0.5$. Of the three variants, this is the one 
 
 $$A_b=1-\frac{P}{1-P}\left[\frac{\sum_i t_i p_i^b(1-p_i)^{1-b}}{PT}\right]^{1/(1-b)},\qquad b=0.5$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -334,7 +335,7 @@ And, finally, the Atkinson index with $b=0.9$. This weights deviations in tract 
 
 $$A_b=1-\frac{P}{1-P}\left[\frac{\sum_i t_i p_i^b(1-p_i)^{1-b}}{PT}\right]^{1/(1-b)},\qquad b=0.9$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -352,7 +353,7 @@ For each tract, we can calculate the Kullback-Leibler divergence between its rac
 
 $$\mathrm{DIV}=\sum_i\frac{t_i}{T}\left[p_i\log\frac{p_i}{P}+(1-p_i)\log\frac{1-p_i}{1-P}\right]$$
 
-Formula source: [Roberto (2015), *The Divergence Index*](https\://arxiv.org/abs/1508.01167).
+Formula source: [Roberto (2015), *The Divergence Index*](https://arxiv.org/abs/1508.01167).
 
 </div>
 
@@ -372,7 +373,7 @@ Let $q_i$ be the focal-group proportion in the local environment of tract $i$. T
 
 $$H_s=1-\frac{\sum_i t_iE(q_i)}{TE(P)}$$
 
-Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https\://doi.org/10.1111/j.0081-1750.2004.00150.x).
+Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https://doi.org/10.1111/j.0081-1750.2004.00150.x).
 
 </div>
 
@@ -390,7 +391,7 @@ We can do much the same thing with dissimilarity. Instead of asking how much the
 
 $$D_s=\frac{\sum_i t_i|q_i-P|}{2TP(1-P)}$$
 
-Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https\://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
+Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
 
 </div>
 
@@ -408,7 +409,7 @@ If we randomly select a member of the focal group, what proportion of the people
 
 $$xP_x=\sum_i\frac{x_i}{X}p_i$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -426,7 +427,7 @@ We can account for the aforementioned issue with isolation by subtracting the fo
 
 $$\eta^2=\frac{xP_x-P}{1-P}$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -444,7 +445,7 @@ The isolation index implicitly treats everyone in a person's tract as equally pr
 
 $$\mathrm{DP}_{xx}=\sum_i\frac{x_i}{X}\left(\frac{\sum_j z_{ij}x_j}{\sum_j z_{ij}t_j}\right)$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -462,7 +463,7 @@ As with distance-decay isolation, we're interested in the proportion of a focal-
 
 $$xP_x^{(s)}=\sum_i\frac{x_i}{X}q_i$$
 
-Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https\://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
+Formula framework: [Reardon and O'Sullivan (2004), *Measures of Spatial Segregation*](https://doi.org/10.1111/j.0081-1750.2004.00150.x). The displayed equation is the tract-centroid, biweight-kernel implementation used in this analysis.
 
 </div>
 
@@ -482,7 +483,7 @@ Let $a_i$ be the land area of tract $i$ and $A=\sum_i a_i$ be the total land are
 
 $$\mathrm{DEL}=\frac{1}{2}\sum_i\left|\frac{x_i}{X}-\frac{a_i}{A}\right|$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -502,7 +503,7 @@ $$\mathrm{ACO}=1-\frac{\bar a_x-\bar a_{\min}}{\bar a_{\max}-\bar a_{\min}}.$$
 
 The smaller the tracts in which members of the focal group tend to live, the higher $\mathrm{ACO}$ is. Somewhat inconveniently, the published normalization can yield values outside its nominal range in metropolitan areas where the focal group constitutes the overwhelming majority of the two groups. I leave these values as is rather than clipping them.
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -522,7 +523,7 @@ $$\mathrm{RCO}=\frac{\bar a_x/\bar a_y-1}{\bar a_{\min}/\bar a_{\max}-1}.$$
 
 Positive values indicate that the focal group tends to live in smaller tracts than the reference group, negative values indicate the reverse, and 0 indicates equal mean tract areas.
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -540,7 +541,7 @@ This is perhaps the simplest of the centralization indices: what proportion of t
 
 $$\mathrm{PCC}=\frac{\sum_{i\in\text{central city}}x_i}{X}$$
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -560,7 +561,7 @@ $$\mathrm{ACE}=\sum_{i=1}^{n-1}\left(C_i^xC_{i+1}^a-C_{i+1}^xC_i^a\right).$$
 
 Positive values indicate that the group is disproportionately concentrated towards the center of the metropolitan area, relative to land area; negative values indicate that it's disproportionately concentrated towards the periphery. A value of 0 indicates no net centralization.
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -580,7 +581,7 @@ $$\mathrm{RCE}=\sum_{i=1}^{n-1}\left(C_i^xC_{i+1}^y-C_{i+1}^xC_i^y\right).$$
 
 Positive values indicate that the focal group is more centralized than non-Hispanic Whites, and negative values indicate that it's less centralized.
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -604,7 +605,7 @@ $$\mathrm{ACL}=\frac{C_x-U}{C_t-U}.$$
 
 The greater the extent to which members of the focal group live near one another, relative to this baseline, the higher the index.
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -628,7 +629,7 @@ $$\mathrm{SP}=\frac{XP_{xx}+YP_{yy}}{TP_{tt}}.$$
 
 A value of 1 indicates that same-group pairs are, on average, no more proximate than pairs drawn from the total population. Values greater than 1 indicate excess within-group proximity.
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 
@@ -648,7 +649,7 @@ $$\mathrm{RCL}=\frac{P_{xx}}{P_{yy}}-1.$$
 
 Whereas the spatial proximity index accounts for the clustering of both groups, relative clustering tells us which of the two groups is more clustered. Positive values indicate that the focal group is more clustered, negative values indicate that the reference group is more clustered, and a value of 0 indicates equal clustering.
 
-Formula sources: [Massey and Denton (1988)](https\://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https\://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
+Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281) and [U.S. Census Bureau, *Housing Patterns: Appendix B*](https://www.census.gov/topics/housing/housing-patterns/guidance/appendix-b.html).
 
 </div>
 

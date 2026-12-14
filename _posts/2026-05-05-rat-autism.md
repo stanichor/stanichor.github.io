@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "LessWrong survey data tell three different stories about diagnosed autism, prevalence inferred from questionnaire scores and elevated autistic traits."
 blurb: "Depending on your priors and estimation method, around 5% of rationalists are autistic. Yeah, the 'autists' are mostly normies."
 title: "How Autistic Are Rationalists?"
@@ -44,7 +45,7 @@ Of course, the 2012 survey is over a decade old. A more recent data source is a 
 
 In summary, rationalists are clearly more autistic than average. Formal diagnosis rates range from 6% to 8%. Under a simple model, 3-10% of rationalists are autistic, which is 10 to 30 times higher than the general-population rate, depending on your prior. Rationalists also score 0.6 to 1.2 SD above the general population in autistic traits. So rationalists are mostly *not* autistic, though autism is very overrepresented.
 
-[^discord]: The same channel used in [my post estimating the average rationalist IQ](https://stanichor.net/rationalist-iq/). It's composed of rationalists and rationalist-adjacent people, the IQ estimate from it matched figures I calculated from other sources, and it's only a couple years out of date, making it arguably more relevant for estimating current rationalist AQ scores than the 2012 LW survey.
+[^discord]: The same channel used in [my post estimating the average rationalist IQ](https://stanichor.net/rat-iq/). It's composed of rationalists and rationalist-adjacent people, the IQ estimate from it matched figures I calculated from other sources, and it's only a couple years out of date, making it arguably more relevant for estimating current rationalist AQ scores than the 2012 LW survey.
 
 [^bayes]: I model AQ scores as coming from a two-component mixture: non-autistic controls $\mathcal{N}(16.4, 6.3^2)$ and autistic adults $\mathcal{N}(35.8, 6.5^2)$, using the paper's reported group means and SDs. For each survey respondent with a valid AQ score, I compute $P(\text{autistic} \| \text{AQ} = x)$ under different priors, then average the respondents' posterior probabilities.
 

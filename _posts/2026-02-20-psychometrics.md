@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, LearningResource]
 seo_description: "A reading guide to psychometrics covering correlation, factor analysis, item response theory, measurement invariance and differential item functioning."
 blurb: "I’d like more people to understand what I’m talking about when I write about psychometrics. Here are some resources I’ve found useful."
 title: "Resources for Understanding Psychometrics"
@@ -14,7 +15,7 @@ related:
   - /mediation/
 ---
 
-I enjoy [writing](https://stanichor.net/nerd-scale/) [about](https://stanichor.net/acquiescence/) [psychometrics](https://stanichor.net/mediation/). I also enjoy people reading what I write. Unfortunately, I don’t think many people do, and a big reason is probably that few people actually understand psychometrics. To help with that, I’m sharing some resources that make the field more accessible.
+I enjoy [writing](https://stanichor.net/nerd/) [about](https://stanichor.net/acquiescence/) [psychometrics](https://stanichor.net/mediation/). I also enjoy people reading what I write. Unfortunately, I don’t think many people do, and a big reason is probably that few people actually understand psychometrics. To help with that, I’m sharing some resources that make the field more accessible.
 
 The [Personality Project](<https://www.personality-project.org/>) has a surprisingly nice (and free) textbook which covers the basics.
 

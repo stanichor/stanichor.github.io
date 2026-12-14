@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, TechArticle]
 seo_description: "How can a crowd find the right answer when most people are wrong? A look at the “surprisingly popular” method, rounding and Community Notes."
 blurb: "Why does the wisdom of the crowds work? How can we make it work better?"
 title: "Epistemic Aggregation Methods"

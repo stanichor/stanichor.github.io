@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "How well can eye movements during Raven’s matrices, answers to MMPI questions and consistency across survey responses predict intelligence?"
 blurb: "Turns out you can get pretty good estimates of intelligence without looking at the results of intelligence tests (or equivalents). Just stare into their eyes."
 title: "Oblique Ways of Measuring Intelligence"

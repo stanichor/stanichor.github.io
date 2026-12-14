@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "At the same overall capability, do newer AI models perform better on coding than on verbal tasks? A test of how benchmark performance changes over time."
 blurb: "Take two AI models with the same general capability, one released a year after the other. Which one would you rather have write your code? What if you wanted it to understand a story?"
 title: "Do AI Benchmarks Measure the Same Thing Over Time?"

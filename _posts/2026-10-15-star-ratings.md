@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "In my movie ratings, 9- and 10-star scales distinguished good films better than pairwise comparisons scored with OpenSkill or Bradley–Terry."
 blurb: "Only the pure of heart (i.e., the Japanese) can use star ratings correctly. That's because we have standards that the rest of you lack."
 title: "Gwern Was Wrong About Star Ratings"

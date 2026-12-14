@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "Simpler explanations for Japan’s slow per capita GDP growth, the success of Burrows’s Delta in stylometry and the accuracy of randomly weighted models."
 blurb: "What do Japan’s lackluster economic growth, the effectiveness of Burrows’s Delta, and the success of randomly weighted linear models have in common? They’ve all been given unnecessarily complicated explanations."
 title: "Galaxy-Brained Explanations"

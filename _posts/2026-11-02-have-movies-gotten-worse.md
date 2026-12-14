@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "Recent films get lower average ratings in MovieLens 1M. The trend largely disappears when the analysis includes a wider selection of older films."
 blurb: "I found pretty convincing evidence that movies have gotten worse. That is, until I took into account selection effects."
 title: "Have Movies Gotten Worse?"

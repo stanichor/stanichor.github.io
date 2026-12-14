@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "Many religiously unaffiliated Americans still hold spiritual beliefs. Pew survey data suggest at most about 5% of US adults are philosophical naturalists."
 blurb: "28% of American adults claim no religious affiliation. How many are left once we get rid of the ones who believe in various spiritual nonsense? At most ~5% of American adults."
 title: "Philosophical Naturalism is Rare"

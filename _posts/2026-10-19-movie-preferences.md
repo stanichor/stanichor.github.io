@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "A factor analysis of MovieLens ratings identifies 28 patterns in movie taste and shows which film characteristics appeal to the same viewers."
 blurb: "The correlation between liking sequels and liking awful movies is +.58. I know this because I factor analyzed people’s taste in movies."
 title: "The Structure of Movie Preferences"

@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "How well does the Comprehensive Assessment of Rational Thinking separate rationality from intelligence? Can we tell whether rationality training works?"
 blurb: "Academia has failed to measure rationality. LessWrong has failed to measure rationality. Maybe rationality is unmeasurable?"
 title: "We Still Can't Measure Rationality"
@@ -13,7 +14,7 @@ related:
   - /rat-iq/
 ---
 
-I am, [I suppose](https://stanichor.net/not-an-ea/), a rationalist. In the olden days, it was popular to call oneself an *aspiring* rationalist, to emphasize that one still falls short of the ideal, though one aspires to it. Yet, in our journey to become more rational, how do we know whether our reasoning has improved? How do I know if I’m more rational than I was a year ago? Or if I’m even more rational than average? ¯\\\_(ツ)_/¯
+I am, [I suppose](https://stanichor.net/not-ea/), a rationalist. In the olden days, it was popular to call oneself an *aspiring* rationalist, to emphasize that one still falls short of the ideal, though one aspires to it. Yet, in our journey to become more rational, how do we know whether our reasoning has improved? How do I know if I’m more rational than I was a year ago? Or if I’m even more rational than average? ¯\\\_(ツ)_/¯
 
 ## Science
 

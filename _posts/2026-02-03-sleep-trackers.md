@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "Oura, Whoop, AutoSleep and Eight Sleep agree more closely on heart rate than on sleep quality in Andrej Karpathy’s sleep tracker data."
 blurb: "Karpathy compared four sleep trackers but neglected to factor analyze the correlation matrix, so I did."
 title: "Factor Analyzing Karpathy's Sleep Trackers"

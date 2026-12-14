@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "Do scores on the Systemizing Quotient reflect an ability to understand systems, or an interest in things like cars? The distinction matters for autism research."
 blurb: "Men score higher than women on the Systemizing Quotient. They’re also more interested in cars. These two findings are more related than you might think."
 title: "Against the Empathizing-Systemizing Theory of Autism"

@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: Article
 seo_description: "Pew survey data show how countries differ in support for free speech in principle and in willingness to allow speech people find offensive."
 blurb: "Lots of countries claim to like free speech as much as Americans do. They stop once the free speech gets offensive."
 title: "A Pew Survey of Free Speech and Its Limits"

@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "A reanalysis of Tailcalled’s personality test asks which traits people agree on and whether the questions group together as intended."
 blurb: "Are personality tests actually measuring anything real? Or are we all just saying words without agreeing on what they mean? It depends on the personality trait!"
 title: "Testing Tailcalled's Targeted Personality Test"

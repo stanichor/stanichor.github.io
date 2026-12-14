@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, ScholarlyArticle]
 seo_description: "Eight patterns emerge in Apple Pie’s survey of what men find attractive in women. How much does a tendency to agree with survey questions affect the results?"
 blurb: "Do men who like adventurous women also like women who can dance? Yes. I factor analyzed a survey of what men find attractive in women."
 title: "Factors of Attraction Towards Women: A Replication"

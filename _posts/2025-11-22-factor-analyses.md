@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: [Article, LearningResource]
 seo_description: "Examples of factor analysis applied to handedness, political attitudes in US cities, human development, conspiracy beliefs and AI models."
 blurb: "A collection of factor analyses of everything from handedness to the political leanings of U.S. cities. Also, there seems to be a Claude factor."
 title: "Factor Analyses I Find Interesting"

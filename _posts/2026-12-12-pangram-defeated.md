@@ -1,5 +1,6 @@
 ---
 layout: post
+schema_type: BlogPosting
 seo_description: "In three tests, Pangram 4.1 classified GPT-6.2’s first draft as 100% AI and its revision as 100% human. Compare the results for each version."
 blurb: "To be honest, I wouldn't read this. It's AI slop. Pangram doesn't seem to think so though."
 title: "GPT-6.2 Beats Pangram 4.1"

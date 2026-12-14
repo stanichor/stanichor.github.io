@@ -1,5 +1,10 @@
 ---
 layout: post
+schema_type: WebApplication
+application_category: EducationalApplication
+application_subcategory: Data visualization
+operating_system: Any
+is_accessible_for_free: true
 seo_description: "Compare how interest in individual kinks varies with age among cis and trans men and women, adjusting for general interest in kink."
 blurb: "Explore how interest in various kinks differs by age, sex, and gender identity, controlling for general kinkiness."
 title: "Kink Age Effects"

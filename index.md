@@ -1,15 +1,23 @@
 ---
 layout: home
+tagline: Psychometrics, Rationality, and AI
+description: >-
+  Independent research and essays on psychometrics, intelligence, rationality,
+  AI benchmarks, and the statistical analysis of human preferences.
 ---
-{% include about-content.md %}
-
-{% assign favorites = site.posts | where: "favorite", true %}
-<h2>My Favorites</h2>
-<ul>
-  {% for post in favorites %}
-    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-  {% endfor %}
-</ul>
+<div class="home-intro">
+  <p>{% include about-content.md %}</p>
+  {% include home-socials.html %}
+  <section class="home-favorites">
+    {% assign favorites = site.posts | where: "favorite", true %}
+    <h2>My Favorites</h2>
+    <ul>
+      {% for post in favorites %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
 
 <div class="home-category-grid">
   {% for category in site.data.home_categories %}

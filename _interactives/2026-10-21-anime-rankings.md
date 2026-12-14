@@ -1,5 +1,10 @@
 ---
 layout: post
+schema_type: WebApplication
+application_category: EntertainmentApplication
+application_subcategory: Interactive ranking
+operating_system: Any
+is_accessible_for_free: true
 seo_description: "Rank anime by viewer consensus or by how much their ratings exceed genre expectations. Expand a title to compare its expected and actual scores."
 blurb: "Rank anime by how highly viewers rate them or by how much better they perform than you'd expect given their genres."
 title: "Anime Rankings"
