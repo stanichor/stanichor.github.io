@@ -1,7 +1,7 @@
 /* Saved posterior curves for the movie staying-power appendix. No dependencies. */
 (() => {
   'use strict';
-  const COLORS = ['#216b94', '#b85f25'];
+  const COLORS = ['var(--movie-series-0)', 'var(--movie-series-1)'];
   const NS = 'http://www.w3.org/2000/svg';
   const DAY = 86400000;
 
@@ -206,15 +206,19 @@
         transform: `translate(15,${margin.top + plotHeight / 2}) rotate(-90)`, 'text-anchor': 'middle' }, ylabel));
       const curves = svgNode('g', { 'clip-path': `url(#movie-clip-${instance})` });
       if (shows('interval')) for (const [index, movie] of series.entries()) {
-        if (!hiddenMovies.has(movie.id)) curves.append(svgNode('path', {
-          d: bandPath(movie.points, x, y, logarithmic), fill: COLORS[index], opacity: .13,
-          'data-series': 'interval', 'data-movie': movie.id }));
+        if (!hiddenMovies.has(movie.id)) {
+          const band = svgNode('path', { d: bandPath(movie.points, x, y, logarithmic), opacity: .13,
+            'data-series': 'interval', 'data-movie': movie.id });
+          band.style.fill = COLORS[index];
+          curves.append(band);
+        }
       }
       for (const [index, movie] of series.entries()) {
         if (hiddenMovies.has(movie.id)) continue;
         const color = COLORS[index];
         if (shows('observed')) {
-          const dots = svgNode('g', { fill: color, opacity: .32, 'data-series': 'observed', 'data-movie': movie.id });
+          const dots = svgNode('g', { opacity: .32, 'data-series': 'observed', 'data-movie': movie.id });
+          dots.style.fill = color;
           for (const point of movie.points) if (point.observed !== null && (!logarithmic || point.observed > 0)) {
             dots.append(svgNode('circle', { cx: x(point.week), cy: y(point.observed), r: 2.2 }));
           }
@@ -222,10 +226,12 @@
         }
         const fields = ['exponential', 'power', 'total'].filter(shows);
         for (const field of fields) {
-          curves.append(svgNode('path', { d: linePath(movie.points, field, x, y, logarithmic), fill: 'none',
-            stroke: color, 'stroke-width': field === 'total' ? 2.5 : 1.7,
+          const line = svgNode('path', { d: linePath(movie.points, field, x, y, logarithmic), fill: 'none',
+            'stroke-width': field === 'total' ? 2.5 : 1.7,
             'stroke-dasharray': field === 'exponential' ? '7 4' : field === 'power' ? '1 4' : '',
-            'stroke-linecap': 'round', 'data-series': field, 'data-movie': movie.id }));
+            'stroke-linecap': 'round', 'data-series': field, 'data-movie': movie.id });
+          line.style.stroke = color;
+          curves.append(line);
         }
       }
       svg.append(curves);
@@ -248,7 +254,7 @@
         for (const [i, movie] of series.entries()) {
           if (hiddenMovies.has(movie.id)) continue;
           const block = element('div', 'movie-explorer-tooltip-movie');
-          const name = element('strong', '', movie.title); name.style.color = COLORS[i]; block.append(name);
+          const name = element('strong', '', movie.title); name.style.setProperty('--film-color', COLORS[i]); block.append(name);
           const point = movie.points[selectedWeek - movie.first];
           if (!point) { block.append(element('span', '', 'Outside fitted period')); }
           else {
@@ -315,7 +321,7 @@
       for (const [i, movie] of series.entries()) {
         const label = legendButton(movie.id, 'movie-explorer-film-label', hiddenMovies.has(movie.id), () => toggle(hiddenMovies, movie.id));
         label.textContent = movie.title;
-        label.style.color = COLORS[i]; legend.append(label);
+        label.style.setProperty('--film-color', COLORS[i]); legend.append(label);
       }
       const styles = element('div', 'movie-explorer-styles');
       const keys = [['total', 'Fitted total'], ['exponential', 'Exponential'], ['power', 'Power law'], ['observed', 'Weekly data'], ['interval', '90% credible band']];
@@ -328,7 +334,7 @@
       parameters.replaceChildren();
       for (const [i, movie] of series.entries()) {
         const card = element('section', 'movie-explorer-parameter-card');
-        const heading = element('h4', '', movie.title); heading.style.color = COLORS[i];
+        const heading = element('h4', '', movie.title); heading.style.setProperty('--film-color', COLORS[i]);
         card.append(heading);
         const table = element('table', 'movie-explorer-parameter-table');
         const head = element('thead'); const headings = element('tr');

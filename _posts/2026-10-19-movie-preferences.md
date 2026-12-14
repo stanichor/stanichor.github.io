@@ -5,7 +5,7 @@ date: 2026-10-19
 permalink: /movie-preferences/
 category: media-taste
 related:
-  - /simple-recsys/
+  - /star-ratings/
   - /predicting-movie-ratings/
   - /anime-preferences/
 ---

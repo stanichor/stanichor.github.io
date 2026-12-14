@@ -2,12 +2,13 @@
 layout: post
 title: "The Structure of Anime Preferences"
 date: 2026-10-21
+last_modified_at: 2026-10-24
 permalink: /anime-preferences/
 category: media-taste
 related:
   - /movie-preferences/
   - /anime-quality/
-  - /simple-recsys/
+  - /predicting-movie-ratings/
 ---
 
 I'm on a roll, so now we're going to look at the structure of anime preferences: how people differ in the anime genres they like and dislike.
@@ -21,7 +22,7 @@ I standardized each person's ratings in the [MyAnimeList dataset](https://www.ka
 The interactive below shows the estimated distribution of preference coefficients for each anime genre: how much people tend to like or dislike it on average, and how much tastes vary between users.
 
 <link rel="stylesheet" href="/assets/css/movie-preference-prior.css">
-<section class="preference-prior" data-preference-prior data-src="/assets/jsons/anime-preference-prior.json" data-sync-event="stanichor:anime-genre-selected" data-selection-key="animeGenreSelection" data-display-digits="2" aria-label="Explore anime preference coefficients">
+<section class="preference-prior" data-preference-prior data-src="/assets/jsons/anime-preference-prior.json" data-sync-event="stanichor:anime-genre-selected" data-selection-key="animeGenreSelection" data-display-digits="2" data-axis-mode="adaptive" aria-label="Explore anime preference coefficients">
   <div class="preference-prior-head">
     <div>
       <h3>Explore the preference prior</h3>
@@ -42,6 +43,7 @@ The interactive below shows the estimated distribution of preference coefficient
         <p class="preference-prior-label">Population distribution of preference coefficients</p>
         <svg data-role="chart" viewBox="0 0 720 232" role="img"></svg>
         <div class="preference-prior-legend"><span class="preference-prior-key preference-prior-key-mean">Mean</span><span class="preference-prior-key preference-prior-key-zero">Zero</span><span class="preference-prior-key preference-prior-key-range">Middle 90%</span></div>
+        <p class="preference-prior-axis-note">The horizontal scale changes between genres.</p>
       </div>
       <div class="preference-prior-stats">
         <div><span>Mean</span><strong data-role="mean"></strong></div>

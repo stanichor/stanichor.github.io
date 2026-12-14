@@ -40,6 +40,9 @@ related:
     margin-left: 1rem;
     margin-right: 1rem;
   }
+  .pf-review > summary + :not(summary) {
+    margin-top: 1rem;
+  }
   .pf-theory {
     max-width: 48rem;
     margin: 1.75rem 0 2rem 1.25rem;
@@ -84,6 +87,9 @@ related:
   }
   .pf-theory details[open] summary::after {
     content: "▾";
+  }
+  .pf-theory details[open] > summary + p {
+    margin-top: .8rem;
   }
   @media (max-width: 600px) {
     .pf-theory {

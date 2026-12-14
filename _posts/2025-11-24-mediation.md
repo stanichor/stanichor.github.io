@@ -2,6 +2,7 @@
 layout: post
 title: "Mediation as a Test of a Good Construct"
 date: 2025-11-24
+last_modified_at: 2026-08-08
 permalink: /mediation/
 category: measurement
 favorite: true

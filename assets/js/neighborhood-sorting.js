@@ -831,9 +831,9 @@
   let initialStatistics = null;
 
   const SEGREGATION_SERIES = [
-    { key: "dissimilarity", label: "Dissimilarity", color: "#1769aa" },
-    { key: "isolation", label: "Distance-decay isolation", color: "#d97706" },
-    { key: "delta", label: "Delta", color: "#7c3aed" }
+    { key: "dissimilarity", label: "Dissimilarity" },
+    { key: "isolation", label: "Distance-decay isolation" },
+    { key: "delta", label: "Delta" }
   ];
 
   function readOptions() {
@@ -1152,11 +1152,11 @@
     const plotHeight = height - margin.top - margin.bottom;
 
     context.clearRect(0, 0, width, height);
-    context.fillStyle = "#ffffff";
-    context.fillRect(0, 0, width, height);
+    const style = getComputedStyle(canvas);
+    const lineColor = style.getPropertyValue("--ns-" + series.key).trim();
+    context.fillStyle = style.getPropertyValue("--ns-muted").trim();
 
     if (history.length === 0 || history[0].dissimilarity === null) {
-      context.fillStyle = "#6b7280";
       context.font = "11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
       context.textAlign = "center";
       context.fillText("Requires at least two colors", width / 2, height / 2);
@@ -1165,9 +1165,8 @@
 
     const xMaximum = Math.max(10, history[history.length - 1].round);
 
-    context.strokeStyle = "#e1e6ed";
+    context.strokeStyle = style.getPropertyValue("--ns-line").trim();
     context.lineWidth = 1;
-    context.fillStyle = "#687386";
     context.font = "10px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
 
     [0, 0.5, 1].forEach(function (fraction) {
@@ -1194,7 +1193,7 @@
       if (index === 0) context.moveTo(x, y);
       else context.lineTo(x, y);
     });
-    context.strokeStyle = series.color;
+    context.strokeStyle = lineColor;
     context.lineWidth = 2;
     context.lineJoin = "round";
     context.lineCap = "round";
@@ -1205,7 +1204,7 @@
     const latestY = margin.top + ((1 - latest[series.key]) * plotHeight);
     context.beginPath();
     context.arc(latestX, latestY, 2.5, 0, Math.PI * 2);
-    context.fillStyle = series.color;
+    context.fillStyle = lineColor;
     context.fill();
   }
 
@@ -1507,6 +1506,10 @@
   } else {
     global.addEventListener("resize", renderAll);
   }
+
+  new MutationObserver(function () {
+    if (simulation) drawHistory();
+  }).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
 
   buildGroupMeanControls();
   updateRangeOutputs();

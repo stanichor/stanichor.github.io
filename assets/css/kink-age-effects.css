@@ -242,6 +242,20 @@
   font-weight: 600;
 }
 
+:root[data-theme="dark"] .kink-age-explorer {
+  --kae-cis-man: #85baff;
+  --kae-cis-woman: #ff907c;
+  --kae-trans-woman: #ec9de2;
+  --kae-trans-man: #49dbce;
+}
+
+:root[data-theme="dark"] .kink-age-grid-major { stroke-opacity: 0.55; }
+:root[data-theme="dark"] .kink-age-grid-minor { stroke-opacity: 0.2; }
+:root[data-theme="dark"] .kink-age-zero,
+:root[data-theme="dark"] .kink-age-hover-line { stroke: var(--ui-muted); }
+:root[data-theme="dark"] .kink-age-series-point { stroke: var(--ui-surface-alt); }
+:root[data-theme="dark"] .kink-age-hover-point { stroke: var(--ui-text); }
+
 .kink-age-ribbon {
   opacity: 0.13;
 }

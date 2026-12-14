@@ -116,6 +116,8 @@
     if (current) renderCurrent();
   }
 
+  const insetTransforms = {AK: "translate(120 -85)", HI: "translate(46 -85)"};
+
   function setupMap(svg, collection, isScore) {
     const stateLayer = makeSvg("g", {class: "sr-state-layer"});
     svg.appendChild(stateLayer);
@@ -127,6 +129,7 @@
         "aria-label": state.name,
         ...(!isScore ? {fill: "#dae7e3"} : {}),
       });
+      if (insetTransforms[state.abbr]) path.setAttribute("transform", insetTransforms[state.abbr]);
       path.addEventListener("click", () => selectState(index));
       path.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -165,8 +168,10 @@
     });
     stateLayer.appendChild(selectionOutline);
     selectionOutlines.push(selectionOutline);
-    for (const [label, x, y] of [["AK", 65, 510], ["HI", 325, 510]]) {
-      svg.appendChild(makeSvg("text", {x, y, class: "sr-map-inset-label"})).textContent = label;
+    for (const [label, x] of [["AK", 157], ["HI", 365]]) {
+      svg.appendChild(makeSvg("text", {
+        x, y: 510, "text-anchor": "middle", transform: insetTransforms[label], class: "sr-map-inset-label",
+      })).textContent = label;
     }
   }
 
@@ -417,7 +422,9 @@
     for (const outline of selectionOutlines) {
       if (selected === null) outline.setAttribute("visibility", "hidden");
       else {
-        outline.setAttribute("d", geometry.states[String(baseline.states[selected].fips)].path);
+        const state = baseline.states[selected];
+        outline.setAttribute("d", geometry.states[String(state.fips)].path);
+        outline.setAttribute("transform", insetTransforms[state.abbr] || "");
         outline.setAttribute("visibility", "visible");
       }
     }

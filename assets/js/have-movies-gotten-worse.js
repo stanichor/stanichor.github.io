@@ -244,7 +244,7 @@
         const { group } = entry;
         const labelY = entry.position - overflow;
         const leader = svgNode(chart.svg, "path", { d: `M${chart.box.right},${entry.desired} L${chart.box.right + 7},${labelY} L${chart.box.right + 12},${labelY}`,
-          stroke: group.color, class: "media-taste-leader" });
+          stroke: group.color, class: "media-taste-leader", "data-age-group": group.id });
         series.get(group.id).leader = leader;
         const button = svgNode(chart.svg, "g", { role: "button", tabindex: "0", "aria-label": group.label,
           "aria-pressed": "false", "data-age-label": group.id, class: "media-taste-direct-label" });

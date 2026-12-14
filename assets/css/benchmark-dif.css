@@ -438,6 +438,57 @@
   font-size: 0.82rem;
 }
 
+:root[data-theme="dark"] .benchmark-dif-interactive {
+  --bdi-series: #86bfe8;
+}
+
+:root[data-theme="dark"] .benchmark-dif-grid {
+  stroke: var(--ui-border);
+  stroke-opacity: 0.38;
+}
+
+:root[data-theme="dark"] .benchmark-dif-zero,
+:root[data-theme="dark"] .benchmark-dif-axis {
+  stroke: var(--ui-border);
+}
+
+:root[data-theme="dark"] .benchmark-dif-axis-text {
+  fill: var(--ui-muted);
+}
+
+:root[data-theme="dark"] .benchmark-dif-axis-label {
+  fill: var(--ui-text);
+}
+
+:root[data-theme="dark"] .benchmark-dif-ribbon {
+  opacity: 0.2;
+}
+
+:root[data-theme="dark"] .benchmark-dif-series-point {
+  stroke: var(--ui-surface);
+}
+
+:root[data-theme="dark"] .benchmark-dif-series-point-interpolated {
+  fill: var(--ui-surface);
+  stroke: var(--bdi-series);
+}
+
+:root[data-theme="dark"] .benchmark-dif-marker-key .is-interpolated {
+  background: var(--ui-surface);
+}
+
+:root[data-theme="dark"] .benchmark-dif-marker-key .is-shape-band {
+  opacity: 0.2;
+}
+
+:root[data-theme="dark"] .benchmark-dif-hover-line {
+  stroke: var(--ui-muted);
+}
+
+:root[data-theme="dark"] .benchmark-dif-scatter-point {
+  stroke: var(--ui-surface);
+}
+
 @media (max-width: 700px) {
   .benchmark-dif-interactive {
     padding: 0.8rem 0.55rem 0.75rem;

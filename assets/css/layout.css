@@ -2,6 +2,112 @@
   width: 100%;
 }
 
+.post-versions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.post-versions button {
+  padding: .45rem .8rem;
+  border: 1px solid var(--site-muted);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--site-text);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.post-versions button[aria-pressed="true"] {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+  color: var(--ui-on-accent);
+}
+
+.post-versions button:disabled {
+  color: var(--site-muted);
+  border-color: var(--site-border);
+  cursor: not-allowed;
+}
+
+.post-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1.25rem;
+  margin: -.375rem 0 1.25rem;
+  font-size: .875rem;
+  color: var(--site-muted);
+}
+
+.markdown-body.footnote-preview {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: min(25rem, calc(100% - 24px));
+  max-height: 45vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: .75rem 1rem;
+  border: 1px solid var(--site-border);
+  border-radius: 8px;
+  background: var(--ui-surface);
+  color: var(--site-text);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 16%);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.footnote-preview a {
+  color: var(--site-link);
+  text-decoration: underline;
+}
+
+.footnote-preview > :not(:last-child) {
+  margin-bottom: .5rem;
+}
+
+@media print {
+  .footnote-preview { display: none; }
+}
+
+.related-posts {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--site-border);
+}
+
+#related-posts-title {
+  margin-bottom: .625rem;
+  color: var(--site-muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.related-posts a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .75rem 2px;
+  border-bottom: 1px solid var(--site-border);
+  color: var(--site-link);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.related-posts svg { flex: none; }
+
+.related-posts a:hover,
+.related-posts a:focus-visible {
+  background: var(--ui-surface);
+  color: var(--site-text);
+  text-decoration: none;
+}
+
 .site-nav-inner,
 .site-content {
   box-sizing: border-box;

@@ -1,0 +1,209 @@
+:root {
+  color-scheme: light;
+  --site-bg: #c5d0d9;
+  --site-text: #20252a;
+  --site-link: #00598e;
+  --site-link-hover: #003653;
+  --site-header: #ced7de;
+  --site-border: #91a5b6;
+  --site-muted: #445562;
+  --site-soft: #d3dce3;
+  --site-soft-alt: #bac9d4;
+  --site-code: #b7c5d0;
+  --ui-surface: #d7e0e7;
+  --ui-surface-alt: #cbd7e0;
+  --ui-control: #e2e9ee;
+  --ui-active: #b6cad8;
+  --ui-text: #20252a;
+  --ui-muted: #445562;
+  --ui-border: #91a5b6;
+  --ui-accent: #00598e;
+  --ui-on-accent: #fff;
+  --ui-negative: #9a3d3d;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --site-bg: #283347;
+  --site-text: #cbd5df;
+  --site-link: #eebd84;
+  --site-link-hover: #ffe1ae;
+  --site-header: #2e3a4e;
+  --site-border: #5e7085;
+  --site-muted: #adbdce;
+  --site-soft: #334157;
+  --site-soft-alt: #303d52;
+  --site-code: #35465b;
+  --ui-surface: #334157;
+  --ui-surface-alt: #3b4a61;
+  --ui-control: #29374d;
+  --ui-active: #4d5d73;
+  --ui-text: #cbd5df;
+  --ui-muted: #adbdce;
+  --ui-border: #5e7085;
+  --ui-accent: #eebd84;
+  --ui-on-accent: #20252a;
+  --ui-negative: #e5a29c;
+}
+
+body {
+  background-color: var(--site-bg);
+  color: var(--site-text);
+}
+
+a { color: var(--site-link); }
+
+.site-nav {
+  padding: 16px 0;
+  margin-bottom: 32px;
+  background: var(--site-header);
+  border-bottom: 1px solid var(--site-border);
+}
+
+.site-nav-inner,
+.site-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.site-brand {
+  margin-right: auto;
+  color: var(--site-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav-links a {
+  color: var(--site-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav-links a:hover { text-decoration: underline; }
+
+.theme-toggle {
+  padding: 3px 8px;
+  color: var(--site-text);
+  background: transparent;
+  border: 1px solid var(--site-border);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.theme-toggle:hover { background: var(--site-soft); }
+
+.theme-toggle:focus-visible,
+.site-nav a:focus-visible,
+.site-content a:focus-visible {
+  outline: 2px solid var(--site-link);
+  outline-offset: 3px;
+}
+
+.site-content p a[href],
+.site-content blockquote a[href],
+.site-content sup[role="doc-noteref"] > a.footnote {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.site-content .footnotes a.reversefootnote {
+  text-decoration: none;
+}
+
+.home-index ul a[href] { text-decoration: none; }
+.home-index ul a[href]:hover { text-decoration: underline; }
+
+/* Keep hover feedback off touch-only screens and preserve keyboard focus rings. */
+@media (hover: hover) {
+  .markdown-body a[href]:hover {
+    color: var(--site-link-hover);
+  }
+
+  .site-nav-links a[href]:hover {
+    color: var(--site-link);
+  }
+
+  /* Emoji and linked figures don't inherit the link's text color. */
+  .markdown-body a[href]:hover img {
+    outline: 2px solid var(--site-link);
+    outline-offset: 2px;
+  }
+
+  .site-content .reversefootnote:hover {
+    background-color: var(--ui-active);
+  }
+
+  /* Tint the existing fill, including headings with post-specific backgrounds. */
+  .site-content summary:hover {
+    box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--site-link) 10%, transparent);
+  }
+
+  .markdown-body :is(summary, button, select, [role="button"], [role="tab"],
+    input:is([type="radio"], [type="checkbox"], [type="range"], [type="submit"])):not(:disabled, [aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  /* An outline also works on filled buttons and selected tabs without
+     changing their selected colors or moving adjacent controls. */
+  .markdown-body :is(button, select, textarea, input, [role="button"], [role="tab"]):hover:not(:disabled, [aria-disabled="true"], :focus-visible),
+  .anime-rankings-modes label:hover input:enabled:not(:focus-visible) + span,
+  .preference-upload-file:hover:not(:focus-within) .preference-upload-file-button {
+    outline: 1px solid var(--site-link);
+    outline-offset: 1px;
+  }
+
+  .site-content label:has(input:is([type="radio"], [type="checkbox"]):enabled):hover {
+    color: var(--site-link-hover);
+    cursor: pointer;
+  }
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body hr { border-color: var(--site-border); }
+
+.markdown-body h6,
+.markdown-body blockquote { color: var(--site-muted); }
+.markdown-body blockquote { border-left-color: var(--site-border); }
+.markdown-body hr { background: var(--site-border); }
+.markdown-body h1 .octicon-link,
+.markdown-body h2 .octicon-link,
+.markdown-body h3 .octicon-link { color: var(--site-link); }
+
+.site-content table:not([class]) th,
+.site-content table:not([class]) td {
+  color: var(--site-text);
+  border-color: var(--site-border);
+}
+.site-content table:not([class]) tr {
+  background: var(--site-bg);
+  border-color: var(--site-border);
+}
+.site-content table:not([class]) tr:nth-child(2n) { background: var(--site-soft); }
+
+.markdown-body code,
+.markdown-body tt { background: var(--site-code); }
+.markdown-body .highlight pre,
+.markdown-body pre { background: var(--site-soft); }
+:root[data-theme="dark"] .site-content .highlight pre span { color: var(--ui-text); }
+:root[data-theme="dark"] .site-content .highlight pre :is(.k, .kn, .nb) { color: #9ac7f2; }
+:root[data-theme="dark"] .site-content .highlight pre .nf { color: #f0c078; }
+:root[data-theme="dark"] .site-content .highlight pre .nn { color: #c6b3ee; }
+:root[data-theme="dark"] .site-content .highlight pre .s { color: #a5d6a7; }
+:root[data-theme="dark"] .site-content .highlight pre .c1 { color: #adbdce; }
+:root[data-theme="dark"] .site-content .highlight pre .mi { color: #f4aa8c; }
+.markdown-body kbd {
+  color: var(--site-text);
+  background: var(--site-soft);
+  border-color: var(--site-border);
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .site-nav-inner,
+  .site-nav-links { gap: 10px 16px; }
+}

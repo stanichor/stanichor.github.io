@@ -30,6 +30,7 @@
     const row = document.createElement('button');
     row.type = 'button';
     row.className = 'preference-factors-loading-row';
+    row.classList.add(loading.pattern < 0 ? 'is-negative' : 'is-positive');
     row.setAttribute('aria-label',
       `Explore ${loading.name}, standardized pattern loading ${signed(loading.pattern)}`);
 
@@ -43,7 +44,8 @@
     const width = Math.min(50, Math.abs(loading.pattern) / loadingLimit * 50);
     bar.style.setProperty('--bar-left', `${loading.pattern < 0 ? 50 - width : 50}%`);
     bar.style.setProperty('--bar-width', `${width}%`);
-    bar.style.setProperty('--bar-color', loading.pattern < 0 ? '#ae735b' : '#326785');
+    bar.style.setProperty('--bar-color',
+      loading.pattern < 0 ? 'var(--factor-negative)' : 'var(--factor-positive)');
     track.append(bar);
     const value = document.createElement('span');
     value.className = 'preference-factors-loading-value';
@@ -103,6 +105,7 @@
       function relatedButton(item) {
         const button = document.createElement('button');
         button.type = 'button';
+        button.className = 'preference-factors-related-button';
         button.setAttribute('aria-label', `Explore ${item.name}, factor correlation ${signed(item.r)}`);
         const name = document.createElement('span');
         name.textContent = item.name;

@@ -2,6 +2,7 @@
 layout: post
 title: "We Still Can't Measure Rationality"
 date: 2026-05-03
+last_modified_at: 2026-05-04
 permalink: /rationality/
 category: rationalism-ea
 related:

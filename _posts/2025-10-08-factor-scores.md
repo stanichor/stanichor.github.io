@@ -2,6 +2,7 @@
 layout: post
 title: "Use Factor Scores, Not Sum Scores"
 date: 2025-10-08
+last_modified_at: 2026-06-07
 permalink: /factor-scores/
 category: measurement
 related:

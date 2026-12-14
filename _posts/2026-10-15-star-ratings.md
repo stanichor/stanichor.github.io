@@ -4,9 +4,10 @@ title: "Gwern Was Wrong About Star Ratings"
 date: 2026-10-15
 permalink: /star-ratings/
 category: media-taste
+favorite: true
 related:
   - /predicting-movie-ratings/
-  - /simple-recsys/
+  - /movie-preferences/
   - /factor-scores/
 ---
 

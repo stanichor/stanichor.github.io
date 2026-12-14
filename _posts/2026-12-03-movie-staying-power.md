@@ -2,6 +2,7 @@
 layout: post
 title: "Are Movies Losing Their Staying Power?"
 date: 2026-12-03
+last_modified_at: 2026-12-08
 permalink: /movie-staying-power/
 category: media-taste
 related:

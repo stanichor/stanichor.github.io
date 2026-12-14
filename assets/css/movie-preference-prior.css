@@ -1,9 +1,24 @@
 .markdown-body .preference-prior {
+  --prior-grid: #adbeca;
+  --prior-axis: #78909f;
+  --prior-curve: #245f80;
+  --prior-range: #a7c5d7;
+  --prior-zero: #a76147;
+  --prior-label: #445562;
   margin: 2rem 0 2.5rem;
   padding: 1.35rem 0 1.15rem;
   border-top: 2px solid #273f4c;
   border-bottom: 1px solid #d9e2e6;
   color: #263944;
+}
+
+:root[data-theme="dark"] .markdown-body .preference-prior {
+  --prior-grid: #52647a;
+  --prior-axis: #8ea2b5;
+  --prior-curve: #92c3de;
+  --prior-range: #496985;
+  --prior-zero: #e5a27d;
+  --prior-label: #adbdce;
 }
 
 .preference-prior *, .preference-prior *::before, .preference-prior *::after {
@@ -105,6 +120,14 @@
   width: 100%;
   height: auto;
 }
+.preference-prior-chart-wrap .preference-prior-grid { stroke: var(--prior-grid); }
+.preference-prior-chart-wrap .preference-prior-axis { stroke: var(--prior-axis); }
+.preference-prior-chart-wrap :is(.preference-prior-tick-label, .preference-prior-axis-label) { fill: var(--prior-label); }
+.preference-prior-chart-wrap .preference-prior-curve { stroke: var(--prior-curve); }
+.preference-prior-chart-wrap .preference-prior-range { fill: var(--prior-range); }
+.preference-prior-chart-wrap .preference-prior-zero { stroke: var(--prior-zero); }
+.preference-prior-chart-wrap .preference-prior-mean { stroke: var(--prior-curve); }
+.preference-prior-chart-wrap .preference-prior-mean-point { fill: var(--prior-curve); }
 
 .preference-prior-legend {
   display: flex;
@@ -117,9 +140,15 @@
 
 .preference-prior-key { display: inline-flex; align-items: center; gap: .42rem; }
 .preference-prior-key::before { content: ""; display: block; width: 1rem; height: 3px; }
-.preference-prior-key-mean::before { background: #326785; }
-.preference-prior-key-zero::before { border-top: 2px dashed #ad745e; }
-.preference-prior-key-range::before { height: .65rem; background: #dceaf0; }
+.preference-prior-key-mean::before { background: var(--prior-curve); }
+.preference-prior-key-zero::before { border-top: 2px dashed var(--prior-zero); }
+.preference-prior-key-range::before { height: .65rem; background: var(--prior-range); }
+
+.markdown-body .preference-prior-axis-note {
+  margin: -.45rem 0 .85rem 3.3rem;
+  color: var(--ui-muted);
+  font-size: .72rem;
+}
 
 .preference-prior-stats {
   display: grid;
@@ -235,5 +264,6 @@
   .preference-prior-chart-wrap { overflow-x: auto; }
   .preference-prior-chart-wrap svg { min-width: 600px; }
   .preference-prior-legend { margin-left: 1.5rem; }
+  .markdown-body .preference-prior-axis-note { margin-left: 1.5rem; }
 }
 

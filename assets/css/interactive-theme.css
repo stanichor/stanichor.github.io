@@ -1,0 +1,799 @@
+/* Neutral controls share the page palette. Data series and heat-map colors keep
+   their own scales so a color still means the same thing in either mode. */
+:root .site-content :is(
+  .anime-consensus-chart, .anime-consensus-examples, .anime-rankings,
+  .benchmark-dif-interactive, .bf-calculator, .fsiq-calculator,
+  .kink-age-explorer, .media-taste, .movie-decay-demo, .movie-dimensions,
+  .movie-explorer, .movie-math, .ns-interactive, .preference-factors,
+  .preference-prior, .preference-upload, .sr-app, .tailcalled-correlations,
+  .tailcalled-factor, .tailcalled-higher-order, .values-im-explorer
+) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  color-scheme: inherit;
+  box-shadow: none;
+}
+
+:root .site-content :is(
+  .anime-consensus-examples, .anime-rankings, .benchmark-dif-interactive,
+  .bf-calculator, .fsiq-calculator, .kink-age-explorer, .media-taste,
+  .movie-decay-demo, .movie-dimensions, .movie-explorer, .movie-math,
+  .ns-interactive, .preference-factors, .preference-prior, .preference-upload,
+  .sr-app, .tailcalled-correlations, .tailcalled-factor,
+  .tailcalled-higher-order, .values-im-explorer
+) :is(h2, h3, h4, h5, legend, label, summary) {
+  color: var(--ui-text);
+}
+
+:root .site-content :is(
+  .anime-rankings, .benchmark-dif-interactive, .bf-calculator,
+  .fsiq-calculator, .kink-age-explorer, .media-taste, .movie-decay-demo,
+  .movie-dimensions, .movie-explorer, .movie-math, .ns-interactive,
+  .preference-factors, .preference-prior, .preference-upload, .sr-app,
+  .tailcalled-correlations, .tailcalled-factor, .values-im-explorer
+) :is(input, select, textarea) {
+  border-color: var(--ui-border);
+  background: var(--ui-control);
+  color: var(--ui-text);
+}
+
+:root .site-content :is(
+  .anime-rankings, .benchmark-dif-interactive, .bf-calculator,
+  .fsiq-calculator, .kink-age-explorer, .media-taste, .movie-decay-demo,
+  .movie-dimensions, .movie-explorer, .movie-math, .ns-interactive,
+  .preference-factors, .preference-prior, .preference-upload, .sr-app,
+  .tailcalled-correlations, .tailcalled-factor, .values-im-explorer
+) button {
+  border-color: var(--ui-border);
+  background: var(--ui-control);
+  color: var(--ui-text);
+}
+
+:root .site-content :is(
+  .anime-rankings, .benchmark-dif-interactive, .bf-calculator,
+  .fsiq-calculator, .kink-age-explorer, .media-taste, .movie-decay-demo,
+  .movie-dimensions, .movie-explorer, .movie-math, .ns-interactive,
+  .preference-factors, .preference-prior, .preference-upload, .sr-app,
+  .tailcalled-correlations, .tailcalled-factor, .values-im-explorer
+) button:hover:not(:disabled) {
+  background: var(--ui-surface-alt);
+}
+
+:root .site-content :is(
+  .anime-rankings, .benchmark-dif-interactive, .bf-calculator,
+  .fsiq-calculator, .kink-age-explorer, .media-taste, .movie-decay-demo,
+  .movie-dimensions, .movie-explorer, .movie-math, .ns-interactive,
+  .preference-factors, .preference-prior, .preference-upload, .sr-app,
+  .tailcalled-correlations, .tailcalled-factor, .values-im-explorer
+) :is(button[aria-selected="true"], button[aria-pressed="true"], button.is-selected, button.is-current) {
+  border-color: var(--ui-border);
+  background: var(--ui-active);
+  color: var(--ui-text);
+}
+
+:root .site-content :is(
+  .anime-rankings, .benchmark-dif-interactive, .bf-calculator,
+  .fsiq-calculator, .kink-age-explorer, .media-taste, .movie-decay-demo,
+  .movie-dimensions, .movie-explorer, .movie-math, .ns-interactive,
+  .preference-factors, .preference-prior, .preference-upload, .sr-app,
+  .tailcalled-correlations, .tailcalled-factor, .values-im-explorer
+) a { color: var(--ui-accent); }
+
+:root .site-content :is(
+  .anime-rankings, .benchmark-dif-interactive, .bf-calculator,
+  .fsiq-calculator, .kink-age-explorer, .media-taste, .movie-decay-demo,
+  .movie-dimensions, .movie-explorer, .movie-math, .ns-interactive,
+  .preference-factors, .preference-prior, .preference-upload, .sr-app,
+  .tailcalled-correlations, .tailcalled-factor, .values-im-explorer
+) :focus-visible { outline-color: var(--ui-muted); }
+
+/* Components with their own color variables. */
+:root .site-content .benchmark-dif-interactive {
+  --bdi-ink: var(--ui-text);
+  --bdi-muted: var(--ui-muted);
+  --bdi-line: var(--ui-border);
+  --bdi-soft: var(--ui-surface-alt);
+  --bdi-focus: var(--ui-accent);
+}
+:root .site-content .bf-calculator {
+  --bf-ink: var(--ui-text);
+  --bf-muted: var(--ui-muted);
+  --bf-line: var(--ui-border);
+  --bf-soft: var(--ui-surface-alt);
+  --bf-blue: var(--ui-accent);
+  --bf-blue-dark: var(--ui-accent);
+}
+:root .site-content .kink-age-explorer {
+  --kae-ink: var(--ui-text);
+  --kae-muted: var(--ui-muted);
+  --kae-line: var(--ui-border);
+  --kae-soft: var(--ui-surface-alt);
+  --kae-focus: var(--ui-accent);
+}
+:root .site-content .ns-interactive {
+  --ns-ink: var(--ui-text);
+  --ns-muted: var(--ui-muted);
+  --ns-line: var(--ui-border);
+  --ns-soft: var(--ui-surface-alt);
+  --ns-blue: var(--ui-accent);
+  --ns-blue-dark: var(--ui-accent);
+}
+:root .site-content .sr-app {
+  --sr-ink: var(--ui-text);
+  --sr-muted: var(--ui-muted);
+  --sr-border: var(--ui-border);
+  --sr-paper: var(--ui-surface);
+  --sr-accent: var(--ui-accent);
+}
+
+/* Panels, tabs, and table rows that otherwise retain their former whites. */
+:root .site-content :is(
+  .anime-rankings-head, .anime-rankings-breakdown, .anime-rankings-list li:nth-child(even),
+  .bf-card, .bf-result, .bf-form, .benchmark-dif-control select,
+  .kink-age-card, .kink-age-table, .model-step, .movie-explorer-controls,
+  .ns-card, .ns-panel, .preference-upload-search, .sr-card, .sr-controls,
+  .sr-highlights, .sr-methodology, .tailcalled-item-details,
+  .tailcalled-correlation-readout, .values-im-panel
+) {
+  border-color: var(--ui-border);
+  background: var(--ui-surface-alt);
+  color: var(--ui-text);
+  box-shadow: none;
+}
+
+:root .site-content :is(
+  .anime-rankings-modes input:checked + span, .anime-rankings-list li:hover,
+  .bf-tab[aria-selected="true"], .kink-age-tab[aria-selected="true"],
+  .preference-upload-result-tabs button[aria-selected="true"],
+  .sr-rank-button:is(:hover, :focus-visible, .is-selected),
+  .sr-affinity-row:is(:hover, :focus-visible),
+  .values-im-tabs button[aria-selected="true"]
+) { background: var(--ui-active); color: var(--ui-text); border-color: var(--ui-border); }
+
+:root .site-content :is(
+  .anime-rankings-modes span, .anime-rankings-controls input,
+  .anime-rankings-pages button, .bf-input, .bf-select,
+  .kink-age-controls select, .ns-control select, .ns-control input,
+  .preference-upload-search button, .preference-upload-close-review,
+  .preference-prior-controls select, .preference-factors-controls select,
+  .movie-dimensions-controls select, .sr-control-grid select,
+  .sr-control-grid input, .values-im-tabs button
+) { background: var(--ui-control); color: var(--ui-text); border-color: var(--ui-border); }
+
+:root .site-content :is(
+  .anime-rankings-list li, .bf-result, .kink-age-table tr,
+  .preference-upload table tr, .preference-upload table td,
+  .tailcalled-correlation-table tr, .tailcalled-correlation-table td,
+  .values-im-table tr
+) { background: var(--ui-surface); color: var(--ui-text); border-color: var(--ui-border); }
+
+:root .site-content :is(
+  .anime-rankings-head, .preference-upload table th,
+  .tailcalled-correlation-table th, .values-im-table thead th
+) { background: var(--ui-surface-alt); color: var(--ui-muted); border-color: var(--ui-border); }
+
+/* Text labels in the old slate palette. */
+:root .site-content :is(
+  .anime-rankings, .benchmark-dif-interactive, .bf-calculator,
+  .kink-age-explorer, .movie-dimensions, .ns-interactive,
+  .preference-factors, .preference-prior, .preference-upload,
+  .sr-app, .tailcalled-correlations, .values-im-explorer
+) :is(
+  [class*="-note"], [class*="-subtitle"], [class*="-status"],
+  [class*="-counter"], [class*="-legend"], [class*="-label"],
+  [class*="-scale"], [class*="-rank"], [class*="-type"]
+) { color: var(--ui-muted); }
+
+:root .site-content :is(
+  .movie-dimensions, .preference-factors, .preference-prior,
+  .preference-upload, .anime-rankings, .sr-app
+) :is(h3, h4, h5, strong, dt, th) { color: var(--ui-text); }
+
+:root .site-content :is(
+  .movie-dimensions, .preference-factors, .preference-prior,
+  .preference-upload, .anime-rankings, .sr-app
+) :is(button, a):not(.theme-toggle) { color: var(--ui-accent); }
+
+:root .site-content :is(.movie-dimensions, .preference-factors, .preference-prior, .preference-upload) :is(button:hover, button:focus-visible) {
+  background: var(--ui-active);
+  color: var(--ui-text);
+}
+
+:root .site-content :is(.movie-dimensions, .preference-factors, .preference-prior, .preference-upload) :is(.movie-dimensions-track, .preference-factors-track, .preference-upload-factor-track) {
+  background: var(--ui-control);
+}
+
+:root .site-content :is(.movie-dimensions, .preference-factors, .preference-prior, .preference-upload) :is(h3, h4) {
+  border-color: var(--ui-border);
+}
+
+/* Preference-loading rows are text controls; the bars carry the signed color. */
+:root .site-content .preference-factors {
+  --factor-positive: #245f80;
+  --factor-negative: #a85e48;
+  --factor-track: #c4d1da;
+}
+:root[data-theme="dark"] .site-content .preference-factors {
+  --factor-positive: #92c3de;
+  --factor-negative: #e7a588;
+  --factor-track: #40526a;
+}
+:root .site-content .preference-factors .preference-factors-loading-track {
+  background: var(--factor-track);
+}
+:root .site-content .preference-factors .preference-factors-loading-track::before {
+  background: var(--ui-border);
+}
+:root .site-content .preference-factors button.preference-factors-loading-row,
+:root .site-content .preference-factors button.preference-factors-related-button {
+  border: 0;
+  border-bottom: 1px solid var(--ui-border);
+  background: transparent;
+  color: var(--ui-text);
+}
+:root .site-content .preference-factors button.preference-factors-loading-row:hover:not(:disabled),
+:root .site-content .preference-factors button.preference-factors-related-button:hover:not(:disabled) {
+  background: var(--ui-active);
+  color: var(--ui-text);
+}
+:root .site-content .preference-factors .preference-factors-loading-row.is-positive .preference-factors-loading-value {
+  color: var(--factor-positive);
+}
+:root .site-content .preference-factors .preference-factors-loading-row.is-negative .preference-factors-loading-value {
+  color: var(--factor-negative);
+}
+:root .site-content .preference-factors .preference-factors-related-r {
+  color: var(--ui-muted);
+}
+
+/* Primary actions use the image's moon color in dark mode. */
+:root .site-content :is(
+  .bf-calculator .bf-submit, .fsiq-calculator button[type="submit"],
+  .ns-interactive button[type="submit"], .preference-upload [data-role="match"]
+) { background: var(--ui-accent); color: var(--ui-on-accent); border-color: var(--ui-accent); }
+
+:root .site-content :is(
+  .bf-calculator .bf-submit, .fsiq-calculator button[type="submit"],
+  .ns-interactive button[type="submit"], .preference-upload [data-role="match"]
+):hover { background: var(--ui-accent); color: var(--ui-on-accent); }
+
+/* The FSIQ score choices are categorical colors and remain unchanged. */
+:root .site-content .fsiq-calculator :is(.fsiq-form, .fsiq-result) {
+  background: var(--ui-surface-alt);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root .site-content .fsiq-calculator .fsiq-field,
+:root .site-content .fsiq-calculator .fsiq-field span { color: #111; }
+:root .site-content .fsiq-calculator .fsiq-field input { background: rgba(255, 255, 255, .85); color: #111; }
+:root .site-content .fsiq-calculator :is(.fsiq-result-note, .fsiq-range-note) { color: var(--ui-muted); }
+
+/* Calculator tables and secondary controls. */
+:root .site-content .bf-calculator :is(table, tr, th, td) {
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root .site-content .bf-calculator :is(.bf-notice, .bf-warning, .bf-help) {
+  background: var(--ui-surface-alt);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root .site-content .bf-calculator :is(.bf-error, .bf-status.is-error) { color: var(--ui-negative); }
+
+/* The neighborhood and kink explorers have nested cards and floating menus. */
+:root .site-content .ns-interactive :is(
+  .ns-stage-card, .ns-control-card, .ns-results, .ns-method,
+  .ns-tooltip, .ns-picker-menu, .ns-board-controls, .ns-detail,
+  .ns-group-card, .ns-history, .ns-notice
+),
+:root .site-content .kink-age-explorer :is(
+  .kink-age-chart-card, .kink-age-picker-menu, .kink-age-picker-button,
+  .kink-age-legend button, .kink-age-contrast-card,
+  .kink-age-item-card, .kink-age-table, .kink-age-tooltip
+) {
+  background: var(--ui-surface-alt);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+  box-shadow: none;
+}
+:root .site-content .ns-interactive :is(.ns-board-wrap, .ns-control-options, .ns-panel-heading),
+:root .site-content .kink-age-explorer :is(.kink-age-picker-option[aria-selected="true"], .kink-age-contrast-row) {
+  background: var(--ui-control);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root .site-content :is(.ns-interactive, .kink-age-explorer) :is(h2, h3, h4, legend, label, p, span) { color: inherit; }
+:root .site-content :is(.ns-interactive, .kink-age-explorer) :is(.ns-intro, .kink-age-intro, [class*="-note"], [class*="-caption"]) { color: var(--ui-muted); }
+:root .site-content .ns-interactive :is(.ns-tooltip, .ns-notice),
+:root .site-content .kink-age-explorer .kink-age-tooltip { color: var(--ui-text); }
+
+/* State rankings keeps the meaning of its red/green and blue gradients. */
+:root .site-content .sr-app :is(
+  .sr-status, .sr-notice, .sr-filter-note, .sr-highlights,
+  .sr-methodology, .sr-detail-heading > strong
+) { background: var(--ui-surface-alt); border-color: var(--ui-border); color: var(--ui-text); }
+:root .site-content .sr-app :is(.sr-controls, .sr-card, .sr-methodology) :is(span, label, h2, h3, p) { color: var(--ui-text); }
+:root .site-content .sr-app :is(.sr-pair-value, .sr-rank-number, .sr-detail-metrics small) { color: var(--ui-muted); }
+:root .site-content .sr-app :is(.sr-pair-adjusted, .sr-rank-score, .sr-eyebrow) { color: var(--ui-accent); }
+:root .site-content .sr-app :is(.sr-score-summary, .sr-detail-card, .sr-methodology summary) {
+  background: var(--ui-surface-alt);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root .site-content .sr-app .sr-status[data-kind="error"] { color: var(--ui-negative); }
+
+/* The movie tools use neutral slate for numbers and notes, and blue/orange for
+   directional effects. Keep the direction but use readable theme colors. */
+:root .site-content :is(.movie-dimensions, .preference-factors, .preference-prior, .preference-upload) :is(
+  [class*="-head"] p, [class*="-note"], [class*="-units"], [class*="-subtitle"],
+  [class*="-counter"], [class*="-status"], [class*="-scale"],
+  .movie-dimensions-tag-r, .preference-upload-file-name
+) { color: var(--ui-muted); }
+:root .site-content .movie-dimensions .movie-dimensions-movie-score,
+:root .site-content .preference-factors .preference-factors-movie-effect { color: var(--ui-accent); }
+:root .site-content .movie-dimensions .movie-dimensions-low .movie-dimensions-movie-score,
+:root .site-content .preference-factors .preference-factors-movie-columns > div:last-child .preference-factors-movie-effect { color: var(--ui-negative); }
+:root .site-content :is(.movie-dimensions, .preference-factors, .preference-prior, .preference-upload) :is(
+  [class*="-section-title"], [class*="-small-title"], [class*="-movie-title"],
+  [class*="-tag-name"]
+) { color: var(--ui-text); }
+:root .site-content .preference-upload :is(.preference-upload-file-button, .preference-upload [data-role="match"]) {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+  color: var(--ui-on-accent);
+}
+:root .site-content .preference-upload :is(.preference-upload-search, .preference-upload-table-wrap) { background: var(--ui-surface-alt); border-color: var(--ui-border); }
+:root .site-content .preference-upload :is(.preference-upload-table-wrap td, .preference-upload-table-wrap th) { color: var(--ui-text); border-color: var(--ui-border); }
+
+/* Uploaded movie ratings and match review */
+:root .site-content .preference-upload :is(
+  .preference-upload-columns, .preference-upload-review, .preference-upload-results,
+  .preference-upload-result-tabs, .preference-upload-factor-row, .preference-upload-suggestions,
+  .preference-upload-dimension-table th, .preference-upload-dimension-table td
+) { border-color: var(--ui-border); }
+:root .site-content .preference-upload :is(
+  .preference-upload-results > p, .preference-upload-columns p, .preference-upload-review > p,
+  .preference-upload-suggestions > p, .preference-upload-dimension-sort-mode, td small
+) { color: var(--ui-muted); }
+:root:not([data-theme="dark"]) .site-content .preference-upload .preference-upload-factor-track {
+  background: var(--site-bg);
+}
+:root:not([data-theme="dark"]) .site-content .preference-upload .preference-upload-factor-track::before {
+  background: var(--ui-border);
+}
+:root:not([data-theme="dark"]) .site-content .preference-upload .preference-upload-factor-point {
+  box-shadow: 0 0 0 2px var(--site-bg);
+}
+:root[data-theme="dark"] .site-content .preference-upload .preference-upload-factor-row {
+  color: var(--ui-text);
+}
+:root[data-theme="dark"] .site-content .preference-upload .preference-upload-factor-value {
+  color: #9bd4fa;
+}
+:root[data-theme="dark"] .site-content .preference-upload .preference-upload-factor-point {
+  background: #9bd4fa;
+  box-shadow: 0 0 0 2px var(--ui-control);
+}
+:root .site-content .preference-upload .preference-upload-result-tabs {
+  gap: .3rem;
+}
+:root .site-content .preference-upload .preference-upload-result-tabs button {
+  padding-inline: .75rem;
+  border-radius: .35rem .35rem 0 0;
+  border-bottom-color: transparent;
+  background: transparent;
+  color: var(--ui-muted);
+}
+:root .site-content .preference-upload .preference-upload-result-tabs button:is(:hover, :focus-visible, [aria-selected="true"]) {
+  background: var(--ui-active);
+  color: var(--ui-text);
+}
+:root .site-content .preference-upload .preference-upload-result-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--ui-accent);
+}
+:root[data-theme="dark"] .site-content .preference-upload .preference-upload-result-tabs button[aria-selected="true"] {
+  border-bottom-color: #9bd4fa;
+}
+:root .site-content .preference-upload :is(.preference-upload-review-toggle, .preference-upload-more) {
+  background: transparent;
+}
+:root .site-content .preference-upload .preference-upload-table-wrap td {
+  background: var(--ui-surface);
+}
+:root .site-content .preference-upload .preference-upload-table-wrap th {
+  background: var(--ui-surface-alt);
+}
+
+/* Chart labels, grids, and explanatory text sit directly on dark surfaces. */
+:root .site-content :is(.movie-decay-demo, .movie-explorer, .movie-math) :is(
+  .movie-demo-note, .movie-explorer-note, .movie-explorer-status,
+  .movie-explorer-styles, .movie-explorer-date
+) { color: var(--ui-muted); }
+:root .site-content :is(.movie-decay-demo, .movie-explorer) :is(
+  .movie-demo-label, .movie-demo-axis, .movie-explorer-tick-label,
+  .movie-explorer-axis-label
+) { fill: var(--ui-muted); }
+:root .site-content :is(.movie-decay-demo, .movie-explorer) :is(
+  .movie-demo-grid line, .movie-explorer-grid line, .movie-demo-tick,
+  .movie-explorer-tick
+) { stroke: var(--ui-border); }
+:root .site-content .movie-explorer :is(.movie-explorer-tooltip, .movie-explorer-parameter-card) {
+  background: var(--ui-surface-alt);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root .site-content .movie-explorer .movie-explorer-parameter-table :is(tr, th, td),
+:root .site-content .movie-math :is(table tr, table th, table td) {
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root .site-content .movie-math {
+  padding: 0;
+  border-radius: 12px;
+}
+:root .site-content .movie-math > summary {
+  background: transparent;
+  color: var(--ui-text);
+}
+:root .site-content .movie-math > summary:hover { background: var(--ui-active); }
+:root .site-content .movie-math[open] > summary { border-color: var(--ui-border); }
+/* Give post disclosures a visible border on the light slate background. */
+:root:not([data-theme="dark"]) .site-content :is(
+  .factor-result, .task-description, .task-parallel-analysis, .loading-audit,
+  .rating-systems, .rating-system-entry, .pf-review, .tailcalled-implication-methods,
+  .tailcalled-appraisal-methods
+) { border-color: var(--ui-border); }
+:root:not([data-theme="dark"]) .site-content .measurement-model :is(
+  .model-factor-grid, .model-factor, .model-method-list,
+  .model-correlations, .model-correlations > div
+) { border-color: var(--ui-border); }
+:root .site-content .tailcalled-factor { padding: 0; }
+:root .site-content .tailcalled-factor[open] > summary { border-color: var(--ui-border); }
+:root[data-theme="dark"] .site-content .tailcalled-factor > summary:hover { background: var(--ui-active); }
+:root[data-theme="dark"] .site-content .tailcalled-factor :is(.tailcalled-controls, .tailcalled-item-details) {
+  background: var(--ui-surface-alt);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root[data-theme="dark"] .site-content .tailcalled-factor .tailcalled-controls button {
+  background: var(--ui-control);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root[data-theme="dark"] .site-content .tailcalled-factor :is(.tailcalled-help, .tailcalled-note, .tailcalled-status, .tailcalled-histogram-label, .tailcalled-ticks, .tailcalled-axis-label, .tailcalled-loading) { color: var(--ui-muted); }
+:root[data-theme="dark"] .site-content .tailcalled-factor :is(.tailcalled-histogram-label strong, .tailcalled-question) { color: var(--ui-text); }
+:root[data-theme="dark"] .site-content .tailcalled-factor .tailcalled-item { border-color: var(--ui-border); }
+:root[data-theme="dark"] .site-content .sr-methodology > summary {
+  background: var(--ui-surface-alt);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+:root[data-theme="dark"] .site-content .sr-methodology > summary:hover { background: var(--ui-active); }
+:root[data-theme="dark"] .site-content .sr-methodology > summary h2 { color: var(--ui-text); }
+:root[data-theme="dark"] .site-content .sr-methodology > summary::after {
+  background: var(--ui-active);
+  color: var(--ui-text);
+}
+
+/* Post-specific interactive tables. */
+:root .site-content .tailcalled-correlations :is(
+  .tailcalled-correlation-readout, .tailcalled-correlation-table th,
+  .tailcalled-correlation-table td
+) { background: var(--ui-surface-alt); color: var(--ui-text); border-color: var(--ui-border); }
+:root .site-content .tailcalled-correlations :is(
+  .tailcalled-correlation-help, .tailcalled-correlation-estimate,
+  .tailcalled-correlation-interval, .tailcalled-correlation-key
+) { color: var(--ui-muted); }
+:root .site-content .values-im-explorer {
+  --values-im-border: var(--ui-border);
+  --values-im-accent: var(--ui-accent);
+  --values-im-muted: var(--ui-muted);
+}
+:root .site-content .values-im-explorer :is(.values-im-tabs button, .values-im-panel, .values-im-residuals summary) {
+  background: var(--ui-surface-alt);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+:root .site-content .values-im-explorer .values-im-table :is(tr, th, td) {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+:root .site-content .values-im-explorer .values-im-table .values-im-coefficient {
+  background: color-mix(in srgb, #20b72a var(--loading-weight), var(--ui-surface));
+}
+:root .site-content .values-im-explorer .values-im-table .values-im-negative {
+  background: color-mix(in srgb, #e32b3c var(--loading-weight), var(--ui-surface));
+}
+:root[data-theme="dark"] .site-content .values-im-explorer .values-im-table .values-im-coefficient:not(.values-im-negative) {
+  background: color-mix(in srgb, #136b2d var(--loading-weight), var(--ui-surface));
+}
+:root .site-content .values-im-explorer .values-im-instrument { color: var(--ui-muted); }
+:root .site-content .values-im-tooltip { background: var(--ui-control); color: var(--ui-text); border-color: var(--ui-border); }
+
+/* SVG labels, not the plotted series, follow the page theme. */
+:root .site-content .media-taste :is(figcaption, .media-taste-status) { color: var(--ui-muted); }
+:root .site-content .media-taste-svg text { fill: var(--ui-muted); }
+:root .site-content .media-taste-svg :is(.media-taste-axis-title, .media-taste-direct-text) { fill: var(--ui-text); }
+:root .site-content .media-taste-svg .media-taste-annotation text { fill: var(--ui-muted); }
+:root .site-content .media-taste :is(.media-taste-grid, .media-taste-axis) { stroke: var(--ui-border); }
+:root .site-content .media-taste :is(.media-taste-download, .media-taste-tooltip) { background: var(--ui-control); color: var(--ui-text); border-color: var(--ui-border); }
+:root .site-content .anime-consensus-examples :is(h3, p, span) { color: var(--ui-text); }
+:root .site-content .anime-consensus-examples section { background: var(--ui-surface-alt); border-color: var(--ui-border); }
+
+:root[data-theme="dark"] .site-content .media-taste-bar { fill: #86a9bf; }
+:root[data-theme="dark"] .site-content .media-taste-bar.is-recent { fill: #a4c6d8; }
+:root[data-theme="dark"] .site-content .media-taste-bar.is-selected { fill: var(--ui-accent); }
+:root[data-theme="dark"] .site-content .media-taste-direct-label:is(:hover, .is-selected, :focus-visible) rect { fill: var(--ui-active); }
+:root[data-theme="dark"] .site-content .media-taste-direct-label.is-muted:is(:hover, :focus-visible) { opacity: 1; }
+:root[data-theme="dark"] .site-content .media-taste-direct-label:focus-visible rect { stroke: var(--ui-muted); }
+:root[data-theme="dark"] .site-content .media-taste [data-age-group="1"] { stroke: #62b9ed; }
+:root[data-theme="dark"] .site-content .media-taste [data-age-group="18"] { stroke: #4fc7a8; }
+:root[data-theme="dark"] .site-content .media-taste [data-age-group="25"] { stroke: #edc56c; }
+:root[data-theme="dark"] .site-content .media-taste [data-age-group="35"] { stroke: #f5a46a; }
+:root[data-theme="dark"] .site-content .media-taste [data-age-group="45"] { stroke: #ef87b0; }
+:root[data-theme="dark"] .site-content .media-taste [data-age-group="50"] { stroke: #b69de8; }
+:root[data-theme="dark"] .site-content .media-taste [data-age-group="56"] { stroke: #c7d1db; }
+
+#npas-quiz fieldset {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+
+:root:not([data-theme="dark"]) .site-content :is(#npas-quiz fieldset, .tailcalled-implication-direction) {
+  border-color: color-mix(in srgb, var(--ui-border), var(--ui-muted) 50%);
+}
+
+/* Native forms in the two compact quizzes. */
+:root .site-content :is(#quiz1-form, #npas-quiz-form) :is(input, select, button) {
+  accent-color: var(--ui-accent);
+  color: var(--ui-text);
+}
+
+/* Remaining selected controls and small labels. */
+:root .site-content .bf-calculator .bf-unit-toggle input:checked + span {
+  background: var(--ui-active);
+  color: var(--ui-text);
+  box-shadow: none;
+}
+:root .site-content .ns-interactive .ns-segmented span,
+:root .site-content .ns-interactive .ns-segmented input:checked + span {
+  background: var(--ui-control);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root .site-content .ns-interactive .ns-segmented input:checked + span {
+  background: var(--ui-active);
+  border-color: var(--ui-border);
+}
+:root .site-content .ns-interactive .ns-help-glyph { color: var(--ui-text); }
+:root .site-content .anime-rankings .anime-rankings-pages span { color: var(--ui-muted); }
+:root .site-content #npas-quiz > p { color: var(--ui-muted); }
+
+/* Keep the blue/orange distinction in the vocabulary table. */
+:root .site-content .vocabulary-gap-table :is(tr, th, td) {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+:root .site-content .vocabulary-gap-table .vocabulary-gap-men {
+  border-top-color: #3b76af;
+  background: color-mix(in srgb, #3b76af 15%, var(--ui-surface));
+}
+:root .site-content .vocabulary-gap-table .vocabulary-gap-women {
+  border-top-color: #d4773f;
+  background: color-mix(in srgb, #d4773f 15%, var(--ui-surface));
+}
+:root .site-content .vocabulary-gap-table p { color: var(--ui-muted); }
+
+/* Post-embedded charts have their own controls and SVG labels. */
+:root .site-content :is(.rating-information, .task-information-interactive) {
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root .site-content .rating-information :is(.rating-information-help, .rating-information-label) {
+  color: var(--ui-text);
+}
+:root .site-content .rating-information .rating-information-label[aria-pressed="true"] {
+  color: var(--ui-accent);
+}
+:root .site-content .rating-information :is(.rating-information-axis, .rating-information-axis-title) {
+  fill: var(--ui-muted);
+}
+:root .site-content .rating-information .rating-information-grid { stroke: var(--ui-border); }
+:root .site-content .task-information-interactive :is(.task-information-controls, .task-information-detail) {
+  background: var(--ui-surface-alt);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+:root .site-content .task-information-interactive .task-information-task-button {
+  background: var(--ui-control);
+  color: var(--ui-text);
+}
+:root .site-content .task-information-interactive .task-information-task-button[aria-pressed="true"] {
+  background: var(--ui-active);
+  color: var(--ui-text);
+}
+:root .site-content .task-information-interactive :is(.task-information-axis-label, .task-information-axis-title, .task-information-strip-label) {
+  fill: var(--ui-muted);
+}
+:root .site-content .task-information-interactive :is(.task-information-grid, .task-information-grid-zero, .task-information-strip-baseline) {
+  stroke: var(--ui-border);
+}
+:root .site-content .task-information-interactive .task-information-detail strong { color: var(--ui-accent); }
+:root .site-content .task-information-interactive .task-information-model-id { color: var(--ui-muted); }
+
+/* Tailcalled tables use red/green heatmaps inside themed framing. */
+:root .site-content .tailcalled-implications :is(
+  .tailcalled-implication-controls, .tailcalled-implication-readout,
+  .tailcalled-implication-strengths > div, .tailcalled-implication-strengths .is-current
+),
+:root .site-content :is(.tailcalled-appraisal-readout, .tailcalled-appraisal-matrix .tailcalled-appraisal-section th) {
+  background: var(--ui-surface-alt);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+:root .site-content :is(.tailcalled-implication-table, .tailcalled-appraisal-matrix) :is(tr, th, td) {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+:root .site-content :is(.tailcalled-implication-table, .tailcalled-appraisal-matrix) tr.is-selected,
+:root .site-content :is(.tailcalled-implication-table, .tailcalled-appraisal-matrix) th.is-selected {
+  background: var(--ui-active);
+  color: var(--ui-text);
+}
+:root .site-content :is(.tailcalled-implications, .tailcalled-appraisal-readout, .tailcalled-appraisal-matrix) :is(
+  label, legend, strong, .tailcalled-implication-selected, .tailcalled-appraisal-heading,
+  .tailcalled-appraisal-description, .tailcalled-implication-pair
+) { color: var(--ui-text); }
+:root .site-content :is(.tailcalled-implications, .tailcalled-appraisal-readout, .tailcalled-appraisal-matrix) :is(
+  .tailcalled-implication-help, .tailcalled-implication-ci, .tailcalled-appraisal-help,
+  .tailcalled-appraisal-selected-value, .tailcalled-appraisal-key
+) { color: var(--ui-muted); }
+:root .site-content .tailcalled-implications select {
+  background: var(--ui-control);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+:root .site-content :is(.tailcalled-implication-tick, .tailcalled-implication-axis) { fill: var(--ui-muted); }
+:root .site-content :is(.tailcalled-implication-grid, .tailcalled-implication-zero) { stroke: var(--ui-border); }
+:root .site-content .tailcalled-appraisal-gradient span:nth-child(2),
+:root .site-content .tailcalled-correlation-gradient span:nth-child(2) { color: #20252a; }
+
+/* Neutral chart copy and selectors outside the large interactive panels. */
+:root .site-content .programming-gender-controls select {
+  background: var(--ui-control);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+
+:root .site-content .movie-explorer :is(.movie-explorer-film-label, .movie-explorer-parameter-card h4, .movie-explorer-tooltip-movie strong) {
+  color: var(--film-color);
+}
+:root[data-theme="dark"] .site-content .movie-explorer {
+  --movie-series-0: #81c5ef;
+  --movie-series-1: #f4a27b;
+}
+:root[data-theme="dark"] .site-content .movie-explorer [data-series="observed"] { opacity: .55; }
+:root[data-theme="dark"] .site-content .movie-explorer [data-series="interval"] { opacity: .2; }
+
+:root .site-content .kink-age-explorer :is(.kink-age-axis-text, .kink-age-axis-label) {
+  fill: var(--ui-muted);
+}
+:root .site-content .kink-age-explorer .kink-age-axis-label { fill: var(--ui-text); }
+:root .site-content .kink-age-explorer :is(.kink-age-grid-minor, .kink-age-grid-major) {
+  stroke: var(--ui-border);
+}
+:root .site-content .kink-age-explorer .kink-age-axis { stroke: var(--ui-muted); }
+
+:root .site-content .correlation-tab-labels {
+  border-color: var(--ui-border);
+}
+:root .site-content .correlation-tab-labels label,
+:root .site-content .correlation-panel figcaption { color: var(--ui-muted); }
+:root .site-content .correlation-tab-labels label:hover { background: var(--ui-surface-alt); }
+:root .site-content #correlation-latent:checked ~ .correlation-tab-labels label[for="correlation-latent"],
+:root .site-content #correlation-raw:checked ~ .correlation-tab-labels label[for="correlation-raw"] {
+  background: var(--ui-active);
+  color: var(--ui-text);
+  box-shadow: inset 0 -2px var(--ui-accent);
+}
+:root .site-content #npas-quiz [data-role="quiz-status"] { color: var(--ui-muted); }
+
+:root .site-content :is(.task-information-links, .display-note) { color: var(--ui-muted); }
+:root .site-content .task-information-interactive :is(.task-information-interval, .task-information-tick) {
+  stroke: var(--ui-accent);
+}
+:root .site-content .task-information-interactive .task-information-curve-hit:focus-visible {
+  stroke: var(--ui-text);
+}
+
+:root .site-content .tailcalled-implication-methods summary,
+:root .site-content .tailcalled-appraisal-methods summary,
+:root .site-content .tailcalled-appraisal-help,
+:root .site-content .tailcalled-appraisal-description { color: var(--ui-text); }
+:root .site-content .tailcalled-appraisal-matrix :is(.tailcalled-appraisal-row-label, .tailcalled-appraisal-factor-label),
+:root .site-content .tailcalled-appraisal-readout :is(strong, span) { color: var(--ui-text); }
+:root .site-content .tailcalled-appraisal-matrix .tailcalled-appraisal-section th { background: var(--ui-surface-alt); }
+
+/* Post-local panels that retained pale backgrounds under dark text. */
+:root[data-theme="dark"] .site-content .task-matrix-card {
+  background: var(--ui-surface-alt);
+  border-color: var(--ui-border);
+}
+:root[data-theme="dark"] .site-content .task-matrix-card figcaption { border-color: var(--ui-border); }
+:root[data-theme="dark"] .site-content .pf-review { border-color: var(--ui-border); }
+:root[data-theme="dark"] .site-content .pf-review summary,
+:root[data-theme="dark"] .site-content .pf-theory {
+  background: var(--ui-surface-alt);
+  color: var(--ui-text);
+}
+:root[data-theme="dark"] .site-content .pf-theory { border-left-color: var(--ui-border); }
+:root[data-theme="dark"] .site-content .pf-theory summary h2 { color: var(--ui-text); }
+:root[data-theme="dark"] .site-content .pf-theory summary::before,
+:root[data-theme="dark"] .site-content .pf-theory summary::after { color: var(--ui-muted); }
+:root[data-theme="dark"] .site-content .rating-systems { border-color: var(--ui-border); }
+:root[data-theme="dark"] .site-content .rating-systems > summary,
+:root[data-theme="dark"] .site-content .rating-label-key > div,
+:root[data-theme="dark"] .site-content .rating-systems ol li {
+  background: var(--ui-surface-alt);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+:root[data-theme="dark"] .site-content .rating-systems > summary:hover { background: var(--ui-active); }
+:root[data-theme="dark"] .site-content .rating-systems-summary-note { color: var(--ui-muted); }
+:root[data-theme="dark"] .site-content .rating-label-key dt {
+  color: color-mix(in srgb, var(--rating-key-color, #9a6700) 35%, var(--ui-text));
+}
+:root[data-theme="dark"] .site-content .rating-label-key dd::before { color: var(--ui-muted); }
+:root[data-theme="dark"] .site-content .rating-system-entry { border-color: #d0d7de; }
+:root[data-theme="dark"] .site-content .rating-system-entry > summary:hover { color: var(--ui-accent); }
+:root[data-theme="dark"] .site-content .rating-systems ol li::before {
+  background: var(--ui-active);
+  color: var(--ui-text);
+}
+:root[data-theme="dark"] .site-content .tailcalled-appraisal-matrix .tailcalled-appraisal-section:is(.is-male, .is-female, .is-comparison) th {
+  background: var(--ui-surface-alt);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+:root[data-theme="dark"] .site-content .preference-prior :is(.preference-prior-legend, .preference-prior-stats span),
+:root[data-theme="dark"] .site-content .preference-factors :is(.preference-factors-axis, .preference-factors-axis span) { color: var(--ui-muted); }
+:root[data-theme="dark"] .site-content .preference-prior .preference-prior-stats strong,
+:root[data-theme="dark"] .site-content .preference-factors .preference-factors-stats strong { color: var(--ui-text); }
+:root[data-theme="dark"] .site-content .anime-consensus-examples :is(li, strong) { color: var(--ui-text); }
+:root[data-theme="dark"] .site-content .tailcalled-higher-order figcaption { color: var(--ui-muted); }
+:root[data-theme="dark"] .site-content [style*="background-color: #f9f9f9"] {
+  background-color: var(--ui-surface-alt) !important;
+  border-color: var(--ui-border) !important;
+}
+:root[data-theme="dark"] .site-content #npas-quiz [data-role="quiz-result"] {
+  background: var(--ui-surface-alt) !important;
+  border-color: var(--ui-border) !important;
+  color: var(--ui-text);
+}
+:root[data-theme="dark"] .site-content #npas-quiz [data-role="quiz-status"][data-message-tone="neutral"] { color: var(--ui-muted) !important; }
+:root[data-theme="dark"] .site-content #npas-quiz [data-role="quiz-status"][data-message-tone="error"] { color: #ff9b9b !important; }
+:root[data-theme="dark"] .site-content #npas-quiz [data-role="quiz-status"][data-message-tone="success"] { color: #a5d6a7 !important; }
+/* Data tables nested in scrolling wrappers bypass the page's table rule. */
+:root .site-content :is(.item-flag-table, .tailcalled-residual-table) :is(tr, th, td) {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+:root .site-content :is(.item-flag-table, .tailcalled-residual-table) thead :is(tr, th) {
+  background: var(--ui-surface-alt);
+}
+:root .site-content :is(.item-flag-table, .tailcalled-residual-table) tbody tr:nth-child(even) {
+  background: var(--ui-surface-alt);
+}

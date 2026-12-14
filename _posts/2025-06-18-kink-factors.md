@@ -2,6 +2,7 @@
 layout: post
 title: "Factor Analysis of Kink Preferences"
 date: 2025-06-18
+last_modified_at: 2026-09-10
 permalink: /kink-factors/
 redirect_from:
   - /kink-factor-analysis/
@@ -115,12 +116,22 @@ For trans men, parallel analysis yielded 14 factors:
 [Tucker's congruence coefficient](https://en.wikipedia.org/wiki/Congruence_coefficient) ($r_c$) compares the pattern of item loadings between two factors. Values closer to 1 indicate more similar patterns. For each factor below, the table reports the closest-matching factor in each other group. The matchings aren't symmetric: one factor can be another factor's closest match even when the reverse is not true.
 
 <style>
+:root {
+  --factor-similarity-high: #b7d2c5;
+  --factor-similarity-fair: #ddd4b2;
+  --factor-similarity-limited: #ddc3c6;
+}
+:root[data-theme="dark"] {
+  --factor-similarity-high: #2b6340;
+  --factor-similarity-fair: #71561e;
+  --factor-similarity-limited: #813a42;
+}
 .factor-similarity-key {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
   margin: 0.8rem 0 1rem;
-  color: #5c667a;
+  color: var(--site-muted);
   font-size: 0.88rem;
 }
 .factor-similarity-key span {
@@ -132,12 +143,25 @@ For trans men, parallel analysis yielded 14 factors:
   display: inline-block;
   width: 0.85rem;
   height: 0.85rem;
-  border: 1px solid rgba(27, 31, 35, 0.16);
+  border: 1px solid var(--site-border);
   border-radius: 3px;
 }
 .factor-similarity-table {
   margin-bottom: 1rem;
   font-size: 0.86rem;
+}
+.markdown-body .factor-similarity-table tr {
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+}
+.markdown-body .factor-similarity-table thead tr,
+.markdown-body .factor-similarity-table tbody tr:nth-child(even) {
+  background: var(--ui-surface-alt);
+}
+.markdown-body .factor-similarity-table th,
+.markdown-body .factor-similarity-table td {
+  color: var(--site-text);
+  border-color: var(--ui-border);
 }
 .factor-similarity-table th,
 .factor-similarity-table td {
@@ -151,13 +175,13 @@ For trans men, parallel analysis yielded 14 factors:
   min-width: 175px;
 }
 .factor-similarity-high {
-  background: #dafbe1 !important;
+  background: var(--factor-similarity-high) !important;
 }
 .factor-similarity-fair {
-  background: #fff8c5 !important;
+  background: var(--factor-similarity-fair) !important;
 }
 .factor-similarity-limited {
-  background: #ffebe9 !important;
+  background: var(--factor-similarity-limited) !important;
 }
 </style>
 

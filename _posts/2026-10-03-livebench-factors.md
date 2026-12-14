@@ -298,6 +298,18 @@ In [my post about flagging suspicious questions in AI benchmarks](/benchmark-fla
 <p class="display-note">Red: below 0 · Yellow: 0–0.2 · Green: above 0.2 · Grey: undefined. Choose a task, then select its histogram for full size.</p>
 
 <style>
+  :root {
+    --item-flag-outline: #6a8296;
+    --item-flag-selected-bg: #28384d;
+    --item-flag-selected-border: #28384d;
+    --item-flag-selected-text: #fff;
+  }
+  :root[data-theme="dark"] {
+    --item-flag-outline: #b0c0ce;
+    --item-flag-selected-bg: #8faec6;
+    --item-flag-selected-border: #b9ccda;
+    --item-flag-selected-text: #203044;
+  }
   .item-flag-viewer { margin: 0.75rem 0 1.25rem; }
   .item-flag-viewer input[type="radio"] {
     position: absolute;
@@ -313,7 +325,7 @@ In [my post about flagging suspicious questions in AI benchmarks](/benchmark-fla
   }
   .item-flag-options label {
     padding: 0.3rem 0.65rem;
-    border: 1px solid #d0d7de;
+    border: 1px solid var(--item-flag-outline);
     border-radius: 1rem;
     cursor: pointer;
     font-size: 0.85em;
@@ -330,9 +342,9 @@ In [my post about flagging suspicious questions in AI benchmarks](/benchmark-fla
   #item-flag-plot:checked ~ .item-flag-options label[for="item-flag-plot"],
   #item-flag-paraphrase:checked ~ .item-flag-options label[for="item-flag-paraphrase"],
   #item-flag-story:checked ~ .item-flag-options label[for="item-flag-story"] {
-    background: #28384d;
-    border-color: #28384d;
-    color: #fff;
+    background: var(--item-flag-selected-bg);
+    border-color: var(--item-flag-selected-border);
+    color: var(--item-flag-selected-text);
   }
   .item-flag-panels figure {
     display: none;

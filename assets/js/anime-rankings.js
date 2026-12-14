@@ -122,7 +122,6 @@
       const toggle = document.createElement('button');
       toggle.className = 'anime-rankings-toggle';
       toggle.type = 'button';
-      toggle.textContent = '⌄';
       toggle.setAttribute('aria-controls', `anime-rankings-breakdown-${item.id}`);
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', `Show score details for ${item.title}`);

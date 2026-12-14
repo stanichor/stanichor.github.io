@@ -2,6 +2,7 @@
 layout: post
 title: "Factors of Attraction Towards Women: A Replication"
 date: 2025-10-14
+last_modified_at: 2026-09-11
 permalink: /attraction-to-women/
 redirect_from:
   - /male-attraction/

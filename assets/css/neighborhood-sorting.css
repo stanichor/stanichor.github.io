@@ -1,4 +1,7 @@
 .ns-interactive {
+  --ns-dissimilarity: #1769aa;
+  --ns-isolation: #a45108;
+  --ns-delta: #7031c8;
   --ns-ink: #172033;
   --ns-muted: #5e6878;
   --ns-line: #d6dde7;
@@ -10,6 +13,12 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.5;
+}
+
+:root[data-theme="dark"] .ns-interactive {
+  --ns-dissimilarity: #86bfe8;
+  --ns-isolation: #f3b675;
+  --ns-delta: #c6adff;
 }
 
 .ns-interactive *,
@@ -422,9 +431,9 @@
   width: min(19rem, 76vw);
   padding: 0.7rem 0.75rem;
   transform: translateX(-50%);
-  border: 1px solid #aeb8c7;
+  border: 1px solid var(--ns-line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--ui-control);
   box-shadow: 0 8px 24px rgba(23, 32, 51, 0.18);
   color: var(--ns-ink);
   font-size: 0.76rem;
@@ -440,9 +449,9 @@
   width: 0.65rem;
   height: 0.65rem;
   transform: translate(-50%, -50%) rotate(45deg);
-  border-right: 1px solid #aeb8c7;
-  border-bottom: 1px solid #aeb8c7;
-  background: #fff;
+  border-right: 1px solid var(--ns-line);
+  border-bottom: 1px solid var(--ns-line);
+  background: var(--ui-control);
   content: "";
 }
 
@@ -747,7 +756,7 @@
   position: relative;
   min-width: 0;
   padding: 0.75rem;
-  border: 1px solid #e0e5ec;
+  border: 1px solid var(--ns-line);
   border-radius: 8px;
   background: var(--ns-soft);
 }
@@ -799,7 +808,7 @@
 .ns-history-card {
   margin-top: 0.8rem;
   padding: 0.8rem;
-  border: 1px solid #e0e5ec;
+  border: 1px solid var(--ns-line);
   border-radius: 8px;
 }
 
@@ -845,22 +854,23 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.65rem;
-  margin-top: 0.75rem;
+  margin: 0.75rem 0;
 }
 
 .ns-index-chart {
   min-width: 0;
   padding: 0.65rem;
-  border: 1px solid #e0e5ec;
+  border: 1px solid var(--ns-line);
   border-radius: 7px;
-  background: #fff;
+  background: var(--ui-surface);
+  display: flex;
+  flex-direction: column;
 }
 
 .ns-index-chart-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.4rem;
 }
 
 .ns-index-title,
@@ -891,9 +901,11 @@
 }
 
 .ns-index-reading {
-  display: grid;
-  flex: 0 0 auto;
-  justify-items: end;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 0.35rem;
 }
 
 .ns-index-chart-heading output {
@@ -916,7 +928,7 @@
   display: block;
   width: 100%;
   height: 9.5rem;
-  margin-top: 0.3rem;
+  margin-top: auto;
 }
 
 .ns-index-note {

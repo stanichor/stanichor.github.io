@@ -1,0 +1,11 @@
+<script>
+  try {
+    if (localStorage.getItem('stanichor-theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch (error) {
+    // The light theme remains the default when storage is unavailable.
+  }
+</script>
+<link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/interactive-theme.css' | relative_url }}">

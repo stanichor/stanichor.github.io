@@ -6,6 +6,9 @@
   --bf-blue: #0969da;
   --bf-blue-dark: #0550ae;
   --bf-coral: #cf3f52;
+  --bf-mean: #9d2438;
+  --bf-pip-bg: #8fb9d5;
+  --bf-pip-text: #17354a;
   --bf-warning: #fff7d6;
   color: var(--bf-ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -264,7 +267,7 @@
 
 .bf-result-stat {
   padding: 1.25rem;
-  background: #fff;
+  background: var(--ui-surface);
 }
 
 .bf-result-label {
@@ -360,12 +363,12 @@
 }
 
 .bf-chart-mean-line {
-  stroke: #9d2438;
+  stroke: var(--bf-mean);
   stroke-width: 3;
 }
 
 .bf-chart-mean-label {
-  fill: #9d2438;
+  fill: var(--bf-mean);
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -393,8 +396,27 @@
 }
 
 .bf-key-band {
-  border-left: 2px solid #9d2438;
+  border-left: 2px solid var(--bf-mean);
   background: rgba(207, 63, 82, 0.2);
+}
+
+:root[data-theme="dark"] .bf-calculator {
+  --bf-coral: #ff9988;
+  --bf-mean: #ffb6a6;
+  --bf-pip-bg: #496f8d;
+  --bf-pip-text: #f0f5fa;
+}
+
+:root[data-theme="dark"] .bf-input-wrap:not(:focus-within) {
+  border-color: var(--bf-line);
+}
+
+:root[data-theme="dark"] .bf-chart-grid {
+  stroke: var(--bf-line);
+}
+
+:root[data-theme="dark"] .bf-key-band {
+  background: color-mix(in srgb, var(--bf-coral) 16%, transparent);
 }
 
 .bf-warning-box {
@@ -473,8 +495,8 @@
 }
 
 .bf-table-scroll .bf-pip-above-prior td:nth-child(2) {
-  background: #e8f2ff;
-  color: #0550ae;
+  background: var(--bf-pip-bg);
+  color: var(--bf-pip-text);
   font-weight: 700;
 }
 
@@ -497,9 +519,9 @@
   flex: 0 0 auto;
   width: 0.85rem;
   height: 0.85rem;
-  border: 1px solid #b6d4fe;
+  border: 1px solid var(--bf-line);
   border-radius: 3px;
-  background: #e8f2ff;
+  background: var(--bf-pip-bg);
 }
 
 @media (max-width: 800px) {

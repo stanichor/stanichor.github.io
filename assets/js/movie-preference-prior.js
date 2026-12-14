@@ -44,7 +44,22 @@
     const mu = dimension.mean;
     const sigma = dimension.sd;
     // Keep coefficients comparable while giving each density curve room to breathe.
-    const { lower, upper, ticks } = chartAxis;
+    let { lower, upper, ticks } = chartAxis;
+    let tickDecimals = 1;
+    if (root.dataset.axisMode === 'adaptive') {
+      const extentLower = Math.min(0, mu - 3 * sigma);
+      const extentUpper = Math.max(0, mu + 3 * sigma);
+      const padding = (extentUpper - extentLower) * .06;
+      const targetStep = (extentUpper - extentLower + 2 * padding) / 9;
+      const stepMagnitude = 10 ** Math.floor(Math.log10(targetStep));
+      const step = [1, 2, 5, 10].map((value) => value * stepMagnitude)
+        .find((value) => value >= targetStep);
+      lower = Math.floor((extentLower - padding) / step) * step;
+      upper = Math.ceil((extentUpper + padding) / step) * step;
+      ticks = Array.from({ length: Math.round((upper - lower) / step) + 1 },
+        (_, index) => lower + index * step);
+      tickDecimals = Math.max(1, -Math.floor(Math.log10(step)));
+    }
     const peakDensity = 1 / (sigma * Math.sqrt(2 * Math.PI));
     const roughStep = peakDensity * 1.15 / 4;
     const magnitude = 10 ** Math.floor(Math.log10(roughStep));
@@ -68,12 +83,14 @@
       const value = tick * densityStep;
       const position = baseline - height * value / densityMaximum;
       parts.push(svgElement('line', {
+        class: 'preference-prior-grid',
         x1: leftMargin, x2: width - rightMargin, y1: position, y2: position,
-        stroke: '#e7eef1', 'stroke-width': 1,
+        'stroke-width': 1,
       }));
       const label = svgElement('text', {
+        class: 'preference-prior-tick-label',
         x: leftMargin - 10, y: position + 4, 'text-anchor': 'end',
-        fill: '#61727c', 'font-size': 11, 'font-family': 'sans-serif',
+        'font-size': 11, 'font-family': 'sans-serif',
       });
       label.textContent = tick === 0 ? '0' : value.toFixed(densityDecimals);
       parts.push(label);
@@ -81,22 +98,26 @@
     for (const value of ticks) {
       const position = x(value);
       parts.push(svgElement('line', {
+        class: 'preference-prior-grid',
         x1: position, x2: position, y1: 22, y2: baseline,
-        stroke: '#e7eef1', 'stroke-width': 1,
+        'stroke-width': 1,
       }));
       parts.push(svgElement('line', {
+        class: 'preference-prior-axis',
         x1: position, x2: position, y1: baseline, y2: baseline + 5,
-        stroke: '#83939c', 'stroke-width': 1,
+        'stroke-width': 1,
       }));
       const label = svgElement('text', {
+        class: 'preference-prior-tick-label',
         x: position, y: baseline + 22, 'text-anchor': 'middle',
-        fill: '#61727c', 'font-size': 12, 'font-family': 'sans-serif',
+        'font-size': 12, 'font-family': 'sans-serif',
       });
-      label.textContent = value.toFixed(1).replace('-', '−');
+      label.textContent = value.toFixed(tickDecimals).replace('-', '−');
       parts.push(label);
     }
     const densityLabel = svgElement('text', {
-      x: leftMargin, y: 20, fill: '#61727c',
+      class: 'preference-prior-tick-label',
+      x: leftMargin, y: 20,
       'font-size': 11, 'font-family': 'sans-serif',
     });
     densityLabel.textContent = 'Density';
@@ -104,31 +125,37 @@
 
     const [low90, high90] = dimension.range_90;
     parts.push(svgElement('path', {
+      class: 'preference-prior-range',
       d: `M${x(low90).toFixed(2)},${baseline} ${curve(low90, high90, 100).replace(/^M/, 'L')} L${x(high90).toFixed(2)},${baseline} Z`,
-      fill: '#dceaf0',
     }));
     parts.push(svgElement('line', {
+      class: 'preference-prior-zero',
       x1: x(0), x2: x(0), y1: 20, y2: baseline,
-      stroke: '#ad745e', 'stroke-width': 1.35, 'stroke-dasharray': '5 5',
+      'stroke-width': 1.35, 'stroke-dasharray': '5 5',
     }));
     parts.push(svgElement('path', {
+      class: 'preference-prior-curve',
       d: curve(lower, upper, 220), fill: 'none',
-      stroke: '#326785', 'stroke-width': 2.5, 'stroke-linejoin': 'round',
+      'stroke-width': 2.5, 'stroke-linejoin': 'round',
     }));
     parts.push(svgElement('line', {
+      class: 'preference-prior-mean',
       x1: x(mu), x2: x(mu), y1: y(mu), y2: baseline,
-      stroke: '#326785', 'stroke-width': 1.3,
+      'stroke-width': 1.3,
     }));
     parts.push(svgElement('circle', {
-      cx: x(mu), cy: y(mu), r: 3.7, fill: '#326785',
+      class: 'preference-prior-mean-point',
+      cx: x(mu), cy: y(mu), r: 3.7,
     }));
     parts.push(svgElement('line', {
+      class: 'preference-prior-axis',
       x1: leftMargin, x2: width - rightMargin, y1: baseline, y2: baseline,
-      stroke: '#9cabb3', 'stroke-width': 1,
+      'stroke-width': 1,
     }));
     const axisLabel = svgElement('text', {
+      class: 'preference-prior-axis-label',
       x: width / 2, y: 228, 'text-anchor': 'middle',
-      fill: '#4d606c', 'font-size': 12, 'font-family': 'sans-serif',
+      'font-size': 12, 'font-family': 'sans-serif',
     });
     axisLabel.textContent = 'Preference coefficient';
     parts.push(axisLabel);

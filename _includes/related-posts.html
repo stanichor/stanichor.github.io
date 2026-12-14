@@ -1,0 +1,20 @@
+{% capture related_links %}
+  {% for path in page.related %}
+    {% assign related_post = site.posts | where: "url", path | first %}
+    {% if related_post and related_post.url != page.url %}
+      <a href="{{ related_post.url | relative_url }}">
+        <span>{{ related_post.title | escape }}</span>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14m-7-7 7 7-7 7"/>
+        </svg>
+      </a>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign related_links = related_links | strip %}
+{% unless related_links == empty %}
+  <nav class="related-posts" aria-labelledby="related-posts-title">
+    <div id="related-posts-title">Related posts</div>
+    {{ related_links }}
+  </nav>
+{% endunless %}

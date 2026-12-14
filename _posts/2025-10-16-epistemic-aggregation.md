@@ -9,7 +9,7 @@ category: reasoning-decisions
 related:
   - /level-k/
   - /rationality/
-  - /simple-recsys/
+  - /anime-preferences/
 ---
 
 Modern societies rely on distributed judgment. Juries determine guilt, online users rate the credibility of news, and peer review relies on the judgments of a community of scientists. A conceptual model of such epistemic aggregation methods is essential. It would allow us to answer questions such as under what conditions a crowd’s estimate is more accurate than an individual’s, or how we can design mechanisms that emphasize information over noise or ideology.

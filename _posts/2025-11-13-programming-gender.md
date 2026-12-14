@@ -2,6 +2,7 @@
 layout: post
 title: "Programming Language Use by Gender Identity"
 date: 2025-11-13
+last_modified_at: 2025-11-22
 permalink: /programming-gender/
 redirect_from:
   - /prog-lang-gender/

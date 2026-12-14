@@ -503,8 +503,6 @@
       const container = document.createElement("fieldset");
       container.style.marginBottom = "1.5em";
       container.style.padding = "1em";
-      container.style.border = "1px solid #d0d7de";
-      container.style.borderRadius = "6px";
 
       const legend = document.createElement("legend");
       legend.style.fontWeight = "600";
@@ -618,6 +616,7 @@
   function showMessage(target, message, color) {
     target.textContent = message;
     target.style.color = color;
+    target.dataset.messageTone = color === "#cf222e" ? "error" : color === "#1a7f37" ? "success" : "neutral";
   }
 
   async function loadModel(modelUrl) {

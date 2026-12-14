@@ -244,7 +244,7 @@ categories:
       <div class="ns-index-chart-grid">
         <section class="ns-index-chart">
           <div class="ns-index-chart-heading">
-            <div class="ns-index-title"><h4><i style="--line-color: #1769aa"></i>Dissimilarity</h4>
+            <div class="ns-index-title"><h4><i style="--line-color: var(--ns-dissimilarity)"></i>Dissimilarity</h4>
               <span class="ns-help ns-help-index ns-help-plain" tabindex="0" role="button" aria-label="Explain dissimilarity" aria-describedby="ns-help-dissimilarity">
                 <span class="ns-help-icon" aria-hidden="true"><span class="ns-help-glyph">?</span></span>
                 <span class="ns-help-popover" id="ns-help-dissimilarity" role="tooltip">
@@ -260,7 +260,7 @@ categories:
         </section>
         <section class="ns-index-chart">
           <div class="ns-index-chart-heading">
-            <div class="ns-index-title"><h4><i style="--line-color: #d97706"></i>Distance-decay isolation</h4>
+            <div class="ns-index-title"><h4><i style="--line-color: var(--ns-isolation)"></i>Distance-decay isolation</h4>
               <span class="ns-help ns-help-index ns-help-plain" tabindex="0" role="button" aria-label="Explain distance-decay isolation" aria-describedby="ns-help-isolation">
                 <span class="ns-help-icon" aria-hidden="true"><span class="ns-help-glyph">?</span></span>
                 <span class="ns-help-popover" id="ns-help-isolation" role="tooltip">
@@ -276,7 +276,7 @@ categories:
         </section>
         <section class="ns-index-chart">
           <div class="ns-index-chart-heading">
-            <div class="ns-index-title"><h4><i style="--line-color: #7c3aed"></i>Delta</h4>
+            <div class="ns-index-title"><h4><i style="--line-color: var(--ns-delta)"></i>Delta</h4>
               <span class="ns-help ns-help-index ns-help-plain" tabindex="0" role="button" aria-label="Explain delta" aria-describedby="ns-help-delta">
                 <span class="ns-help-icon" aria-hidden="true"><span class="ns-help-glyph">?</span></span>
                 <span class="ns-help-popover" id="ns-help-delta" role="tooltip">

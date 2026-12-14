@@ -6,7 +6,7 @@ permalink: /state-rankings/
 categories:
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/state-rankings.css' | relative_url }}?v=25">
+<link rel="stylesheet" href="{{ '/assets/css/state-rankings.css' | relative_url }}?v=27">
 
 <div class="sr-app" data-state-rankings
      data-baseline="{{ '/assets/data/state-rankings/baseline.json' | relative_url }}"
@@ -95,7 +95,7 @@ categories:
     <div class="sr-main-grid">
       <div class="sr-main-map">
         <div class="sr-map-wrap">
-          <svg class="sr-map sr-desirability-map" data-role="desirability-map" viewBox="0 0 920 520" role="img" aria-label="Map of state revealed desirability"></svg>
+          <svg class="sr-map sr-desirability-map" data-role="desirability-map" viewBox="126 26 705 415" role="img" aria-label="Map of state revealed desirability"></svg>
           <div class="sr-tooltip" data-role="tooltip" hidden></div>
         </div>
         <div class="sr-legend" data-role="legend"></div>
@@ -126,7 +126,7 @@ categories:
     <div class="sr-main-grid sr-affinity-grid">
       <div class="sr-main-map">
         <div class="sr-map-wrap">
-          <svg class="sr-map sr-affinity-map" data-role="affinity-map" viewBox="0 0 920 520" role="img" aria-label="Map of state-to-state migration affinity"></svg>
+          <svg class="sr-map sr-affinity-map" data-role="affinity-map" viewBox="126 26 705 415" role="img" aria-label="Map of state-to-state migration affinity"></svg>
           <div class="sr-tooltip" data-role="network-tooltip" hidden></div>
         </div>
         <div class="sr-affinity-legend" data-role="affinity-legend" hidden></div>
@@ -181,4 +181,4 @@ When you select a state, the adjacent list compares it with every other state. T
 
 </details>
 
-<script src="{{ '/assets/js/state-rankings.js' | relative_url }}?v=21" defer></script>
+<script src="{{ '/assets/js/state-rankings.js' | relative_url }}?v=22" defer></script>

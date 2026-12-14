@@ -183,6 +183,10 @@
     }).filter(Boolean);
   }
 
+  function groupColor(group) {
+    return "var(--kae-" + group.id.replace(/\s+/g, "-") + ", " + group.color + ")";
+  }
+
   function renderLegend() {
     legend.replaceChildren();
     dataset.groups.forEach(function (group) {
@@ -192,7 +196,7 @@
       button.setAttribute("aria-pressed", String(visibleGroups.has(group.id)));
       button.setAttribute("aria-label", "Toggle " + group.id);
       swatch.className = "kink-age-swatch";
-      swatch.style.setProperty("--group-color", group.color);
+      swatch.style.setProperty("--group-color", groupColor(group));
       button.appendChild(swatch);
       button.appendChild(document.createTextNode(group.id));
       button.addEventListener("click", function () {
@@ -240,7 +244,7 @@
       const value = document.createElement("span");
       rowElement.className = "kink-age-tooltip-row";
       swatch.className = "kink-age-swatch";
-      swatch.style.setProperty("--group-color", entry.group.color);
+      swatch.style.setProperty("--group-color", groupColor(entry.group));
       groupName.textContent = entry.group.id;
       value.className = "kink-age-tooltip-value";
       value.textContent = formatEstimate(entry.row[1]) + " [" +
@@ -252,7 +256,7 @@
         cx: x(age),
         cy: y(entry.row[1]),
         r: 5,
-        fill: entry.group.color,
+        fill: groupColor(entry.group),
         class: "kink-age-hover-point"
       }));
       spoken.push(entry.group.id + ", mean " + formatEstimate(entry.row[1]) +
@@ -370,15 +374,16 @@
 
     dataset.groups.forEach(function (group) {
       if (!visibleGroups.has(group.id)) return;
+      const color = groupColor(group);
       splitAtAgeGaps(selectedItem.series[group.id]).forEach(function (segment) {
         ribbons.appendChild(svgElement("path", {
           d: ribbonPath(segment, x, y),
-          fill: group.color,
+          fill: color,
           class: "kink-age-ribbon"
         }));
         lines.appendChild(svgElement("path", {
           d: linePath(segment, x, y),
-          stroke: group.color,
+          stroke: color,
           class: "kink-age-series-line"
         }));
         segment.forEach(function (row) {
@@ -386,7 +391,7 @@
             cx: x(row[0]),
             cy: y(row[1]),
             r: 3.1,
-            fill: group.color,
+            fill: color,
             class: "kink-age-series-point"
           }));
         });
@@ -763,15 +768,6 @@
     renderChart();
     renderContrastVariance();
     renderContrastChart();
-    updateUrlState();
-  }
-
-  function updateUrlState() {
-    if (!selectedItem) return;
-    const url = new URL(window.location.href);
-    url.searchParams.set("item", selectedItem.id);
-    url.searchParams.set("view", selectedContrastView);
-    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
   }
 
   function closeItemMenu(control, returnFocus) {
@@ -849,7 +845,14 @@
       dataset.groups.forEach(function (group) { visibleGroups.add(group.id); });
       itemPickerControls.forEach(populateItemPicker);
       renderLegend();
-      const parameters = new URLSearchParams(window.location.search);
+      // Honor existing shared links, then keep selections local to this page.
+      const url = new URL(window.location.href);
+      const parameters = new URLSearchParams(url.search);
+      if (parameters.has("item") || parameters.has("view")) {
+        url.searchParams.delete("item");
+        url.searchParams.delete("view");
+        window.history.replaceState(window.history.state, "", url);
+      }
       const requestedView = parameters.get("view");
       if (requestedView && CONTRAST_VIEWS[requestedView]) {
         selectedContrastView = requestedView;
@@ -903,7 +906,6 @@
         candidate.setAttribute("aria-pressed", String(candidate === button));
       });
       renderContrastChart();
-      updateUrlState();
     });
   });
 }());

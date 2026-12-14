@@ -28,6 +28,8 @@ github_username:  stanichor
 navigation:
   - text: "Home"
     url: "/"
+  - text: "Archive"
+    url: "/archive/"
   - text: "About"
     url: "/about"
 

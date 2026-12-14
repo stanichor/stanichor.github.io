@@ -2,6 +2,7 @@
 layout: post
 title: "Building a Simple Recommendation System"
 date: 2025-06-24
+last_modified_at: 2026-12-07
 permalink: /simple-recsys/
 category: media-taste
 related:

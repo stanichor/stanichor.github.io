@@ -5,7 +5,7 @@ date: 2026-10-17
 permalink: /predicting-movie-ratings/
 category: media-taste
 related:
-  - /simple-recsys/
+  - /have-movies-gotten-worse/
   - /star-ratings/
   - /movie-preferences/
 ---
