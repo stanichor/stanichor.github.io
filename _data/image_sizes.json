@@ -3142,12 +3142,6 @@
       1800
     ]
   },
-  "/assets/images/values-im/easydamus-alignment.png": {
-    "width": 749,
-    "height": 644,
-    "hash": "c1087a1a57368b93",
-    "sizes": []
-  },
   "/assets/images/values-im/factor-corr-svs-pvq-bidr-pair-marginal.png": {
     "width": 2520,
     "height": 1692,
@@ -3174,15 +3168,6 @@
       1800
     ]
   },
-  "/assets/images/values-im/im_value_endorsement_contrast.png": {
-    "width": 2064,
-    "height": 1296,
-    "hash": "3d7259ec3ac19390",
-    "sizes": [
-      800,
-      1800
-    ]
-  },
   "/assets/images/values-im/mtg-color-wheel.webp": {
     "width": 1400,
     "height": 961,
@@ -3197,12 +3182,6 @@
       800,
       1800
     ]
-  },
-  "/assets/images/values-im/ordered_probit_im_cross_loading_histogram.png": {
-    "width": 2100,
-    "height": 830,
-    "hash": "76a1d60a3c888d76",
-    "sizes": []
   },
   "/assets/images/values-im/svs_pvq_response_scales.png": {
     "width": 1632,
