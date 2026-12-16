@@ -19,6 +19,14 @@
     if (text) el.textContent = text;
     return el;
   };
+  const credit = 'stanichor.net · Dec 2026';
+  const attention = 'Wikipedia links (2026) · Pageviews & Google Trends (2021–2026)';
+  const populationSources = attention + ' · UN population (2023)';
+  function figureCredit(sources) {
+    const footer = node('span','figure-credit');
+    footer.append(node('span','',sources),node('strong','',credit));
+    return footer;
+  }
   function button(label, action) {
     const el = node('button', '', label);
     el.type = 'button';
@@ -115,7 +123,8 @@
     const original = node('a', '', 'Open image');
     const links = gallery ? [...source.querySelectorAll('.atlas-links a')] : [source.querySelector('a')];
     if (links.length !== layers.length) return;
-    footer.append('Natural Earth · Equal Earth projection', original);
+    const sources = node('span','atlas-sources');
+    footer.append(sources,original,node('strong','',credit));
     controls.append(select,tools);
     panel.append(header,note,controls,viewport,readout,legend,extremes,footer);
     const tooltip = node('div','atlas-tip');
@@ -336,7 +345,10 @@
       tooltip.hidden = true;
       current = layers[index];
       heading.textContent = gallery ? current.title + ' affinity' : title;
-      note.textContent = gallery ? (version === 'new' && index >= 12 ? 'Google Trends only · Adjusted for general relevance' : 'Attention after accounting for general relevance') :
+      const searchOnly = gallery && version === 'new' && index >= 12;
+      sources.textContent = (searchOnly ? 'Google Trends (2021–2026)' : attention) +
+        ' · Natural Earth · Equal Earth projection';
+      note.textContent = gallery ? (searchOnly ? 'Google Trends only · Adjusted for general relevance' : 'Attention after accounting for general relevance') :
         mode === 'highest' ? 'General relevance and '+(fit.layers.length-1)+' cultural factors · Select a color to isolate a group' :
         mode === 'final' ? 'Combined scores with geographic smoothing · Select a color to isolate a group' :
         (version === 'new' ? 'Revised' : 'Original') + ' scores in standard deviations';
@@ -565,6 +577,7 @@
     chart.addEventListener('keydown',e=>{if(e.key==='Escape')choose();});
     chart.append(title,node('span','relevance-note','The closer a country sits to the diagonal, the closer its predicted score is to its actual score.'),
       legend,grid,controls,node('span','relevance-foot','Each country’s prediction uses the other 165 countries.'));
+    chart.append(figureCredit(populationSources+' · World Bank ICP (2021)'));
     filter('');
   }
   const comparison=document.querySelector('.post-content img[src$="/country-relevance/predicted_vs_actual.png"]');
@@ -636,7 +649,7 @@
       plot.append(row);
     }
     preview();
-    chart.append(heading,node('span','relevance-note','Grouping the four countries with Europe brings all four predictions closer to the actual scores.'),key,plot,readout);
+    chart.append(heading,node('span','relevance-note','Grouping the four countries with Europe brings all four predictions closer to the actual scores.'),key,plot,readout,figureCredit(populationSources));
   }
   const errorImage=document.querySelector('.post-content img[src$="/country-relevance/expanded-europe.png"]');
   if (errorImage && data.population?.expanded) enableErrors(errorImage);
@@ -738,7 +751,7 @@
     }
     chart.append(stage);
     if (four) chart.append(node('span','relevance-note','The dashed line extends the European fit to the US population.'));
-    chart.append(controls);
+    chart.append(controls,figureCredit(populationSources));
     const color = p => hasLegend ? palette[p.region] : p.gap>0 ? '#00796e' : '#b14a1a';
     const muted = p => active && p.region !== active;
     const highlight = svgNode('g',{'pointer-events':'none'});
@@ -957,7 +970,7 @@
     heading.append(chartDownload(img));
     chart.append(heading,
       node('span','relevance-note','Each dot represents one country. The ten highest and ten lowest scores are highlighted.'),
-      plot,lists,node('span','relevance-foot','Scores are in standard deviations from the 197-country average.'));
+      plot,lists,node('span','relevance-foot','Scores are in standard deviations from the 197-country average.'),figureCredit(attention));
     plot.tabIndex = 0;
     plot.setAttribute('role','slider');
     plot.setAttribute('aria-label','Country relevance, lowest to highest');

@@ -265,11 +265,33 @@
 .relevance-lists strong { display: block; color: var(--tone); font-size: 1.18em; padding-bottom: 5px; border-bottom: 2px solid; margin-bottom: 5px; }
 .relevance-lists > span > span { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
 .relevance-lists > span > span > span:last-child { color: var(--tone); font-weight: 700; }
-.relevance-foot { margin-top: 16px; padding-top: 10px; border-top: 1px solid #dbe3e7; font-size: 13px; }
-.relevance-foot::after { content: "Stanichor"; float: right; color: #172f43; font-weight: 700; }
+.relevance-foot { margin-top: 14px; text-align: center; font-size: 13px; }
+.relevance-plot .figure-credit {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #cdd9e0;
+  color: #51677a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.atlas-footer { flex-wrap: wrap; align-items: baseline; }
+.atlas-sources { flex: 1 1 60%; }
+.atlas-footer strong, .figure-credit strong {
+  white-space: nowrap;
+  margin-left: auto;
+  font-weight: 700;
+  color: inherit;
+}
+@media (max-width: 48rem) {
+  .atlas-sources { flex-basis: 100%; }
+}
 @container (max-width: 600px) {
   .relevance-lists { grid-template-columns: 1fr; gap: 16px; font-size: 15px; }
-  .relevance-foot::after { display: none; }
 }
 
 .population-stage { display: block; position: relative; margin-top: 10px; cursor: crosshair; }

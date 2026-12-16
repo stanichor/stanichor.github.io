@@ -11,7 +11,7 @@ category: measurement
 mathjax: true
 research:
   repository: https://github.com/stanichor/country-relevance
-  revision: a688ac147d943ecd700907d31edf03e5e4100564
+  revision: b716dbf56e38ef0b5acae756d336c25c3a856dbb
   data: data
   results: results
 related:

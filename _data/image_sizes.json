@@ -198,8 +198,8 @@
   },
   "/assets/images/country-relevance/01_relevance.png": {
     "width": 2400,
-    "height": 1669,
-    "hash": "0fc8ac15d6f5eef7",
+    "height": 1763,
+    "hash": "2ad29c8a7755da1a",
     "sizes": [
       800,
       1800
@@ -207,8 +207,8 @@
   },
   "/assets/images/country-relevance/12_highest.png": {
     "width": 2560,
-    "height": 1992,
-    "hash": "d0b597e7f864edb7",
+    "height": 2092,
+    "hash": "8dd076857b26a0a7",
     "sizes": [
       800,
       1800
@@ -216,8 +216,8 @@
   },
   "/assets/images/country-relevance/20_highest.png": {
     "width": 2560,
-    "height": 2280,
-    "hash": "af37100821785f85",
+    "height": 2380,
+    "hash": "e9f51807a3c42903",
     "sizes": [
       800,
       1800
@@ -225,32 +225,32 @@
   },
   "/assets/images/country-relevance/continents.png": {
     "width": 2160,
-    "height": 1332,
-    "hash": "980817d4375ceb3b",
+    "height": 1416,
+    "hash": "7d1db0ebc3487375",
     "sizes": [
       800
     ]
   },
   "/assets/images/country-relevance/expanded-europe.png": {
     "width": 2160,
-    "height": 1044,
-    "hash": "3d4c02de12112635",
+    "height": 1128,
+    "hash": "27988b3575b8ab1b",
     "sizes": [
       800
     ]
   },
   "/assets/images/country-relevance/four-countries.png": {
     "width": 2160,
-    "height": 1341,
-    "hash": "d007ee37c2aee82d",
+    "height": 1425,
+    "hash": "f1945f0235a9ddd2",
     "sizes": [
       800
     ]
   },
   "/assets/images/country-relevance/new-03_east_asian.png": {
     "width": 2560,
-    "height": 2056,
-    "hash": "0a6f4c387d96ba1e",
+    "height": 2156,
+    "hash": "b36547d9cf52bd7b",
     "sizes": [
       800,
       1800
@@ -258,8 +258,8 @@
   },
   "/assets/images/country-relevance/old-03_east_and_southeast_asian.png": {
     "width": 2560,
-    "height": 2056,
-    "hash": "62f3674e4add7d95",
+    "height": 2156,
+    "hash": "815c01c5b57dd960",
     "sizes": [
       800,
       1800
@@ -267,25 +267,24 @@
   },
   "/assets/images/country-relevance/population.png": {
     "width": 2100,
-    "height": 1365,
-    "hash": "1ef086298f1c0a0e",
+    "height": 1447,
+    "hash": "6a6e23f54a7c2689",
     "sizes": [
-      800,
-      1800
+      800
     ]
   },
   "/assets/images/country-relevance/predicted_vs_actual.png": {
     "width": 2220,
-    "height": 1359,
-    "hash": "5c4d9713875b7f16",
+    "height": 1446,
+    "hash": "ee0b676d1ec77f5f",
     "sizes": [
       800
     ]
   },
   "/assets/images/country-relevance/regional.png": {
     "width": 2560,
-    "height": 1872,
-    "hash": "41f63710fd069f75",
+    "height": 1972,
+    "hash": "8c17d4682d9ed579",
     "sizes": [
       800,
       1800
@@ -293,24 +292,24 @@
   },
   "/assets/images/country-relevance/regrouping-gaps.png": {
     "width": 2160,
-    "height": 1323,
-    "hash": "97df3f0e6c74c2c0",
+    "height": 1407,
+    "hash": "841179fe237b778e",
     "sizes": [
       800
     ]
   },
   "/assets/images/country-relevance/relevance-distribution.png": {
     "width": 2160,
-    "height": 1346,
-    "hash": "08920f01e07332ab",
+    "height": 1431,
+    "hash": "2787713b7eab7ba2",
     "sizes": [
       800
     ]
   },
   "/assets/images/country-relevance/revised-relevance.png": {
     "width": 2400,
-    "height": 1669,
-    "hash": "7c99b9350a67452a",
+    "height": 1763,
+    "hash": "89c6f056fd05846e",
     "sizes": [
       800,
       1800
@@ -318,11 +317,10 @@
   },
   "/assets/images/country-relevance/three-groups.png": {
     "width": 2160,
-    "height": 1341,
-    "hash": "63b46701ea3edd3c",
+    "height": 1425,
+    "hash": "67477cf7a0792de1",
     "sizes": [
-      800,
-      1800
+      800
     ]
   },
   "/assets/images/erogamer/candidate_correctness.png": {
