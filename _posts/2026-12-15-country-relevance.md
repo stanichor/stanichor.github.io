@@ -245,7 +245,7 @@ $$
 
 Dividing by the geometric mean makes the bonus depend only on the ratio of the two sizes. The Gambia borders Senegal, so the bonus here is $18/\sqrt{40}$, or 2.85 points apiece. That covers the 2.59 points Cape Verde gives up by switching and the 1.62 points The Gambia gives up. Both join West & Central Africa.
 
-A cluster switches only if *every* member comes out ahead. If it has several options, it picks the one that gives the biggest gain to the country that benefits least. Once the mergers stop, countries outside their group’s largest connected cluster can switch individually, using their own links. That’s how Monaco ends up with France.
+A cluster only switches if every member gains points by doing so. If a cluster has multiple options, it picks the one that maximizes the minimum gain to its members. Once the merging stops, countries outside of their group's largest connected cluster can switch individually, using their own links.
 
 Throughout, a country can’t join a cultural group it scores below average on. The Western score has no cutoff, and countries assigned to the West stay there.
 
