@@ -124,7 +124,74 @@
     panel.append(tooltip);
     let current, pinned = '', shown = '', zoom = 1;
     const groupLabel = name => mode === 'final' ? (regionNames[name] || name) : name;
-    const groups = mode === 'final' ? data.final : fit.winners;
+    let groups = mode === 'final' ? data.final : fit.winners;
+    let slider;
+    function setupHierarchy() {
+      const steps = data.regionMerges;
+      const total = steps.length + 1;
+      const minimum = 5;
+      const stage = node('div','atlas-regional-stage');
+      const rail = node('div','atlas-region-rail');
+      const status = node('div','atlas-merge');
+      status.setAttribute('aria-live','polite');
+      slider = node('input','atlas-region-slider');
+      slider.type = 'range';
+      slider.min = minimum;
+      slider.max = total;
+      slider.value = total;
+      slider.setAttribute('aria-orientation','vertical');
+      slider.setAttribute('aria-label','Number of regions');
+      const ruler = node('div','atlas-ruler');
+      ruler.setAttribute('aria-hidden','true');
+      for (let n = total; n >= minimum; n--) {
+        const tick = node('span','',String(n));
+        tick.style.top = (total-n)*100/(total-minimum)+'%';
+        ruler.append(tick);
+      }
+      rail.append(ruler,slider);
+      viewport.replaceWith(stage);
+      stage.append(viewport,rail);
+      stage.after(status);
+      function describe(step) {
+        return groupLabel(step.left)+' + '+groupLabel(step.right);
+      }
+      slider.oninput = () => {
+        const n = Number(slider.value);
+        const count = total-n;
+        const title = n+' regions';
+        slider.setAttribute('aria-valuetext',title);
+        ruler.style.setProperty('--position',count*100/(total-minimum)+'%');
+        for (const tick of ruler.children) tick.classList.toggle('current',tick.textContent === slider.value);
+        heading.textContent = 'Regional affinities · '+title;
+        map.setAttribute('aria-label',heading.textContent);
+        note.textContent = 'Move the slider to combine regions. Select a color to isolate a group.';
+        const labels = new Map(Object.keys(data.finalPalette).map(key=>[key,key]));
+        for (const step of steps.slice(0,count)) {
+          for (const [key,name] of labels) {
+            if (name===step.left || name===step.right) labels.set(key,step.name);
+          }
+          palette[step.name] = palette[step.color];
+        }
+        groups = Object.fromEntries(codes.map(code=>[code,[labels.get(data.final[code][0])]]));
+        for (const shape of shapes) {
+          shape.classList.remove('atlas-dim');
+          const row = groups[shape.dataset.code];
+          if (row) shape.style.fill = palette[row[0]];
+        }
+        status.replaceChildren();
+        if (count) status.append(node('div','', 'Merged · '+describe(steps[count-1])));
+        if (n>minimum) status.append(node('div','', 'Next · '+describe(steps[count])));
+        legend.replaceChildren();
+        groupKey();
+        tooltip.hidden = true;
+        shown = null;
+        show(pinned);
+        updateReset();
+        original.href = count ? new URL('regional-'+n+'.png',links[0].href).href : links[0].href;
+        setDownload(download,original.href,heading.textContent+' map');
+      };
+      slider.oninput();
+    }
 
     function show(code) {
       if (shown === code) return;
@@ -146,8 +213,10 @@
         const [category,first,a,second,b] = groups[code];
         detail = (category === first ? '' : category + ' · ') + first + ' ' + fmt(a) + ' · ' + second + ' ' + fmt(b);
       } else if (mode === 'final') {
-        const [group,score,previous] = groups[code];
-        detail = groupLabel(group) + ' ' + fmt(score) + (group !== previous ? ' · Before smoothing: ' + groupLabel(previous) : '');
+        const [group,score,previous] = data.final[code];
+        detail = groups[code][0] !== group ? groupLabel(groups[code][0]) +
+          (groupLabel(groups[code][0]) === groupLabel(group) ? '' : ' · Original region: ' + groupLabel(group))
+          : groupLabel(group) + ' ' + fmt(score) + (group !== previous ? ' · Before smoothing: ' + groupLabel(previous) : '');
       } else {
         const [value, rank] = current.values[code];
         detail = fmt(value) + ' SD · #' + rank + ' of ' + codes.length;
@@ -196,11 +265,12 @@
     const plus = button('+', () => scale(zoom*2));
     const reset = button('Reset', () => {
       for (const chip of legend.querySelectorAll('[aria-pressed=true]')) chip.click();
+      if (slider) { slider.value = slider.max; slider.oninput(); }
       pin('');
       scale(1);
     });
     function updateReset() {
-      reset.disabled = zoom === 1 && !pinned && !legend.querySelector('[aria-pressed=true]');
+      reset.disabled = (!slider || slider.value === slider.max) && zoom === 1 && !pinned && !legend.querySelector('[aria-pressed=true]');
     }
     minus.setAttribute('aria-label','Zoom out');
     plus.setAttribute('aria-label','Zoom in');
@@ -318,6 +388,7 @@
     if (categorical) groupKey(); else scoreKey();
     root.append(panel);
     activate(0);
+    if (mode === 'final' && data.regionMerges) setupHierarchy();
     source.replaceWith(root);
     scale(1);
   }

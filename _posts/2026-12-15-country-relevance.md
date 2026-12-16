@@ -5,12 +5,13 @@ seo_description: "A ranking of 197 countries by the attention they receive acros
 blurb: "Also, the best map of the world regions you'll ever see."
 title: "Which Countries Do People Care About?"
 date: 2026-12-15
+last_modified_at: 2026-12-16
 permalink: /country-relevance/
 category: measurement
 mathjax: true
 research:
   repository: https://github.com/stanichor/country-relevance
-  revision: e64d8993bf709e6d778c98c4d870200bed465841
+  revision: a688ac147d943ecd700907d31edf03e5e4100564
   data: data
   results: results
 related:
@@ -210,9 +211,9 @@ But does this improve the assignment of countries to regions?
 
 No! In some ways, it's even worse now! Why is Canada in the Anglophone Caribbean? Why is Micronesia in Central Europe? And when did the Seychelles join Yugoslavia? This is terrible.
 
-Trying to fix these issues was difficult and involved math I didn't want to deal with. Fortunately, I can ask Astra 6.3 to create a method of assigning countries to clusters that actually produces a nice map[^tinkering], and we finally get sensible region assignments.
+Trying to fix these issues was difficult and involved math I didn't want to deal with. Fortunately, I can ask Astra 6.3 to create a method of assigning countries to clusters that actually produces a nice map[^tinkering], and we finally get sensible region assignments. Also, as a treat, I've implemented hierarchical clustering of regions according to factor similarity. So, you can see what happens as you progressively lump more regions together[^no-geo].
 
-[![Combined regional assignments after geographic smoothing. The Gambia and Cape Verde join West Africa, and Australia and New Zealand join the Pacific.]({{ '/assets/images/country-relevance/regional.png' | relative_url }})]({{ '/assets/images/country-relevance/regional.png' | relative_url }})
+[![Combined regional assignments after geographic smoothing. The Gambia and Cape Verde join West & Central Africa, and Australia and New Zealand join the West.]({{ '/assets/images/country-relevance/regional.png' | relative_url }})]({{ '/assets/images/country-relevance/regional.png' | relative_url }})
 
 <details class="movie-math" markdown="1">
 <summary>Details of the Geographic Smoothing</summary>
@@ -220,7 +221,11 @@ Trying to fix these issues was difficult and involved math I didn't want to deal
 
 The first model gives each country nine cultural scores and the second gives it sixteen. How do you average them when, for instance, only the second model has a Francophone Africa factor?
 
-Take Cape Verde. Using the other 196 countries, you can fit a linear regression predicting the Francophone Africa score from the nine scores in the first model. Plug in Cape Verde’s nine scores and average the prediction with its actual score in the second model. Repeat for every country and all sixteen factors. Both models already have a general relevance factor, so you can just average those two scores directly. If I just assigned each country to whichever of these 17 scores was highest, 43 countries would end up somewhere other than where they are on the final map.
+Take Cape Verde. Using the other 196 countries, you can fit a linear regression predicting the Francophone Africa score from the nine scores in the first model. Plug in Cape Verde’s nine scores and average the prediction with its actual score in the second model. Repeat for every country and all sixteen factors. Both models already have a general relevance factor, so you can just average those two scores directly.
+
+Since the general relevance factor seems to have picked up a lot of the West, I tried combining it with the British Empire factor to see if that would put Australia and New Zealand in the West. I standardized the two scores, averaged them, and standardized the average. It worked, and none of the other 195 countries changed groups.
+
+If I just assigned each country to whichever of these 16 scores was highest, 36 countries would end up somewhere other than where they are on the final map.
 
 The first round of smoothing gives neighboring countries a bonus for ending up in the same group. A Potts model picks the assignments that maximize the sum of each country’s score on its assigned factor plus $w/\sqrt{n_i n_j}$ for each pair of neighbors who agree. Dividing by the geometric mean of their respective numbers of neighbors, $n_i$ and $n_j$, keeps countries with lots of neighbors from getting disproportionately large bonuses.
 
@@ -242,7 +247,9 @@ Dividing by the geometric mean makes the bonus depend only on the ratio of the t
 
 A cluster switches only if *every* member comes out ahead. If it has several options, it picks the one that gives the biggest gain to the country that benefits least. Once the mergers stop, countries outside their group’s largest connected cluster can switch individually, using their own links. That’s how Monaco ends up with France.
 
-Throughout, a country can’t join a cultural group it scores below average on. General relevance (labeled *The West* on the map) has no cutoff, and countries assigned to it stay there.
+Throughout, a country can’t join a cultural group it scores below average on. The Western score has no cutoff, and countries assigned to the West stay there.
+
+The slider combines regions according to how similar their scores are. I averaged the 16 scores across the countries in each region, giving each country equal weight, then correlated those profiles. At each step, the two groups with the highest mean correlation merge. For instance, once East Asia & Indochina and Maritime Southeast Asia have merged, their similarity to South Asia is the average of their two correlations with South Asia. Geography doesn’t enter into this step.
 
 </div>
 </details>
@@ -264,3 +271,5 @@ So, we've finally answered our original question. We know which countries people
 [^aic]: I used the [World Bank’s 2021 estimates of actual individual consumption per capita](https://api.worldbank.org/v2/sources/90/country/all/series/9020000/time/all/classification/PCAP.PP/data?format=json&per_page=2000) at purchasing power parity (PPP). Unfortunately, I could only get consumption data for 166 of the 197 countries.
 
 [^prediction]: Of course, I decided which countries counted as European after looking at how relevant they were, so there’s a bit of cheating going on here.
+
+[^no-geo]: Interestingly, even though geography plays no role in this step, the resulting regions are still geographically coherent.

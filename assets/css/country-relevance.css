@@ -396,3 +396,95 @@
   overflow-wrap: anywhere;
 }
 .markdown-body .country-factors th:first-child { width: 26%; }
+
+.atlas-regional-stage {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 56px;
+  gap: .45rem;
+  align-items: center;
+}
+.atlas-region-rail {
+  position: relative;
+  align-self: stretch;
+  min-height: 214px;
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--ui-muted);
+}
+.atlas-ruler {
+  position: absolute;
+  inset: 16px 0 16px 15px;
+  background: linear-gradient(to bottom, var(--ui-border) var(--position), var(--ui-accent) var(--position)) left / 2px 100% no-repeat;
+  pointer-events: none;
+}
+.atlas-ruler span {
+  position: absolute;
+  left: 13px;
+  width: 19px;
+  text-align: right;
+  transform: translateY(-50%);
+}
+.atlas-ruler span::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -7px;
+  width: 6px;
+  border-top: 1px solid var(--ui-muted);
+}
+.atlas-ruler span.current {
+  color: var(--ui-accent);
+  font-weight: 800;
+}
+.atlas-ruler::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: var(--position);
+  transform: translate(-50%,-50%);
+  box-sizing: border-box;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 4px solid var(--ui-accent);
+  background: var(--ui-surface-alt);
+}
+.atlas-region-rail:has(:focus-visible) {
+  outline: 2px solid var(--ui-accent);
+  border-radius: 6px;
+}
+/* A 24px native thumb travels between the tick centers, inset 16px. */
+.atlas-region-rail .atlas-region-slider {
+  appearance: none;
+  opacity: 0;
+  position: absolute;
+  inset: 4px 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: calc(100% - 8px);
+  writing-mode: vertical-lr;
+  direction: rtl;
+  cursor: pointer;
+  touch-action: none;
+}
+.atlas-region-slider::-webkit-slider-thumb { appearance: none; width: 44px; height: 24px; }
+.atlas-region-slider::-moz-range-thumb { width: 44px; height: 24px; border: 0; }
+.atlas-merge {
+  margin-top: .45rem;
+  text-align: center;
+  color: var(--ui-muted);
+  font-size: .8rem;
+  line-height: 1.45;
+  min-height: 2.9em;
+  font-variant-numeric: tabular-nums;
+}
+@media(max-width:42rem) {
+  #atlas-new-final { padding: .5rem; }
+  .atlas-regional-stage { gap: .15rem; grid-template-columns: minmax(0,1fr) 44px; }
+  .atlas-region-rail { font-size: 12px; }
+  .atlas-ruler { left: 8px; }
+}
