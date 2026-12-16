@@ -2,7 +2,7 @@
 layout: post
 schema_type: Article
 seo_description: "How much of the universe could each human theoretically claim? Estimating our cosmic endowment in units of Earth-histories and solar masses."
-blurb: "If we split the universe evenly among everyone alive today, how much stuff do I get? And how much of it can I bring home?"
+blurb: "You get a galaxy! You get a galaxy! You get a galaxy! EVERYBODY GETS A GALAXY!"
 title: "All Time and Space as Well"
 date: 2026-12-16
 permalink: /cosmic-endowment/

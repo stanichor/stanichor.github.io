@@ -1,0 +1,25 @@
+.g20-chart .continent-legend {
+  display: flex;
+  gap: 0 1.4em;
+}
+.g20-chart .population-stage { margin: 0 0 12px; }
+.g20-chart .population-stage svg { cursor: zoom-in; }
+.g20-chart [data-country] { cursor: pointer; }
+.g20-chart .population-tip { box-sizing: border-box; min-width: 166px; }
+.g20-chart .population-tip strong { color: inherit; }
+.g20-chart .population-tip span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25em;
+}
+.g20-chart .population-tip span:last-child {
+  margin-top: 4px;
+  padding-top: 3px;
+  border-top: 1px solid #ffffff50;
+}
+.g20-chart .population-controls select { width: min(100%, 175px); }
+@container (max-width: 550px) {
+  .g20-chart .population-controls select { font-size: 16px; width: 100%; }
+  .g20-chart .continent-legend button { min-height: 42px; }
+}
+.g20-chart .population-stage { -webkit-tap-highlight-color: transparent; }
