@@ -1,0 +1,36 @@
+.im-ranks .vm-title { margin-bottom: 0; }
+.ir-panel { display:block; margin:1.4em 0 1em; font-size:clamp(13px,1.8cqi,17px); }
+.ir-head,.ir-body { display:grid; grid-template-columns:32% 1fr 32%; }
+.ir-head { align-items:center; padding-bottom:.45em; border-bottom:1px solid #cdd9e0; color:#51677a; font-weight:650; }
+.ir-head > span:first-child { text-align:right; }
+.ir-head > b { text-align:center; color:#142e46; font-size:1.18em; }
+.ir-body { position:relative; margin-top:.4em; }
+.ir-side { display:grid; grid-auto-rows:2.12em; }
+.ir-label { display:grid; grid-template-columns:1.65em 1fr auto; gap:.55em; align-items:center; line-height:1.1; }
+.ir-place { text-align:right; font-size:.9em; color:#51677a; }
+.ir-score { font-weight:700; color:var(--tone); }
+.ir-big .ir-name { font-weight:700; }
+.ir-captions { font-size:.8em; color:#51677a; display:flex; justify-content:space-between; margin:.6em 0; }
+.ir-arrows { position:relative; margin:0 6%; }
+.ir-arrows svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.ir-label,.ir-path { cursor:zoom-in; -webkit-tap-highlight-color:transparent; }
+.ir-label:focus-visible { outline:2px solid #142e46; outline-offset:1px; }
+.ir-label.ir-active { background:#edf4f7; }
+.ir-label.ir-active .ir-name { font-weight:700; }
+.ir-dim .ir-label:not(.ir-active) { opacity:.44; }
+.ir-dim .ir-path:not(.ir-active) { opacity:.18; }
+.im-ranks .vm-tip:not([hidden]) { font-size:13px; z-index:5; line-height:1.5; }
+@container (max-width: 650px) {
+  .ir-side { grid-auto-rows:3.3em; }
+  .ir-label { grid-template-columns:1.35em 1fr; gap:0 .32em; align-content:center; }
+  .ir-score { grid-column:2; font-size:.93em; margin-top:.19em; }
+  .ir-captions { display:none; }
+  .ir-head > span > span { display:block; font-weight:400; }
+  .ir-arrows { margin:0 10%; }
+  .ir-head,.ir-body { grid-template-columns:34% 1fr 34%; }
+  .ir-panel { font-size:clamp(11px,3.65cqi,14px); }
+}
+@container (max-width: 302px) {
+  .ir-head,.ir-body { grid-template-columns:38% 1fr 38%; }
+  .ir-label { font-size:10.5px; }
+}

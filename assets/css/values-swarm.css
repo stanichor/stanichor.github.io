@@ -1,0 +1,32 @@
+.im-swarm.vm-chart { cursor:default; }
+.im-swarm .vm-title { margin-bottom:6px; }
+.swarm-plot { display:block; position:relative; margin:12px 0 5px; cursor:zoom-in; font-size:14px; }
+.swarm-plot > span { position:absolute; }
+.swarm-dot { transform:translate(-50%,-50%); border-radius:50%; z-index:1; cursor:pointer; }
+.swarm-dot.active,.swarm-dot:focus-visible { outline:2px solid #142e46; outline-offset:1px; z-index:2; }
+.swarm-line { width:1px; background:#e4eaef; }
+.swarm-tick { transform:translateX(-50%); }
+.swarm-row { height:1px; background:#e4eaef; }
+.swarm-name { text-align:right; transform:translateY(-50%); }
+.im-swarm .vm-tip:not([hidden]) { text-align:left; width:390px; padding:10px 12px; z-index:4; }
+.im-swarm .vm-tip > * { display:block; }
+.im-swarm .vm-tip > span { margin-top:5px; }
+.im-swarm .vm-tip > span:last-child { font-size:13px; color:#d5f4ef; }
+@container (max-width: 580px) {
+  .swarm-plot { font-size:12px; }
+}
+
+.im-swarm .swarm-plot { -webkit-tap-highlight-color:transparent; }
+@container (max-width: 390px) {
+  .im-swarm .vm-tip > span:last-child { text-wrap:balance; }
+}
+.swarm-mean {
+  width:12px; transform:translate(-50%,-50%); cursor:pointer;
+  background:linear-gradient(#142e46,#142e46) center / 3px 100% no-repeat;
+}
+.swarm-mean:is(.active,:focus-visible) {
+  background-color:#142e4617; outline:1px solid #142e46; outline-offset:1px;
+}
+.swarm-average,.swarm-average-title { text-align:center; font-weight:700; }
+.swarm-average { transform:translateY(-50%); padding:7px 0; cursor:pointer; }
+.swarm-average.active { background:#edf4f7; }

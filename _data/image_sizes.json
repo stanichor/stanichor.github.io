@@ -3149,9 +3149,26 @@
     "sizes": []
   },
   "/assets/images/values-im/factor-corr-svs-pvq-bidr-pair-marginal.png": {
-    "width": 3189,
-    "height": 2624,
-    "hash": "29234895e2f05931",
+    "width": 2520,
+    "height": 1692,
+    "hash": "d9aded225ca72434",
+    "sizes": [
+      800,
+      1800
+    ]
+  },
+  "/assets/images/values-im/im-rankings.png": {
+    "width": 2200,
+    "height": 2376,
+    "hash": "9ace3ec902fbe589",
+    "sizes": [
+      800
+    ]
+  },
+  "/assets/images/values-im/im-swarm-by-value.png": {
+    "width": 2200,
+    "height": 1573,
+    "hash": "5ed4847c25b54fa1",
     "sizes": [
       800,
       1800
@@ -3171,6 +3188,15 @@
     "height": 961,
     "hash": "a0d5d079d1692caa",
     "sizes": []
+  },
+  "/assets/images/values-im/nine-ways-to-live.png": {
+    "width": 3600,
+    "height": 2970,
+    "hash": "910289a6b93bcafa",
+    "sizes": [
+      800,
+      1800
+    ]
   },
   "/assets/images/values-im/ordered_probit_im_cross_loading_histogram.png": {
     "width": 2100,

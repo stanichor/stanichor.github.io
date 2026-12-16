@@ -1,0 +1,42 @@
+.vm-chart {
+  position: relative;
+  cursor: zoom-in;
+  container-type: inline-size;
+  background: white;
+  color: #142e46;
+  padding: 3%;
+  font: 400 15px/1.35 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.vm-chart .vm-title, .vm-credit, .vm-legend { display:flex; align-items:center; }
+.vm-title { justify-content:space-between; gap:8px; margin-bottom:1em; }
+.vm-chart .vm-title a[href] { color:inherit; text-decoration:none; }
+.vm-chart .vm-expand { font-size:clamp(19px,2.65cqi,28px); line-height:1.2; font-weight:700; cursor:zoom-in; }
+.vm-chart .vm-expand img[hidden] { display:none; }
+.vm-download { display:grid; place-items:center; flex:0 0 36px; height:36px; border-radius:5px; }
+.vm-chart .vm-download[href]:is(:hover,:focus-visible) { background:#edf5f5; color:#00766f; }
+.vm-scroll { display:block; overflow-x:auto; scroll-padding-left:var(--label); }
+.vm-chart { --label:clamp(106px,20cqi,185px); }
+.vm-grid { display:block; min-width:calc(var(--label) + 13 * 40px); font-size:clamp(12px,1.65cqi,16px); }
+.vm-row { display:grid; grid-template-columns:var(--label) repeat(13,1fr); text-align:center; align-items:stretch; }
+.vm-col,.vm-label,.vm-cell { display:grid; align-items:center; line-height:1.14; }
+.vm-col { padding:6px 0; font-size:.92em; }
+.vm-label { position:sticky; left:0; z-index:1; text-align:right; background:white; padding:2px 7px 2px 0; }
+.vm-cell { -webkit-tap-highlight-color:transparent; min-height:clamp(33px,4.65cqi,50px); border:0.5px solid white; }
+.vm-cell.along { box-shadow:inset 0 0 0 1px #142e4666; }
+.vm-cell.selected,.vm-cell:focus-visible { outline:2px solid #142e46; outline-offset:-2px; box-shadow:inset 0 0 0 3px white; }
+.vm-chart .marked { font-weight:700; background:#e6eff6; }
+.vm-tip:not([hidden]) {
+  white-space:pre-line;
+  position:absolute; z-index:2; pointer-events:none; width:max-content; max-width:100%;
+  background:#162f44; color:white; font-size:14px; padding:5px 9px; border-radius:4px;
+  box-sizing:border-box; text-align:center;
+}
+.vm-legend { justify-content:center; gap:6px; margin:14px auto; font-size:13px; }
+.vm-scale { width:min(36%,180px); height:10px; }
+.vm-credit { border-top:1px solid #cdd9e0; color:#51677a; padding-top:10px; flex-wrap:wrap; gap:4px 10px; font-size:12px; }
+.vm-credit span { margin-left:auto; font-weight:700; }
+@container (max-width: 640px) {
+  .vm-grid { min-width:calc(var(--label) + 13 * 49px); font-size:13px; }
+  .vm-row:not(:first-child) { min-height:38px; }
+}
