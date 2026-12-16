@@ -1,0 +1,7 @@
+{%- if page.url == '/' and page.tagline -%}
+  {%- capture metadata -%}{% seo title=false %}{%- endcapture -%}
+{%- else -%}
+  {%- capture metadata -%}{% seo %}{%- endcapture -%}
+{%- endif -%}
+{% comment %}jekyll-seo-tag 2.8 emits imageObject with a lowercase i.{% endcomment %}
+{%- assign metadata = metadata | replace: '"@type":"imageObject"', '"@type":"ImageObject"' -%}

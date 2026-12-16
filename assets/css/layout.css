@@ -86,12 +86,14 @@
   .footnote-preview { display: none; }
 }
 
+.research-materials,
 .related-posts {
   margin-top: 2rem;
   padding-top: 1rem;
   border-top: 1px solid var(--site-border);
 }
 
+.research-materials .materials-title,
 #related-posts-title {
   margin-bottom: .625rem;
   color: var(--site-muted);
@@ -100,6 +102,16 @@
   letter-spacing: .12em;
   text-transform: uppercase;
 }
+
+.research-materials {
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+}
+
+.research-materials .materials-links a { margin-inline: .25em; }
+.research-materials .materials-links a:first-child { margin-left: 0; }
+
+.research-materials + .related-posts { margin-top: 1rem; }
 
 .related-posts a {
   display: flex;

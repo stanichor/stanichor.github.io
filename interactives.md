@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Interactives
+description: Explore interactive calculators, personality quizzes, statistical simulations, and data visualizations by Stanichor.
 permalink: /interactives/
 redirect_from:
   - /quizzes/

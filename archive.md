@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Archive
+description: Browse all of Stanichor’s research, essays, and statistical analyses in chronological order.
 permalink: /archive/
 ---
 <h1>All Posts</h1>

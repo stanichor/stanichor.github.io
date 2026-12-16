@@ -33,7 +33,7 @@ description: >-
   {% endfor %}
   {% assign interactives = site.interactives | sort: "date" | reverse %}
   <section class="home-category">
-    <h2>Interactives</h2>
+    <h2><a href="{{ '/interactives/' | relative_url }}">Interactives</a></h2>
     <ul>
       {% for interactive in interactives %}
         <li><a href="{{ interactive.url | relative_url }}">{{ interactive.title }}</a></li>

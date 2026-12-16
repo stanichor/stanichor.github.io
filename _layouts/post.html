@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-{%- capture metadata -%}{% seo %}{%- endcapture -%}
+{%- include seo-metadata.html -%}
 {% comment %}Changing seo.type directly drops mainEntityOfPage in jekyll-seo-tag 2.8.{% endcomment %}
 {%- if page.schema_type -%}
   {%- assign post_type = page.schema_type | jsonify | prepend: '"@type":' -%}
@@ -86,11 +86,14 @@
         </div>
       {% endif %}
       {% if content contains '<img ' %}{% include post-images.html %}{% else %}{{ content }}{% endif %}
+      {% if page.research.repository and page.research.revision %}
+        {% include research-materials.html %}
+      {% endif %}
       {% if page.related and page.related.size > 0 %}
         {% include related-posts.html %}
       {% endif %}
     </div>
-    <script defer onload="anchors.add()" src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script defer onload="window.anchors.add()" src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
     <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/image-viewer.js' | relative_url }}?v={{ site.github.build_revision }}" defer></script>
     {% if page.versions %}

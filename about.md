@@ -1,6 +1,7 @@
 ---
 layout: page
 title: About
+description: About Stanichor, an independent researcher and writer interested in psychometrics, intelligence, rationality, and artificial intelligence.
 permalink: /about/
 ---
 {% include about-content.md %}

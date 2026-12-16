@@ -7,6 +7,11 @@ title: "Do AI Benchmarks Measure the Same Thing Over Time?"
 date: 2026-09-15
 permalink: /benchmark-dif/
 category: ai-benchmarks
+research:
+  repository: https://github.com/stanichor/eci-temporal-invariance
+  revision: 3391112798bad3b7fa06b4a1e49011f9b5f85788
+  data: data
+  results: results
 related:
   - /psychometrics/
   - /livebench-factors/
@@ -198,7 +203,7 @@ In conclusion, the ECI remains a (very) useful summary of average benchmark perf
 
 I didn't begin with the final two-stage model. I started by reproducing Epoch's estimator as literally as possible, then changed one assumption at a time, to ensure I wasn't making any silly mistakes. Expand the steps below to follow the progression from the public ECI implementation to the two-stage model used in this post. (You *could* always just skip to the final model, but I think it's easier to go step-by-step.)
 
-The code, frozen data, and compact results for all six models are available in the [accompanying GitHub repository](https://github.com/stanichor/eci-temporal-invariance).
+The code, frozen data, and compact results for all six models are available in the [accompanying GitHub repository]({{ page.research.repository }}/tree/{{ page.research.revision }}).
 
 <details class="model-step" markdown="1">
 <summary><h4 id="bayesianizing-eci">1. Bayesianizing the ECI</h4></summary>

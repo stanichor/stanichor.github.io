@@ -5,14 +5,12 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+{%- include seo-metadata.html -%}
 {% if page.url == '/' and page.tagline %}
     <title>{{ site.title | escape }} | {{ page.tagline | escape }}</title>
-    {%- capture metadata -%}{% seo title=false %}{%- endcapture -%}
     {%- include author-metadata.html -%}
-    {{ metadata }}
-{% else %}
-    {% seo %}
 {% endif %}
+    {{ metadata }}
     {% feed_meta %}
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v={{ site.github.build_revision }}">
@@ -29,7 +27,7 @@
     <div class="site-content my-5 markdown-body{% if page.url == '/' %} home-index{% endif %}">
       {{ content }}
     </div>
-    <script defer onload="anchors.add()" src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script defer onload="window.anchors.add()" src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
     <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
   </body>
 </html>
