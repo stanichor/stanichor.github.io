@@ -10,7 +10,7 @@ category: rationalism-ea
 research:
   repository: https://github.com/stanichor/cosmic-endowment
   revision: bf00853fc88286b3e5543515823be004cf5541cc
-  results: results.json
+  results_file: results.json
 related:
   - /earring/
   - /game-theory/

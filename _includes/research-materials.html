@@ -1,9 +1,10 @@
 <nav class="research-materials" aria-labelledby="materials-title">
 {% assign base = page.research.repository | append: '/tree/' | append: page.research.revision %}
+{% assign files = page.research.repository | append: '/blob/' | append: page.research.revision %}
   <div id="materials-title" class="materials-title">Research materials</div>
   <div class="materials-links">
     <a href="{{ base | escape }}">Analysis code</a>
-    {% if page.research.data %} · <a href="{{ base | append: '/' | append: page.research.data | escape }}">Data</a>{% endif %}
-    {% if page.research.results %} · <a href="{{ base | append: '/' | append: page.research.results | escape }}">Results</a>{% endif %}
+    {% if page.research.data_file %} · <a href="{{ files | append: '/' | append: page.research.data_file | escape }}">Data</a>{% elsif page.research.data %} · <a href="{{ base | append: '/' | append: page.research.data | escape }}">Data</a>{% endif %}
+    {% if page.research.results_file %} · <a href="{{ files | append: '/' | append: page.research.results_file | escape }}">Results</a>{% elsif page.research.results %} · <a href="{{ base | append: '/' | append: page.research.results | escape }}">Results</a>{% endif %}
   </div>
 </nav>
