@@ -11,6 +11,11 @@ title: "Describing Your Movie Preferences"
 date: 2026-10-19
 permalink: /your-movie-preferences/
 categories:
+research:
+  repository: https://github.com/stanichor/movie-preferences
+  revision: 759922ac74d0b0670968fe222e229c6003a162ee
+  data: data
+  results: results
 related:
   - /movie-preferences/
   - /predicting-movie-ratings/
