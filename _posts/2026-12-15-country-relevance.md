@@ -2,7 +2,7 @@
 layout: post
 schema_type: [Article, ScholarlyArticle]
 seo_description: "A ranking of 197 countries by the attention they receive across 112 Wikipedia editions and Google Trends, with maps of regional interests."
-blurb: "Also, the best map of the world regions you'll ever see."
+blurb: "Also, the best map of the world's cultural regions you'll ever see."
 title: "Which Countries Do People Care About?"
 date: 2026-12-15
 last_modified_at: 2026-12-16
