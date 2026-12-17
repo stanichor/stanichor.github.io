@@ -1631,84 +1631,96 @@
       1800
     ]
   },
-  "/assets/images/movie-staying-power/exponential_vs_power_law.png": {
-    "width": 1800,
-    "height": 1584,
-    "hash": "f4b03b98f113bd1f",
+  "/assets/images/movie-staying-power/decay_comparison_linear.png": {
+    "width": 2640,
+    "height": 1782,
+    "hash": "4271f89ce14e08d0",
     "sizes": [
+      800,
+      1800
+    ]
+  },
+  "/assets/images/movie-staying-power/decay_components.png": {
+    "width": 2640,
+    "height": 1308,
+    "hash": "2d6a14cbc5c3a75b",
+    "sizes": [
+      800,
       1800
     ]
   },
   "/assets/images/movie-staying-power/frozen-explorer.png": {
     "width": 1600,
     "height": 960,
-    "hash": "9a65aab84d1c3410",
-    "sizes": []
+    "hash": "687f4033cf4c3912",
+    "sizes": [
+      1600
+    ]
   },
   "/assets/images/movie-staying-power/k_and_lambda_bma.png": {
-    "width": 1800,
-    "height": 1764,
-    "hash": "0e0815d15ca69788",
+    "width": 2400,
+    "height": 1605,
+    "hash": "ba9715ee75ccf5f6",
     "sizes": [
-      1800
+      800
     ]
   },
   "/assets/images/movie-staying-power/k_bma_overview.png": {
-    "width": 1800,
-    "height": 1584,
-    "hash": "05e78029304fd7a3",
+    "width": 2400,
+    "height": 2052,
+    "hash": "763b0468833ea0f1",
     "sizes": [
+      800,
       1800
     ]
   },
   "/assets/images/movie-staying-power/k_by_year.png": {
-    "width": 1800,
-    "height": 1260,
-    "hash": "cc87badb3727836d",
+    "width": 2400,
+    "height": 1635,
+    "hash": "c16e271379ef6ccd",
     "sizes": [
       800,
       1800
     ]
   },
   "/assets/images/movie-staying-power/lambda_by_year.png": {
-    "width": 1800,
-    "height": 1260,
-    "hash": "9d87f3bdca3806e4",
+    "width": 2400,
+    "height": 1635,
+    "hash": "82c4074fc907fc09",
     "sizes": [
       800,
       1800
     ]
   },
-  "/assets/images/movie-staying-power/log_peak_by_k.png": {
-    "width": 1800,
-    "height": 1260,
-    "hash": "52831999465dfb88",
+  "/assets/images/movie-staying-power/original_sequel_curves.png": {
+    "width": 2400,
+    "height": 1359,
+    "hash": "ce6db0b156197768",
     "sizes": [
-      800,
-      1800
-    ]
-  },
-  "/assets/images/movie-staying-power/log_peak_by_lambda.png": {
-    "width": 1800,
-    "height": 1260,
-    "hash": "800a4c4d4881ffc3",
-    "sizes": [
-      800,
-      1800
-    ]
-  },
-  "/assets/images/movie-staying-power/log_peak_histogram.png": {
-    "width": 1800,
-    "height": 1260,
-    "hash": "f0e18d078ba1212b",
-    "sizes": [
-      1800
+      800
     ]
   },
   "/assets/images/movie-staying-power/original_sequel_pairs.png": {
-    "width": 2800,
-    "height": 2700,
-    "hash": "4d32622f9120ff78",
+    "width": 2400,
+    "height": 2349,
+    "hash": "b28e529b50e855f4",
+    "sizes": [
+      800,
+      1800
+    ]
+  },
+  "/assets/images/movie-staying-power/peak_decay.png": {
+    "width": 2400,
+    "height": 1587,
+    "hash": "6ca2ddf425ba7a67",
+    "sizes": [
+      800
+    ]
+  },
+  "/assets/images/movie-staying-power/peak_rank_linear.png": {
+    "width": 2400,
+    "height": 1659,
+    "hash": "3cd5d171eae2ec03",
     "sizes": [
       800,
       1800

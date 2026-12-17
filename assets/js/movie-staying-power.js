@@ -1,9 +1,9 @@
 /* Saved posterior curves for the movie staying-power appendix. No dependencies. */
 (() => {
   'use strict';
-  const COLORS = ['var(--movie-series-0)', 'var(--movie-series-1)'];
+  const COLORS = ['#205fc7', '#c74917'];
   const NS = 'http://www.w3.org/2000/svg';
-  const DAY = 86400000;
+
 
   function validateMovie(data, entry) {
     if (data.version !== 2 || data.id !== entry.id || data.title !== entry.title
@@ -51,11 +51,10 @@
     const rough = span / Math.max(1, target);
     const power = 10 ** Math.floor(Math.log10(rough || 1));
     const fraction = rough / power;
-    return (fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10) * power;
+    return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(n => fraction <= n) * power;
   }
 
-  function domain(series, logarithmic, observed, width, interval = false) {
-    const end = Math.max(...series.map(film => film.last), 1);
+  function domain(series, logarithmic, observed, width, interval = false, end = Math.max(...series.map(film => film.last), 1)) {
     const values = [];
     for (const film of series) for (const p of film.points) {
       // Tiny exponential tails must not stretch the log axis by hundreds of orders.
@@ -66,21 +65,20 @@
     let low = Math.min(...values), high = Math.max(...values);
     let yTicks;
     if (logarithmic) {
-      const a = Math.floor(Math.log10(low)), b = Math.max(a + 1, Math.ceil(Math.log10(high)));
+      const a = Math.min(-1, Math.floor(Math.log10(low))), b = Math.max(a + 1, Math.ceil(Math.log10(high)));
       low = 10 ** a; high = 10 ** b;
       const stride = Math.max(1, Math.ceil((b - a) / 6));
       yTicks = [];
       for (let power = a; power <= b; power += stride) yTicks.push(10 ** power);
       if (yTicks[yTicks.length - 1] !== high) yTicks.push(high);
     } else {
-      const step = niceStep(high * 1.05, 5);
-      low = 0; high = Math.ceil(high * 1.05 / step) * step;
+      const step = niceStep(high, 5);
+      low = 0; high = Math.ceil(high / step) * step;
       yTicks = [];
       for (let value = 0; value <= high + step / 100; value += step) yTicks.push(value);
     }
-    const step = niceStep(end, width < 450 ? 4 : 7);
-    const xTicks = [];
-    for (let value = 0; value <= end; value += step) xTicks.push(value);
+    const count = width < 460 ? 4 : 8;
+    const xTicks = Array.from({length:count+1}, (_,i)=>Math.round(i*end/count));
     return { x: [0, end], y: [low, high], xTicks, yTicks };
   }
 
@@ -134,12 +132,19 @@
   async function mount(root, instance) {
     const get = name => root.querySelector(`[data-role="${name}"]`);
     const controls = get('controls'), first = get('movie'), second = get('compare');
-    const scale = get('scale'), units = get('units');
-    const chart = get('chart'), tooltip = get('tooltip'), legend = get('legend'), parameters = get('parameters');
+    const chart = get('chart'), legend = get('legend'), time = get('time'), limit = get('limit');
+    const parameters = get('parameters'), stats = get('stats'), results = get('results');
     const status = get('status'), retry = get('retry'), fallback = get('fallback'), note = get('note');
-    let catalog, version = 0, active = [], redraw = null;
+    const switches = {layout:'combined', scale:'linear', units:'own'};
+    const expanded = {combined:true, components:false};
+    const films = [...root.querySelectorAll('.curve-film')];
+    const hiddenMovies = new Set();
+    const enabled = new Set(['total']);
+    const labels = {total:'Total fit', exponential:'Hype', power:'Sustained', observed:'Weekly data', interval:'90% band'};
+    const headings = {total:'Total interest', exponential:'Transient attention', power:'Sustained attention'};
+    const kinds = ['exponential','power','total'];
+    let catalog, version = 0, active = [], plots = [], visible = [];
     const cache = new Map();
-    const hiddenMovies = new Set(), hiddenKinds = new Set(['observed', 'interval']);
     const catalogUrl = new URL(root.dataset.src, document.baseURI);
     const read = async url => {
       const response = await fetch(url);
@@ -162,211 +167,248 @@
       return cache.get(entry.id);
     }
 
-    function draw() {
-      const series = active.map(([entry, data]) => makeSeries(data, entry, units.value === 'shared'));
-      if (!series.length) return;
-      const visible = series.filter(movie => !hiddenMovies.has(movie.id));
-      const shows = kind => !hiddenKinds.has(kind);
-      chart.hidden = false;
-      const logarithmic = scale.value === 'log';
-      const width = Math.max(280, Math.round(chart.getBoundingClientRect().width));
-      const height = width < 500 ? 355 : 420;
-      const margin = { left: width < 500 ? 62 : 76, right: 15, top: 16, bottom: 54 };
-      const plotWidth = width - margin.left - margin.right;
-      const plotHeight = height - margin.top - margin.bottom;
-      const bounds = domain(visible.length ? visible : series, logarithmic, shows('observed'), width, shows('interval'));
-      const x = week => margin.left + (week / bounds.x[1]) * plotWidth;
-      const y = value => margin.top + plotHeight * (1 - (logarithmic
-        ? Math.log(value / bounds.y[0]) / Math.log(bounds.y[1] / bounds.y[0])
-        : value / bounds.y[1]));
-      const svg = svgNode('svg', { viewBox: `0 0 ${width} ${height}`, width, height,
-        role: 'group', 'aria-label': `Weekly movie interest: ${series.map(f => f.title).join(' and ')}. ${logarithmic ? 'Logarithmic' : 'Linear'} view.` });
-      svg.append(svgNode('title', {}, 'Observed interest, fitted baseline, and decay components'));
-      const defs = svgNode('defs'); const clip = svgNode('clipPath', { id: `movie-clip-${instance}` });
-      clip.append(svgNode('rect', { x: margin.left, y: margin.top, width: plotWidth, height: plotHeight }));
-      defs.append(clip); svg.append(defs);
-      const grid = svgNode('g', { class: 'movie-explorer-grid' });
-      for (const value of bounds.yTicks) {
-        const yy = y(value);
-        grid.append(svgNode('line', { x1: margin.left, x2: width - margin.right, y1: yy, y2: yy }));
-        svg.append(svgNode('line', { class: 'movie-explorer-tick', x1: margin.left - 4, x2: margin.left, y1: yy, y2: yy }));
-        svg.append(svgNode('text', { class: 'movie-explorer-tick-label', x: margin.left - 9, y: yy + 4, 'text-anchor': 'end' }, formatTick(value)));
-      }
-      for (const value of bounds.xTicks) {
-        const xx = x(value);
-        grid.append(svgNode('line', { x1: xx, x2: xx, y1: margin.top, y2: height - margin.bottom }));
-        svg.append(svgNode('line', { class: 'movie-explorer-tick', x1: xx, x2: xx, y1: height - margin.bottom, y2: height - margin.bottom + 4 }));
-        svg.append(svgNode('text', { class: 'movie-explorer-tick-label', x: xx, y: height - margin.bottom + 21, 'text-anchor': 'middle' }, String(value)));
-      }
-      svg.insertBefore(grid, defs);
-      svg.append(svgNode('text', { class: 'movie-explorer-axis-label', x: margin.left + plotWidth / 2,
-        y: height - 8, 'text-anchor': 'middle' }, 'Weeks since peak interest'));
-      const ylabel = units.value === 'shared' ? 'Interest (Frozen peak = 100)' : 'Interest (own peak = 100)';
-      svg.append(svgNode('text', { class: 'movie-explorer-axis-label',
-        transform: `translate(15,${margin.top + plotHeight / 2}) rotate(-90)`, 'text-anchor': 'middle' }, ylabel));
-      const curves = svgNode('g', { 'clip-path': `url(#movie-clip-${instance})` });
-      if (shows('interval')) for (const [index, movie] of series.entries()) {
-        if (!hiddenMovies.has(movie.id)) {
-          const band = svgNode('path', { d: bandPath(movie.points, x, y, logarithmic), opacity: .13,
-            'data-series': 'interval', 'data-movie': movie.id });
-          band.style.fill = COLORS[index];
-          curves.append(band);
-        }
-      }
-      for (const [index, movie] of series.entries()) {
-        if (hiddenMovies.has(movie.id)) continue;
-        const color = COLORS[index];
-        if (shows('observed')) {
-          const dots = svgNode('g', { opacity: .32, 'data-series': 'observed', 'data-movie': movie.id });
-          dots.style.fill = color;
-          for (const point of movie.points) if (point.observed !== null && (!logarithmic || point.observed > 0)) {
-            dots.append(svgNode('circle', { cx: x(point.week), cy: y(point.observed), r: 2.2 }));
-          }
-          curves.append(dots);
-        }
-        const fields = ['exponential', 'power', 'total'].filter(shows);
-        for (const field of fields) {
-          const line = svgNode('path', { d: linePath(movie.points, field, x, y, logarithmic), fill: 'none',
-            'stroke-width': field === 'total' ? 2.5 : 1.7,
-            'stroke-dasharray': field === 'exponential' ? '7 4' : field === 'power' ? '1 4' : '',
-            'stroke-linecap': 'round', 'data-series': field, 'data-movie': movie.id });
-          line.style.stroke = color;
-          curves.append(line);
-        }
-      }
-      svg.append(curves);
-      const cursor = svgNode('g', { hidden: '', 'pointer-events': 'none', 'clip-path': `url(#movie-clip-${instance})` });
-      const cursorLine = svgNode('line', { class: 'movie-explorer-cursor', y1: margin.top, y2: height - margin.bottom });
-      cursor.append(cursorLine); svg.append(cursor);
-      const overlay = svgNode('rect', { class: 'movie-explorer-overlay', x: margin.left, y: margin.top,
-        width: plotWidth, height: plotHeight, fill: 'transparent', tabindex: '0', role: 'slider',
-        'aria-label': 'Week to inspect. Use left and right arrow keys.', 'aria-valuemin': 0,
-        'aria-valuemax': bounds.x[1], 'aria-valuenow': 0 });
-      svg.append(overlay);
-      let selectedWeek = series[0].first;
 
-      function hide() { tooltip.hidden = true; cursor.setAttribute('hidden', ''); }
-      function inspect(week, clientY = margin.top + 12, announce = false) {
-        selectedWeek = Math.max(0, Math.min(bounds.x[1], Math.round(week)));
-        cursor.removeAttribute('hidden'); cursorLine.setAttribute('x1', x(selectedWeek)); cursorLine.setAttribute('x2', x(selectedWeek));
-        tooltip.replaceChildren(element('strong', '', `Week ${selectedWeek}`));
-        const spoken = [`Week ${selectedWeek}`];
-        for (const [i, movie] of series.entries()) {
-          if (hiddenMovies.has(movie.id)) continue;
-          const block = element('div', 'movie-explorer-tooltip-movie');
-          const name = element('strong', '', movie.title); name.style.setProperty('--film-color', COLORS[i]); block.append(name);
-          const point = movie.points[selectedWeek - movie.first];
-          if (!point) {
-            block.append(element('span', '', 'Outside fitted period'));
-            spoken.push(movie.title + ': Outside fitted period');
-          }
-          else {
-            const date = new Date(Date.parse(`${movie.peakDate}T00:00:00Z`) + selectedWeek * 7 * DAY);
-            block.append(element('span', 'movie-explorer-date', new Intl.DateTimeFormat('en-US', {
-              month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(date)));
-            const values = [];
-            for (const [kind, label] of [['total', 'Fitted total'], ['exponential', 'Exponential'], ['power', 'Power law'], ['observed', 'Observed']]) {
-              if (!shows(kind)) continue;
-              const text = `${label}: ${format(point[kind])}`;
-              block.append(element('span', '', text)); values.push(text);
-            }
-            if (shows('interval')) {
-              const interval = `90% interval: ${format(point.lower)}–${format(point.upper)}`;
-              block.append(element('span', '', interval)); values.push(interval);
-            }
-            spoken.push(`${movie.title}, ${date.toISOString().slice(0, 10)}: ${values.length ? values.join('; ') : 'all series hidden'}`);
-          }
-          tooltip.append(block);
+    const parameterFields = [
+      ['half_life', 'Hype half-life'], ['rate', 'Rate (λ)'],
+      ['power_exponent', 'Exponent (k)'], ['weight', 'Initial hype (w)']
+    ];
+
+    function parameterTable(stacked) {
+      const table = element('table');
+      const header = table.createTHead().insertRow(), body = table.createTBody();
+      function heading(row, title, color) {
+        const th = element('th', '', title);
+        th.scope = row === header ? 'col' : 'row';
+        if (color) th.style.color = color;
+        row.append(th);
+      }
+      function value(row, movie, key) {
+        const p = movie.parameters[key];
+        const cell = row.insertCell();
+        cell.textContent = format(p.median) + (key === 'half_life' ? ' wk' : '');
+        cell.append(element('small', '', format(p.lower_90) + '–' + format(p.upper_90)));
+      }
+      if (stacked) {
+        heading(header, 'Parameter');
+        for (const movie of visible) heading(header, movie.title, movie.color);
+        for (const [key, name] of parameterFields) {
+          const row = body.insertRow();
+          heading(row, name);
+          for (const movie of visible) value(row, movie, key);
         }
-        tooltip.hidden = false;
-        const availableWidth = chart.clientWidth || width;
-        const boxWidth = Math.min(300, availableWidth - 16);
-        tooltip.style.width = `${boxWidth}px`;
-        const left = x(selectedWeek) > availableWidth / 2 ? x(selectedWeek) - boxWidth - 14 : x(selectedWeek) + 14;
-        tooltip.style.left = `${Math.max(8, Math.min(availableWidth - boxWidth - 8, left))}px`;
-        const boxHeight = tooltip.getBoundingClientRect().height;
-        tooltip.style.top = `${Math.max(8, Math.min(height - boxHeight - 8, clientY))}px`;
-        overlay.setAttribute('aria-valuenow', selectedWeek);
-        overlay.setAttribute('aria-valuetext', spoken.join('. '));
-        get('readout').textContent = announce ? spoken.join('. ') : '';
-      }
-      overlay.addEventListener('pointermove', event => {
-        const box = svg.getBoundingClientRect();
-        const xx = (event.clientX - box.left) * width / box.width;
-        inspect((xx - margin.left) / plotWidth * bounds.x[1], (event.clientY - box.top) * height / box.height);
-      });
-      overlay.addEventListener('pointerleave', hide);
-      overlay.addEventListener('click', event => {
-        const box = svg.getBoundingClientRect();
-        inspect(((event.clientX - box.left) * width / box.width - margin.left) / plotWidth * bounds.x[1], margin.top + 12, true);
-      });
-      overlay.addEventListener('focus', () => inspect(selectedWeek, margin.top + 12, true));
-      overlay.addEventListener('blur', hide);
-      overlay.addEventListener('keydown', event => {
-        if (event.key === 'Escape') { hide(); return; }
-        const jumps = { ArrowLeft: -1, ArrowRight: 1, PageDown: 13, PageUp: -13 };
-        if (event.key === 'Home') { event.preventDefault(); inspect(0, margin.top + 12, true); }
-        else if (event.key === 'End') { event.preventDefault(); inspect(bounds.x[1], margin.top + 12, true); }
-        else if (event.key in jumps) { event.preventDefault(); inspect(selectedWeek + jumps[event.key], margin.top + 12, true); }
-      });
-      chart.querySelector('svg')?.remove(); chart.prepend(svg); tooltip.hidden = true;
-      const focusedKey = legend.contains(document.activeElement) ? document.activeElement.dataset.legendKey : null;
-      legend.replaceChildren();
-      function legendButton(key, label, hidden, toggle) {
-        const button = element('button', label);
-        button.type = 'button'; button.dataset.legendKey = key;
-        button.setAttribute('aria-pressed', String(!hidden));
-        button.title = 'Show or hide this series';
-        button.addEventListener('click', () => { toggle(); draw(); });
-        return button;
-      }
-      function toggle(set, key) { if (set.has(key)) set.delete(key); else set.add(key); }
-      for (const [i, movie] of series.entries()) {
-        const label = legendButton(movie.id, 'movie-explorer-film-label', hiddenMovies.has(movie.id), () => toggle(hiddenMovies, movie.id));
-        label.textContent = movie.title;
-        label.style.setProperty('--film-color', COLORS[i]); legend.append(label);
-      }
-      const styles = element('div', 'movie-explorer-styles');
-      const keys = [['total', 'Fitted total'], ['exponential', 'Exponential'], ['power', 'Power law'], ['observed', 'Weekly data'], ['interval', '90% credible band']];
-      const columns = keys.filter(([kind]) => shows(kind));
-      chartData.table(chart, 'Weekly movie interest (' + units.selectedOptions[0].text + ')',
-        ['Film', 'Week from peak', ...columns.map(([, label]) => label)],
-        () => visible.flatMap(movie => movie.points.map(point => [
-          movie.title, point.week, ...columns.map(([kind]) => kind === 'interval'
-            ? format(point.lower) + '–' + format(point.upper) : format(point[kind]))
-        ])));
-      for (const [kind, text] of keys) {
-        const label = legendButton(kind, 'movie-explorer-style', !shows(kind), () => toggle(hiddenKinds, kind));
-        label.append(element('i', `movie-explorer-swatch ${kind}`), document.createTextNode(text)); styles.append(label);
-      }
-      legend.append(styles); legend.hidden = false; chart.hidden = false; note.hidden = false;
-      if (focusedKey) legend.querySelector(`[data-legend-key="${focusedKey}"]`)?.focus({ preventScroll: true });
-      parameters.replaceChildren();
-      for (const [i, movie] of series.entries()) {
-        const card = element('section', 'movie-explorer-parameter-card');
-        const heading = element('h4', '', movie.title); heading.style.setProperty('--film-color', COLORS[i]);
-        card.append(heading);
-        const table = element('table', 'movie-explorer-parameter-table');
-        const head = element('thead'); const headings = element('tr');
-        for (const label of ['Parameter', 'Median', '90% interval']) {
-          const cell = element('th', '', label); cell.scope = 'col'; headings.append(cell);
+      } else {
+        heading(header, 'Movie');
+        for (const [, name] of parameterFields) heading(header, name);
+        for (const movie of visible) {
+          const row = body.insertRow();
+          heading(row, movie.title, movie.color);
+          for (const [key] of parameterFields) value(row, movie, key);
         }
-        head.append(headings); table.append(head);
-        const body = element('tbody');
-        for (const [key, label] of [['half_life', 'Exp. half-life (wk)'], ['rate', 'λ (per week)'], ['power_exponent', 'k'], ['weight', 'w']]) {
-          const p = movie.parameters[key], row = element('tr');
-          const name = element('th', '', label); name.scope = 'row';
-          row.append(name, element('td', '', format(p.median)), element('td', '', `${format(p.lower_90)}–${format(p.upper_90)}`));
-          body.append(row);
-        }
-        table.append(body); card.append(table); parameters.append(card);
       }
-      parameters.hidden = false;
-      fallback.hidden = true;
+      parameters.replaceChildren(table);
     }
+
+    function plot(panel, keys, bounds, height) {
+      const width = Math.max(180, panel.clientWidth);
+      const log = switches.scale === 'log';
+      const [low, high] = bounds.y;
+      const left = 12 + Math.max(3, ...bounds.yTicks.map(v => formatTick(v).length)) * 8;
+      const right = width - 14, top = 10, bottom = height - 29;
+      const x = week => left + week * (right - left) / bounds.x[1];
+      const y = value => bottom - (bottom - top) * (log ? Math.log(value / low) / Math.log(high / low) : value / high);
+      const id = 'movie-clip-' + instance + '-' + plots.length;
+      const svg = svgNode('svg', {viewBox:'0 0 ' + width + ' ' + height, role:'img',
+        'aria-label':panel.textContent + ' by week since peak for ' + visible.map(m=>m.title).join(' and ')});
+      const text = {fill:'#506980', 'font-size':width < 310 ? 12 : 13, 'font-weight':450};
+      for (const t of bounds.xTicks) {
+        svg.append(svgNode('line',{x1:x(t), x2:x(t), y1:top, y2:bottom+4, stroke:'#dbe6ef'}),
+          svgNode('text',{...text, x:x(t), y:bottom+21, 'text-anchor':'middle'}, t));
+      }
+      for (const v of bounds.yTicks) {
+        svg.append(svgNode('line',{x1:left-4, x2:right, y1:y(v), y2:y(v), stroke:v===low?'#a3bbcf':'#dbe6ef'}),
+          svgNode('text',{...text, x:left-7, y:y(v)+4, 'text-anchor':'end'}, formatTick(v)));
+      }
+      const clip = svgNode('clipPath', {id});
+      clip.append(svgNode('rect',{x:left-3, y:top-3, width:right-left+6, height:bottom-top+3}));
+      const layer = svgNode('g',{'clip-path':'url(#'+id+')'});
+      const markers = svgNode('g');
+      svg.append(clip, layer, markers);
+      if (keys.includes('total')) {
+        for (const {points,color} of visible) {
+          if (enabled.has('interval')) layer.append(svgNode('path',
+            {d:bandPath(points,x,y,log),fill:color,opacity:.14,'data-series':'interval'}));
+          if (enabled.has('observed')) {
+            const dots = svgNode('g', {fill:color,opacity:.52,'data-series':'observed'});
+            for (const p of points) if (p.observed !== null) {
+              dots.append(svgNode('circle',{cx:x(p.week),cy:y(p.observed),r:2.6}));
+            }
+            layer.append(dots);
+          }
+        }
+      }
+      for (const key of keys) for (const {points,color} of visible) {
+        const solid = key === 'total' || switches.layout === 'components';
+        layer.append(svgNode('path', {d:linePath(points,key,x,y,log), fill:'none', stroke:color,
+          'stroke-linejoin':'round','stroke-width':solid?3:2.1,'data-series':key,
+          'stroke-dasharray':solid?'none':key==='exponential'?'6 4':'2.5 3'}));
+      }
+      const numbers = element('div','curve-numbers');
+      panel.append(svg);
+      if (switches.layout === 'components') panel.append(numbers);
+      plots.push({keys, markers, numbers, x, y, low, top, bottom});
+    }
+
+    // Move the guides without rebuilding paths or changing the selected week on hover.
+    function readWeek() {
+      if (!visible.length) return;
+      const week = Number(time.value);
+      const title = 'Week ' + week;
+      get('week').textContent = title;
+      const point = movie => movie.points[week - movie.first];
+      const cell = (movie, key) => point(movie) ? format(point(movie)[key]) : '—';
+      const keys = plots.flatMap(p => p.keys).reverse();
+      if (enabled.has('observed')) keys.push('observed');
+      time.setAttribute('aria-valuetext', title + '. ' + visible.map(movie =>
+        movie.title + ' ' + keys.map(key => labels[key] + ' ' + cell(movie,key)).join(', ')).join('. '));
+      for (const plot of plots) {
+        const {markers, numbers, x, y, low, top, bottom} = plot;
+        markers.replaceChildren(svgNode('line', {x1:x(week), x2:x(week), y1:top, y2:bottom,
+          stroke:'#7892aa','stroke-width':1.2,'stroke-dasharray':'4 3'}));
+        numbers.replaceChildren();
+        for (const movie of visible) {
+          for (const key of plot.keys) {
+            const v = point(movie)?.[key];
+            if (v >= low) markers.append(svgNode('circle',{cx:x(week),cy:y(v),r:plot.keys.length===1||key==='total'?5:3.8,
+              stroke:'white','stroke-width':1.4,fill:movie.color}));
+          }
+          if (switches.layout === 'components') {
+            const value = element('strong','',cell(movie,plot.keys[0]));
+            value.style.color = movie.color;
+            value.setAttribute('aria-label',movie.title + ' ' + value.textContent);
+            numbers.append(value);
+          }
+        }
+      }
+      if (switches.layout !== 'combined') return;
+      const readout = chart.querySelector('.curve-read');
+      readout.replaceChildren(element('strong','',title));
+      for (const movie of visible) {
+        const block = element('div');
+        block.style.color = movie.color;
+        const date = new Date(movie.peakDate+'T00:00:00Z').toLocaleDateString('en-US',
+          {month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+        block.append(element('strong','',movie.title),element('small','','Peak week · '+date),
+          element('span','curve-value',cell(movie,keys[0])));
+        if (enabled.has('interval') && point(movie)) {
+          block.append(element('small','','90% CrI  '+cell(movie,'lower')+'–'+cell(movie,'upper')));
+        }
+        for (const key of keys.slice(1)) {
+          const row = element('div');
+          row.append(element('span','',labels[key]),element('b','',cell(movie,key)));
+          block.append(row);
+        }
+        readout.append(block);
+      }
+    }
+
+    function draw() {
+      if (!active.length) return;
+      const separate = switches.layout === 'components', shared = switches.units === 'shared';
+      const start = Math.max(...active.map(([m])=>m.first_week));
+      const longest = Math.max(...active.map(([m])=>m.last_week));
+      for (const option of limit.options) option.disabled = Number(option.value) <= start;
+      if (Number(limit.value) <= start) limit.value = '104';
+      const end = limit.value === 'all' ? longest : Math.min(longest, Number(limit.value));
+      time.max = end;
+      time.min = Math.min(...active.map(([m])=>m.first_week));
+      visible = [];
+      films.forEach((button,i) => {
+        const entry = active[i]?.[0];
+        const shown = entry && !hiddenMovies.has(i);
+        button.setAttribute('aria-pressed',String(!!shown));
+        button.disabled = !entry || (shown && active.length-hiddenMovies.size === 1);
+        button.title = entry ? entry.title : 'No comparison';
+        button.setAttribute('aria-label','Show '+button.title);
+        if (!shown) return;
+        const movie = makeSeries(active[i][1],entry,shared);
+        movie.color = COLORS[i];
+        movie.points = movie.points.filter(p=>p.week<=end);
+        visible.push(movie);
+      });
+      get('title').textContent = separate ? 'Hype, sustained attention and total interest' : 'How quickly does attention fade?';
+      note.textContent = (shared ? 'Frozen (2013) sets the scale at 100.' : 'Each movie’s observed peak is 100.')
+        + (separate ? ' The three panels use the same vertical scale.' : ' The fitted curves can start above or below it.');
+      for (const m of visible) if (m.first) note.textContent += ' '+m.title+' begins at week '+m.first+'.';
+      for (const button of legend.querySelectorAll('button')) {
+        button.hidden = separate && kinds.includes(button.value);
+        button.setAttribute('aria-pressed',enabled.has(button.value));
+      }
+      legend.lastElementChild.hidden = !separate;
+      chart.classList.toggle('curve-separate',separate);
+      const stacked = chart.getBoundingClientRect().width < 650;
+      const groups = separate ? kinds.map(key=>[key]) : [kinds.filter(key=>enabled.has(key))];
+      chart.replaceChildren();
+      const panels = groups.map(keys => {
+        const panel = element('div','curve-panel');
+        panel.append(element('strong','',separate ? headings[keys[0]] : 'Interest remaining ↑'));
+        chart.append(panel);
+        return panel;
+      });
+      if (!separate) chart.append(element('div','curve-read'));
+      // Retain the selected window when the longer movie is temporarily hidden.
+      const bounds = domain(visible, switches.scale === 'log', enabled.has('observed'),
+        panels[0].clientWidth, enabled.has('interval'), end);
+      plots = [];
+      panels.forEach((panel,i)=>plot(panel,groups[i],bounds,separate?(stacked?165:246):(stacked?235:294)));
+      readWeek();
+      parameterTable(stacked);
+      window.chartData?.table(stats,'Weekly interest ('+(shared?'Frozen peak':'own peak')+' = 100)',
+        ['Movie','Week','Total fit','Hype','Sustained','Lower 90%','Upper 90%','Weekly data'],
+        ()=>visible.flatMap(m=>m.points.map(p=>[m.title,p.week,...[p.total,p.exponential,p.power,p.lower,p.upper,p.observed].map(format)])));
+    }
+
+    for (const key of Object.keys(switches)) {
+      const buttons = get(key).querySelectorAll('button');
+      for (const button of buttons) button.addEventListener('click',()=>{
+        if (key === 'layout') {
+          expanded[switches.layout] = stats.open;
+          stats.open = expanded[button.value];
+        }
+        switches[key] = button.value;
+        for (const b of buttons) b.setAttribute('aria-pressed',b===button);
+        draw();
+      });
+    }
+    for (const [key,label] of Object.entries(labels)) {
+      const button = element('button');
+      button.type = 'button';
+      button.value = key;
+      button.append(element('i'),label);
+      button.addEventListener('click',()=>{
+        if (enabled.has(key)) {
+          if (kinds.includes(key) && kinds.filter(k=>enabled.has(k)).length === 1) return;
+          enabled.delete(key);
+          if (key === 'total') { enabled.delete('interval'); enabled.delete('observed'); }
+        } else {
+          enabled.add(key);
+          if (!kinds.includes(key)) enabled.add('total');
+        }
+        draw();
+      });
+      legend.append(button);
+    }
+    legend.append(element('strong','','Interest remaining ↑'));
+    films.forEach((button,i)=>button.addEventListener('click',()=>{
+      if (hiddenMovies.has(i)) hiddenMovies.delete(i);
+      else hiddenMovies.add(i);
+      draw();
+    }));
+    time.addEventListener('input',readWeek);
+    limit.addEventListener('change',draw);
 
     async function update() {
       const token = ++version;
+      results.hidden = true; active = []; hiddenMovies.clear();
       const ids = [first.value, second.value].filter(Boolean);
       const entries = ids.map(id => catalog.movies.find(movie => movie.id === id));
       if (entries.some(entry => !entry)) return;
@@ -376,9 +418,9 @@
         const data = await Promise.all(entries.map(film));
         if (token !== version) return;
         active = entries.map((entry, i) => [entry, data[i]]);
-        draw(); message('');
+        results.hidden = false; fallback.hidden = true; draw(); message('');
       } catch (error) {
-        if (token === version) message('Could not load these curves. Please try again.', true);
+        if (token === version) { active = []; results.hidden = true; message('Could not load these curves. Please try again.', true); }
       }
     }
 
@@ -388,18 +430,17 @@
         catalog = await read(catalogUrl);
         if (catalog.version !== 2 || !Array.isArray(catalog.movies) || catalog.movies.length !== 206
             || new Set(catalog.movies.map(movie => movie.id)).size !== 206) throw new Error('Invalid catalog');
-        first.replaceChildren(); second.replaceChildren(new Option('None', ''));
+        first.replaceChildren(); second.replaceChildren(new Option('No comparison', ''));
         for (const movie of catalog.movies) {
           first.append(new Option(movie.title, movie.id)); second.append(new Option(movie.title, movie.id));
         }
         first.value = catalog.movies.find(movie => movie.title === 'Frozen (2013)')?.id || catalog.movies[0].id;
-        second.value = ''; controls.hidden = false;
+        second.value = catalog.movies.find(m=>m.title==='Frozen II (2019)')?.id || ''; controls.hidden = false;
         await update();
-      } catch (error) { message('Could not load the movie catalog. Please try again.', true); }
+      } catch (error) { catalog = null; message('Could not load the movie catalog. Please try again.', true); }
     }
     first.addEventListener('change', () => { if (second.value === first.value) second.value = ''; update(); });
     second.addEventListener('change', update);
-    for (const control of [scale, units]) control.addEventListener('change', () => { if (active.length) draw(); });
     retry.addEventListener('click', () => catalog ? update() : initialize());
     if (typeof ResizeObserver !== 'undefined') {
       let lastWidth = 0;
@@ -408,6 +449,7 @@
         if (width && width !== lastWidth) { lastWidth = width; if (active.length) draw(); }
       }).observe(chart);
     } else {
+      let redraw;
       window.addEventListener('resize', () => { clearTimeout(redraw); redraw = setTimeout(() => { if (active.length) draw(); }, 100); });
     }
     await initialize();
