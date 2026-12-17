@@ -580,38 +580,35 @@
     ]
   },
   "/assets/images/have-movies-gotten-worse/loess_rating_by_release_year_with_90ci_zoomed.png": {
-    "width": 2200,
-    "height": 1300,
-    "hash": "a48333183e8a3af9",
+    "width": 2240,
+    "height": 1638,
+    "hash": "882ac9d22a4e38d1",
     "sizes": [
-      800,
-      1800
+      800
     ]
   },
   "/assets/images/have-movies-gotten-worse/loess_ratings_by_age_group.png": {
-    "width": 2200,
-    "height": 1300,
-    "hash": "b0a85dd752ffaec9",
+    "width": 2240,
+    "height": 1553,
+    "hash": "6cbb1d40cb5abd39",
     "sizes": [
       800
     ]
   },
   "/assets/images/have-movies-gotten-worse/ml25m_selection_and_full_catalog.png": {
-    "width": 2200,
-    "height": 1300,
-    "hash": "7b89d675719098f0",
+    "width": 2240,
+    "height": 1640,
+    "hash": "b45a03605b046833",
     "sizes": [
-      800,
-      1800
+      800
     ]
   },
   "/assets/images/have-movies-gotten-worse/movies_by_release_year.png": {
-    "width": 2200,
-    "height": 1300,
-    "hash": "daf8c9f094392432",
+    "width": 2240,
+    "height": 1553,
+    "hash": "baa9bfbe374c7409",
     "sizes": [
-      800,
-      1800
+      800
     ]
   },
   "/assets/images/jury-theorems/rounders-vs-non-rounders.png": {

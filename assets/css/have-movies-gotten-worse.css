@@ -1,95 +1,169 @@
-.media-taste {
-  margin: 28px 0;
-  padding: 20px;
-  border: 1px solid #d8dee4;
-  border-radius: 8px;
-  background: #fff;
-  color: #24292f;
+.site-content figure.release-plot {
+  margin: 1.6rem 0;
+  container-type: inline-size;
+  font: 400 15px/1.35 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
 }
-.media-taste .media-taste-title {
-  margin: 0 0 8px;
-  font-size: 1.2rem;
-  font-weight: 650;
-  line-height: 1.35;
+.release-plot img { display: block; width: 100%; }
+.release-plot .release-sheet {
+  background: white;
+  color: #142e46;
+  color-scheme: light;
+  padding: 3%;
+  border: 1px solid #c5d3df;
+  container-type: inline-size;
 }
-.media-taste button:focus-visible,
-.media-taste input:focus-visible,
-.media-taste-svg:focus-visible {
-  outline: 2px solid #0969da;
-  outline-offset: 3px;
+.release-content {
+  position: relative;
+  --heading-size: clamp(19px, 2.65cqi, 28px);
 }
-.media-taste-viewport { min-width: 0; position: relative; }
-.media-taste-svg {
+.release-plot .release-heading {
+  position: relative;
+  padding-right: 72px;
+  font-size: var(--heading-size);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.release-plot .release-note {
+  margin-top: 8px;
+  font-size: clamp(13px, 1.55cqi, 16px);
+  color: #516778;
+}
+.release-sheet button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+/* The table stays in reading order below the plot. Its toggle shares the download toolbar. */
+:root .site-content .release-content details.chart-data {
+  margin: 0;
+  --ui-text: #142e46;
+  --ui-muted: #516778;
+  --ui-surface-alt: #edf4fa;
+  --ui-border: #c5d3df;
+  --ui-accent: #00766f;
+}
+:root .site-content .release-content .chart-data > summary::before { content: none; }
+:root .site-content .release-content details.chart-data > summary,
+.release-sheet .release-save {
+  position: absolute;
+  right: -7px;
+  top: calc(.6 * var(--heading-size) - 18px);
+  padding: 0;
+  border-radius: 4px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: #516778;
+}
+:root .site-content .release-content details.chart-data > summary { right: 29px; }
+.release-sheet .chart-data-grid caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:root .site-content .release-content details.chart-data[open] > summary,
+:root .site-content .release-content details.chart-data > summary:hover,
+.release-sheet .release-save:hover { background: #edf5f5; color: #00766f; }
+.release-legend, .release-legend > *, .release-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.release-legend {
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 14px;
+  font-size: clamp(13px, 1.8cqi, 16px);
+}
+.release-key { background: var(--tone); width: 25px; height: 3px; }
+.release-key.dot { width: 10px; height: 10px; border-radius: 50%; }
+.release-key.fit { box-shadow: 0 0 0 4px #d8e7fb; height: 2px; }
+.release-sheet .release-toggle {
+  margin: 8px 0 0;
+  font-size: 14px;
+  cursor: pointer;
+  width: fit-content;
+}
+.release-toggle input { margin: 0; accent-color: #225fc5; }
+.release-stage { position: relative; margin-top: 15px; }
+.release-stage svg {
   display: block;
   width: 100%;
-  height: auto;
   overflow: visible;
-  font-family: inherit;
-  touch-action: pan-y;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
 }
-.media-taste-svg text { fill: #57606a; font-size: 12px; }
-.media-taste-svg .media-taste-axis-title { fill: #24292f; font-size: 13px; }
-.media-taste-svg .media-taste-credit { fill: #657680; font-size: 10px; }
-.media-taste-grid { stroke: #e5e7eb; stroke-width: 1; }
-.media-taste-axis { stroke: #8c959f; stroke-width: 1; }
-.media-taste-curve { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
-.media-taste-curve.is-muted { opacity: .18; }
-.media-taste-curve.is-selected { stroke-width: 3.2; }
-.media-taste-leader { fill: none; stroke-width: 1; opacity: .7; pointer-events: none; }
-.media-taste-leader.is-muted { opacity: .16; }
-.media-taste-direct-label { cursor: pointer; }
-.media-taste-direct-label rect { fill: transparent; }
-.media-taste-direct-label:hover rect,
-.media-taste-direct-label.is-selected rect { fill: #eaf2f7; }
-.media-taste-direct-label:focus-visible { outline: none; }
-.media-taste-direct-label:focus-visible rect { stroke: #0969da; stroke-width: 2; }
-.media-taste-direct-label.is-muted { opacity: .38; }
-.media-taste-svg .media-taste-direct-text { font-size: 11px; fill: #24485f; font-weight: 600; }
-.media-taste-annotation { pointer-events: none; }
-.media-taste-annotation line { stroke: #91a3af; stroke-width: 1; }
-.media-taste-svg .media-taste-annotation text { fill: #536773; font-size: 11px; }
-.media-taste-bar { fill: #7396a9; }
-.media-taste-bar.is-recent { fill: #205f82; }
-.media-taste-bar.is-selected { fill: #123f5a; }
-.media-taste-tooltip {
+.release-stage svg[role="group"] { cursor: default; }
+.release-stage :is([data-age-group], [data-age-label]) { cursor: pointer; }
+.release-sheet :focus-visible { outline: 2px solid #225fc5; outline-offset: 2px; }
+.release-stage svg:focus { outline: none; }
+.release-stage svg:focus-visible .release-year-axis { text-decoration: underline; }
+.release-credit {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #cdd9e0;
+  color: #51677a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.release-credit b { margin-left: auto; color: inherit; }
+.release-tip {
   position: absolute;
-  z-index: 1;
-  padding: 7px 10px;
-  border-radius: 4px;
-  background: #24292f;
-  color: #fff;
-  box-shadow: 0 2px 8px #0002;
-  font-size: .8rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
   pointer-events: none;
-}
-.media-taste-bar:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
-.media-taste figcaption,
-.media-taste-status {
-  margin: 10px 0 0;
-  color: #57606a;
-  font-size: .8rem;
+  z-index: 3;
+  background: #142e46;
+  color: white;
+  border-radius: 4px;
+  font-size: 13px;
   line-height: 1.5;
+  white-space: pre-line;
+  padding: 7px 10px;
+  max-width: 100%;
+  width: max-content;
+  box-sizing: border-box;
 }
-.media-taste figcaption p { margin: 0 0 5px; }
-.media-taste-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.media-taste-footer .media-taste-status { margin: 0; }
-.media-taste-download {
-  flex: 0 0 auto;
-  padding: 6px 10px;
-  border: 1px solid #d0d7de;
-  border-radius: 5px;
-  background: #f6f8fa;
-  color: #354852;
-  font: inherit;
-  font-size: .8rem;
-  cursor: pointer;
+#media-taste-overall .release-tip,
+#media-taste-histogram .release-tip {
+  background: #f5f9fc;
+  color: #142e46;
+  border: 1px solid #c5d3df;
+  padding: 5px 9px;
 }
-.media-taste-download:hover { background: #eaf2f7; }
-.media-taste-download:disabled { opacity: .6; cursor: wait; }
-.media-taste-download-error { color: #b42318; font-size: .8rem; }
-@media (max-width: 600px) {
-  .media-taste { margin: 22px 0; padding: 12px 8px; }
-  .media-taste-svg .media-taste-annotation text { font-size: 10px; }
+#media-taste-overall .release-tip:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 12px;
+  background: white;
+  color: #516778;
 }
+#media-taste-overall .release-tip b { color: #142e46; text-align: right; }
+#media-taste-overall .release-tip b:last-child { color: #225fc5; }
+/* Keep the selected year's values available to screen readers. */
+#media-taste-catalog .release-tip {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  top: 0;
+}
+@container (max-width: 470px) {
+  .release-legend { gap: 3px 14px; }
+  .release-key.fit { margin-left: 4px; }
+}
+.release-stage [data-age-label]:focus { outline: none; }
+.release-stage [data-age-label]:focus-visible text { text-decoration: underline; }
+.release-stage [data-age-label]:hover text { font-weight: 700; }
