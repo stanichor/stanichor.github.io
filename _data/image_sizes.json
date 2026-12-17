@@ -2399,26 +2399,24 @@
     ]
   },
   "/assets/images/pew-free-speech/factor_scores_cartesian.png": {
-    "width": 2530,
-    "height": 2090,
-    "hash": "80a70773a6998d61",
+    "width": 1800,
+    "height": 1818,
+    "hash": "fdff3abad979ff8b",
     "sizes": [
-      800,
       1800
     ]
   },
   "/assets/images/pew-free-speech/factor_structure.svg": {
-    "width": 1856,
-    "height": 1728,
-    "hash": "f3579b20d4efd5c0",
+    "width": 1152,
+    "height": 1042,
+    "hash": "032a57f001f1989f",
     "sizes": []
   },
   "/assets/images/pew-free-speech/one_factor_country_scores.png": {
-    "width": 2530,
-    "height": 3080,
-    "hash": "04c4050674a6e5e1",
+    "width": 1800,
+    "height": 2300,
+    "hash": "0d45043a2b956535",
     "sizes": [
-      800,
       1800
     ]
   },
