@@ -1037,12 +1037,9 @@
     }
     show(index);
     hide();
-    plot.onfocus = () => show(index);
+    plot.onfocus = () => { if (plot.matches(':focus-visible')) show(index); };
     plot.onblur = hide;
-    plot.onpointerdown = e => {
-      plot.focus({preventScroll:true});
-      inspect(e);
-    };
+    plot.onpointerdown = inspect;
     plot.onpointermove = inspect;
     plot.onpointerleave = e => { if (e.pointerType !== 'touch') hide(); };
     plot.onkeydown = e => {

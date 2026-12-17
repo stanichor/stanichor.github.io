@@ -196,16 +196,14 @@
 
 .kink-age-plot {
   position: relative;
-  min-height: 24rem;
 }
 
 .kink-age-plot svg {
   display: block;
   width: 100%;
   height: auto;
-  min-height: 24rem;
   overflow: visible;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
 }
 
 .kink-age-grid-minor {
@@ -483,7 +481,6 @@
 .kink-contrast-plot {
   position: relative;
   max-width: 46rem;
-  min-height: 30rem;
   margin: 0 auto;
 }
 
@@ -491,9 +488,8 @@
   display: block;
   width: 100%;
   height: auto;
-  min-height: 30rem;
   overflow: visible;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
 }
 
 .kink-contrast-point {
@@ -555,13 +551,6 @@
     margin-top: 0.7rem;
   }
 
-  .kink-age-plot,
-  .kink-age-plot svg,
-  .kink-contrast-plot,
-  .kink-contrast-plot svg {
-    min-height: 20rem;
-  }
-
   .kink-age-footnote {
     padding: 0 0.25rem;
   }
@@ -576,6 +565,23 @@
 
   .kink-contrast-variance-legend {
     grid-template-columns: 1fr;
+  }
+
+  .kink-age-tooltip {
+    position: static;
+    margin-top: 0.5rem;
+    min-width: 0;
+    max-width: none;
+    padding: 0.6rem;
+    box-shadow: none;
+  }
+
+  .kink-contrast-tooltip-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .kink-age-tooltip-row {
+    grid-template-columns: 0.7rem 4.8rem minmax(0, 1fr);
   }
 }
 

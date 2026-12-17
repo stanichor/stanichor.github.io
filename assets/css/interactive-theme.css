@@ -93,6 +93,11 @@
   .tailcalled-correlations, .tailcalled-factor, .values-im-explorer
 ) :focus-visible { outline-color: var(--ui-muted); }
 
+/* SVGs can get a browser outline even on pointer focus. Keep keyboard cues. */
+.site-content :where(svg, svg *, canvas, [role="slider"]):focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* Components with their own color variables. */
 :root .site-content .benchmark-dif-interactive {
   --bdi-ink: var(--ui-text);
@@ -717,7 +722,7 @@
 }
 /* Tint the existing hit area without changing its width or pointer target. */
 @media (hover: hover) {
-  .site-content :is(.task-information-curve-hit, .rating-information-curve-hit):hover:not(:focus-visible) {
+  .site-content :is(.task-information-curve-hit, .rating-information-curve-hit).is-nearest:not(:focus-visible) {
     stroke: var(--site-link);
     stroke-opacity: .14;
   }

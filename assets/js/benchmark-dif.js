@@ -134,7 +134,7 @@
     const kind = state.kind;
     hoverLayer.replaceChildren(
       svgElement("line", {
-        x1: x(row[0]), x2: x(row[0]), y1: 24, y2: 474,
+        x1: x(row[0]), x2: x(row[0]), y1: 24, y2: hoverLayer.ownerSVGElement.viewBox.baseVal.height - 56,
         class: "benchmark-dif-hover-line"
       }),
       svgElement("circle", {
@@ -190,9 +190,9 @@
     const epochValue = state.kind === "difficulty"
       ? state.benchmark.epoch_difficulty
       : state.benchmark.epoch_discrimination;
-    const width = 960;
-    const height = 530;
-    const margin = { top: 24, right: 20, bottom: 56, left: 78 };
+    const width = Math.min(960, state.plot.clientWidth || 960);
+    const height = Math.max(312, Math.round(width * 530 / 960));
+    const margin = { top: 24, right: 34, bottom: 56, left: width < 480 ? 66 : 78 };
     const innerRight = width - margin.right;
     const innerBottom = height - margin.bottom;
     const allValues = series.flatMap(function (row) { return [row[2], row[3]]; });
@@ -227,19 +227,15 @@
       });
     }
 
-    const monthTicks = [];
-    for (let month = 0; month < dataset.months.length; month += 6) monthTicks.push(month);
-    if (monthTicks[monthTicks.length - 1] !== dataset.months.length - 1) {
-      const lastMonth = dataset.months.length - 1;
-      // A final month just one or two positions after the last six-month tick
-      // produces overlapping labels (for example, Aug 2026 and Sep 2026).
-      // Replace that nearby tick so the endpoint remains explicit and legible.
-      if (lastMonth - monthTicks[monthTicks.length - 1] < 3) {
-        monthTicks[monthTicks.length - 1] = lastMonth;
-      } else {
-        monthTicks.push(lastMonth);
-      }
+    // Keep both endpoints and allow room for a full month and year at each tick.
+    const lastMonth = dataset.months.length - 1;
+    const capacity = Math.max(1, Math.floor((innerRight - margin.left) / 76));
+    const step = Math.max(6, Math.ceil(lastMonth / capacity / 6) * 6);
+    const monthTicks = [0];
+    for (let month = step; month < lastMonth; month += step) {
+      if (innerRight - x(month) >= 72) monthTicks.push(month);
     }
+    monthTicks.push(lastMonth);
     monthTicks.forEach(function (month) {
       grid.appendChild(svgElement("line", {
         x1: x(month), x2: x(month), y1: margin.top, y2: innerBottom,
@@ -289,8 +285,7 @@
     });
 
     function rowFromPointer(event) {
-      const bounds = svg.getBoundingClientRect();
-      const pointerX = ((event.clientX - bounds.left) / bounds.width) * width;
+      const pointerX = chartData.plotPoint(svg, event).x;
       const month = Math.round(((pointerX - margin.left) / (innerRight - margin.left)) * (dataset.months.length - 1));
       return series.reduce(function (best, row) {
         return !best || Math.abs(row[0] - month) < Math.abs(best[0] - month) ? row : best;
@@ -383,6 +378,7 @@
     });
     trendStates.push(state);
     selectBenchmark(state, root.dataset.defaultBenchmark);
+    chartData.watchWidth(state.plot, () => renderTrend(state));
   }
 
   function renderScatterTooltip(entry, tooltip, hoverLayer, x, y, width, announce = true) {
@@ -423,9 +419,11 @@
   }
 
   function renderScatter() {
-    const width = 720;
-    const height = 700;
-    const margin = { top: 24, right: 28, bottom: 84, left: 92 };
+    const width = Math.min(720, scatterState.plot.clientWidth || 720);
+    const compact = width < 480;
+    const height = Math.max(300, width - 20);
+    const margin = compact ? { top: 16, right: 24, bottom: 58, left: 62 }
+      : { top: 24, right: 28, bottom: 84, left: 92 };
     const innerRight = width - margin.right;
     const innerBottom = height - margin.bottom;
     const plotted = dataset.benchmarks.filter(function (benchmark) {
@@ -462,6 +460,8 @@
             x1: scale(value), x2: scale(value), y1: margin.top, y2: innerBottom,
             class: className
           }));
+          const stride = Math.ceil(count * 50 / (innerRight - margin.left));
+          if ((index - count / 2) % stride !== 0) continue;
           addText(grid, formatTick(value), {
             x: scale(value), y: innerBottom + 22, "text-anchor": "middle",
             class: "benchmark-dif-axis-text"
@@ -480,11 +480,11 @@
     }
     addTicks(xDomain, x, true);
     addTicks(yDomain, y, false);
-    addText(grid, "Average discrimination change per month", {
-      x: (margin.left + innerRight) / 2, y: height - 16,
+    addText(grid, compact ? "Discrimination change/month" : "Average discrimination change per month", {
+      x: compact ? width / 2 : (margin.left + innerRight) / 2, y: height - 16,
       "text-anchor": "middle", class: "benchmark-dif-axis-label"
     });
-    addText(grid, "Average difficulty change (EDI/month)", {
+    addText(grid, compact ? "Difficulty change (EDI/month)" : "Average difficulty change (EDI/month)", {
       x: 18, y: (margin.top + innerBottom) / 2, "text-anchor": "middle",
       transform: "rotate(-90 18 " + ((margin.top + innerBottom) / 2) + ")",
       class: "benchmark-dif-axis-label"
@@ -498,16 +498,14 @@
         y: y(benchmark.change.difficulty_edi_per_month)
       };
       points.appendChild(svgElement("circle", {
-        cx: entry.x, cy: entry.y, r: 4.5,
+        cx: entry.x, cy: entry.y, r: compact ? 3.5 : 4.5,
         class: "benchmark-dif-scatter-point"
       }));
       return entry;
     });
 
     function nearestEntry(event) {
-      const bounds = svg.getBoundingClientRect();
-      const pointerX = ((event.clientX - bounds.left) / bounds.width) * width;
-      const pointerY = ((event.clientY - bounds.top) / bounds.height) * height;
+      const { x: pointerX, y: pointerY } = chartData.plotPoint(svg, event);
       return entries.reduce(function (best, entry) {
         const distance = (entry.x - pointerX) ** 2 + (entry.y - pointerY) ** 2;
         return !best || distance < best.distance ? { entry: entry, distance: distance } : best;
@@ -522,7 +520,7 @@
     overlay.addEventListener("pointermove", function (event) {
       renderScatterTooltip(nearestEntry(event), tooltip, hoverLayer, x, y, width, false);
     });
-    overlay.addEventListener("pointerdown", function (event) {
+    overlay.addEventListener("click", function (event) {
       const entry = nearestEntry(event);
       renderScatterTooltip(entry, tooltip, hoverLayer, x, y, width);
       trendStates.forEach(function (state) {
@@ -603,6 +601,7 @@
       hoverIndex: null
     };
     renderScatter();
+    chartData.watchWidth(scatterState.plot, renderScatter);
   }
 
   const dataUrl = (trendRoots[0] || scatterRoot).dataset.dataUrl;

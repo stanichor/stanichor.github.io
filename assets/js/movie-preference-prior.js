@@ -36,8 +36,9 @@
   }
 
   function drawChart(dimension) {
-    const width = 720;
-    const leftMargin = 51;
+    const width = Math.min(720, chart.parentElement.clientWidth || 720);
+    chart.setAttribute('viewBox', `0 0 ${width} 238`);
+    const leftMargin = width < 480 ? 38 : 51;
     const rightMargin = 24;
     const baseline = 181;
     const height = 147;
@@ -90,12 +91,16 @@
       const label = svgElement('text', {
         class: 'preference-prior-tick-label',
         x: leftMargin - 10, y: position + 4, 'text-anchor': 'end',
-        'font-size': 11, 'font-family': 'sans-serif',
+        'font-size': 12, 'font-family': 'sans-serif',
       });
       label.textContent = tick === 0 ? '0' : value.toFixed(densityDecimals);
       parts.push(label);
     }
-    for (const value of ticks) {
+    // Thin labels around zero without changing the domain or the grid.
+    const step = (width - leftMargin - rightMargin) / (ticks.length - 1);
+    const stride = Math.max(1, Math.ceil((tickDecimals > 1 ? 43 : 36) / step));
+    const zero = ticks.findIndex(value => Math.abs(value) < 1e-9);
+    for (const [index, value] of ticks.entries()) {
       const position = x(value);
       parts.push(svgElement('line', {
         class: 'preference-prior-grid',
@@ -107,6 +112,7 @@
         x1: position, x2: position, y1: baseline, y2: baseline + 5,
         'stroke-width': 1,
       }));
+      if ((index - zero) % stride !== 0) continue;
       const label = svgElement('text', {
         class: 'preference-prior-tick-label',
         x: position, y: baseline + 22, 'text-anchor': 'middle',
@@ -118,7 +124,7 @@
     const densityLabel = svgElement('text', {
       class: 'preference-prior-tick-label',
       x: leftMargin, y: 20,
-      'font-size': 11, 'font-family': 'sans-serif',
+      'font-size': 12, 'font-family': 'sans-serif',
     });
     densityLabel.textContent = 'Density';
     parts.push(densityLabel);
@@ -252,6 +258,7 @@
           show(index, false);
         }
       });
+      chartData.watchWidth(chart.parentElement, () => drawChart(dimensions[Number(select.value)]));
       const initial = document[selectionKey];
       show(Number.isInteger(initial) && initial >= 0 && initial < dimensions.length ? initial : 0, false);
     })

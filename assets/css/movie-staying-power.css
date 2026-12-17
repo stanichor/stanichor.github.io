@@ -131,8 +131,27 @@
 .decay-table.vertical > span > span:last-child {color:var(--orange)}
 .decay-table.vertical > span:last-child {background:#edf4fa; font-weight:700}
 
-:root .site-content .decay-model .chart-data {color-scheme:light; --ui-text:#112e48; --ui-muted:#506980; --ui-surface:#fff; --ui-border:#dce6ef}
-:root .site-content .decay-model .chart-data :is(summary,caption) {color:var(--ink)}
+.movie-math .decay-model:has(.chart-data) {
+  --table-position: absolute;
+  --toolbar-offset: calc(.6 * clamp(19px, 2.65cqi, 28px) - 18px);
+  --table-top: calc(1rem + var(--toolbar-offset));
+  --table-right: calc(3% + 29px);
+  padding-top: 1rem;
+}
+.movie-math .decay-model:has(.chart-data) .relevance-title { padding-right: 72px; }
+:root .site-content .movie-math .decay-model:has(.chart-data) .relevance-download {
+  top: var(--toolbar-offset);
+}
+.curve-explorer:has(.chart-data) .chart-data { --table-top: max(3px, 2.6cqi - 3px); }
+:root .site-content :is(.decay-model, .curve-explorer) .chart-data {
+  color-scheme: light;
+  --ui-text: #112e48;
+  --ui-muted: #506980;
+  --ui-surface: #fff;
+  --ui-surface-alt: #edf4fa;
+  --ui-border: #c5d3df;
+  --ui-accent: #00598e;
+}
 @container (min-width: 460px) and (max-width:599px) {
   .decay-panel {grid-template-columns: 1fr 305px}
 }
@@ -220,7 +239,6 @@
 :root .site-content .curve-explorer table :is(tr,td,th) {
   color:var(--ink); background:white; border-color:var(--grid);
 }
-:root .site-content .curve-explorer .chart-data :is(summary,caption) {color:var(--muted); font-size:13px}
 .curve-explorer .curve-stats :is(th,td) {text-align:right; padding:7px 6px; font-weight:630; vertical-align:middle}
 .curve-explorer .curve-stats th {font-size:13px}
 .curve-explorer .curve-stats :is(th,td):first-child {text-align:left; padding-left:0; max-width:230px}

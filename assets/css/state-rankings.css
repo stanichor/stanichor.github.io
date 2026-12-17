@@ -97,6 +97,7 @@
 .sr-focus-control { min-width: 12rem; max-width: 15rem; }
 
 .sr-map-wrap {
+  container-type: inline-size;
   position: relative;
   overflow: hidden;
   margin-top: 1rem;
@@ -114,6 +115,16 @@
 .sr-dc-dot.is-selected { stroke: #000; stroke-width: 1.8; }
 .sr-selection-outline { fill: none; stroke: #000; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
 .sr-map-inset-label { fill: #607b7e; font-size: 13px; font-weight: 700; letter-spacing: .08em; pointer-events: none; }
+/* The two inset labels share the map's 705-unit viewBox. */
+@container (max-width: 560px) {
+  .sr-map-inset-label { font-size: 18px; }
+}
+@container (max-width: 410px) {
+  .sr-map-inset-label { font-size: 26px; }
+}
+@container (max-width: 280px) {
+  .sr-map-inset-label { font-size: 33px; }
+}
 .sr-tooltip {
   position: absolute;
   z-index: 5;

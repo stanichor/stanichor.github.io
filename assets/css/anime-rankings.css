@@ -70,6 +70,7 @@
 }
 
 .markdown-body .anime-rankings-summary {
+  scroll-margin-top: 1rem;
   margin: .4rem 0 .75rem;
   color: #5a6e79;
   font-size: .88rem;

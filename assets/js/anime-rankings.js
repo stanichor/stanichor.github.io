@@ -163,8 +163,16 @@
     mode = event.target.value;
     filter();
   });
-  previous.addEventListener('click', () => { page -= 1; draw(); });
-  next.addEventListener('click', () => { page += 1; draw(); });
+  function changePage(delta) {
+    page += delta;
+    draw();
+    summary.tabIndex = -1;
+    summary.focus({ preventScroll: true });
+    summary.scrollIntoView({ block: 'start' });
+  }
+
+  previous.addEventListener('click', () => changePage(-1));
+  next.addEventListener('click', () => changePage(1));
 
   fetch(root.dataset.src)
     .then((response) => {

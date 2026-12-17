@@ -732,10 +732,9 @@ The seven task-factor information curves are overlaid on the same axes, so their
     background: #fff;
     overflow: hidden;
   }
-  .task-information-viewport { overflow-x: auto; }
   .task-information-viewport > a { display: block; }
   .task-information-viewport img { display: block; width: 100%; height: auto; }
-  .task-information-svg { display: block; min-width: 730px; width: 100%; height: auto; }
+  .task-information-svg { display: block; width: 100%; height: auto; }
   .task-information-controls {
     display: flex;
     flex-wrap: wrap;
@@ -777,6 +776,8 @@ The seven task-factor information curves are overlaid on the same axes, so their
   .task-information-strip-baseline { stroke: #cbd5e1; stroke-width: 1; }
   .task-information-interval { stroke: #1e3a8a; stroke-width: 2.5; opacity: 0.42; }
   .task-information-tick { stroke: #1e3a8a; stroke-width: 2.5; }
+  .task-information-selected-guide, .task-information-selected-point,
+  .task-information-interval { pointer-events: none; }
   .task-information-marker { cursor: pointer; }
   .task-information-hitbox { fill: transparent; stroke: transparent; stroke-width: 2; }
   .task-information-marker:hover .task-information-tick,

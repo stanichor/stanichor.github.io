@@ -261,8 +261,6 @@
   .preference-prior-controls { flex-wrap: wrap; }
   .preference-prior-controls label { width: 100%; }
   .preference-prior-controls select { max-width: none; }
-  .preference-prior-chart-wrap { overflow-x: auto; }
-  .preference-prior-chart-wrap svg { min-width: 600px; }
   .preference-prior-legend { margin-left: 1.5rem; }
   .markdown-body .preference-prior-axis-note { margin-left: 1.5rem; }
 }

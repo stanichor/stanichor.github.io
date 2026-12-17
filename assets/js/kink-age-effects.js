@@ -228,7 +228,7 @@
       x1: x(age),
       x2: x(age),
       y1: 24,
-      y2: 484,
+      y2: hoverLayer.ownerSVGElement.viewBox.baseVal.height - 56,
       class: "kink-age-hover-line"
     }));
 
@@ -280,9 +280,9 @@
   function renderChart() {
     if (!selectedItem) return;
 
-    const width = 960;
-    const height = 540;
-    const margin = { top: 24, right: 20, bottom: 56, left: 76 };
+    const width = Math.min(960, plot.clientWidth || 960);
+    const height = Math.max(320, Math.round(width * 540 / 960));
+    const margin = { top: 24, right: 16, bottom: 56, left: width < 480 ? 62 : 76 };
     const innerRight = width - margin.right;
     const innerBottom = height - margin.bottom;
     const x = linearScale(20, 60, margin.left, innerRight);
@@ -303,7 +303,7 @@
     tooltip.hidden = true;
 
     for (let age = 20; age <= 60; age += 1) {
-      const major = age % 5 === 0;
+      const major = age % (width < 360 ? 10 : 5) === 0;
       grid.appendChild(svgElement("line", {
         x1: x(age),
         x2: x(age),
@@ -412,8 +412,7 @@
 
     function showFromPointer(event) {
       if (!availableAges.length) return;
-      const bounds = svg.getBoundingClientRect();
-      const svgX = ((event.clientX - bounds.left) / bounds.width) * width;
+      const svgX = chartData.plotPoint(svg, event).x;
       const estimatedAge = 20 + ((svgX - margin.left) / (innerRight - margin.left)) * 40;
       renderTooltip(tooltip, hoverLayer, selectedItem, nearestValue(availableAges, estimatedAge), x, y, width, event.type === "pointerdown");
     }
@@ -485,8 +484,9 @@
     return { minimum: -limit, maximum: limit, step: step };
   }
 
-  function contrastAxisLabel(key) {
+  function contrastAxisLabel(key, compact) {
     const definition = CONTRASTS[key];
+    if (compact) return definition.negative + "  ←  0  →  " + definition.positive;
     return definition.negative + "  ←  " + definition.label + "  →  " + definition.positive;
   }
 
@@ -545,7 +545,7 @@
     hoverLayer.replaceChildren(svgElement("circle", {
       cx: x(values[view.x]),
       cy: y(values[view.y]),
-      r: 7,
+      r: width < 430 ? 4.5 : 7,
       class: "kink-contrast-hover-point"
     }));
     tooltip.replaceChildren();
@@ -603,9 +603,11 @@
   function renderContrastChart() {
     if (!dataset) return;
 
-    const width = 700;
-    const height = 700;
-    const margin = { top: 24, right: 28, bottom: 86, left: 86 };
+    const width = Math.min(700, contrastPlot.clientWidth || 700);
+    const height = width;
+    const compact = width < 430;
+    const margin = compact ? { top: 14, right: 14, bottom: 64, left: 64 }
+      : { top: 24, right: 28, bottom: 86, left: 86 };
     const innerRight = width - margin.right;
     const innerBottom = height - margin.bottom;
     const view = CONTRAST_VIEWS[selectedContrastView];
@@ -646,7 +648,7 @@
         y2: y(value),
         class: isZero ? "kink-age-zero" : (major ? "kink-age-grid-major" : "kink-age-grid-minor")
       }));
-      if (major) {
+      if (major && (width >= 286 || (index - tickCount / 2) % 4 === 0)) {
         addText(grid, formatTick(value), {
           x: x(value),
           y: innerBottom + 22,
@@ -676,13 +678,13 @@
       y2: innerBottom,
       class: "kink-age-axis"
     }));
-    addText(grid, contrastAxisLabel(view.x), {
+    addText(grid, contrastAxisLabel(view.x, compact), {
       x: (margin.left + innerRight) / 2,
       y: height - 18,
       "text-anchor": "middle",
       class: "kink-age-axis-label"
     });
-    addText(grid, contrastAxisLabel(view.y), {
+    addText(grid, contrastAxisLabel(view.y, compact), {
       x: 19,
       y: (margin.top + innerBottom) / 2,
       "text-anchor": "middle",
@@ -695,7 +697,7 @@
       points.appendChild(svgElement("circle", {
         cx: x(values[view.x]),
         cy: y(values[view.y]),
-        r: 4.5,
+        r: compact ? 3 : 4.5,
         class: "kink-contrast-point"
       }));
       return {
@@ -712,7 +714,7 @@
       points.appendChild(svgElement("circle", {
         cx: selectedEntry.x,
         cy: selectedEntry.y,
-        r: 7,
+        r: compact ? 4.5 : 7,
         class: "kink-contrast-selected-point"
       }));
     }
@@ -723,9 +725,7 @@
     }
 
     function itemFromPointer(event) {
-      const bounds = svg.getBoundingClientRect();
-      const pointerX = ((event.clientX - bounds.left) / bounds.width) * width;
-      const pointerY = ((event.clientY - bounds.top) / bounds.height) * height;
+      const { x: pointerX, y: pointerY } = chartData.plotPoint(svg, event);
       const nearest = plottedItems.reduce(function (best, entry) {
         const distance = (entry.x - pointerX) ** 2 + (entry.y - pointerY) ** 2;
         return !best || distance < best.distance ? { entry: entry, distance: distance } : best;
@@ -747,7 +747,7 @@
     overlay.addEventListener("pointermove", function (event) {
       showItem(itemFromPointer(event), false);
     });
-    overlay.addEventListener("pointerdown", function (event) {
+    overlay.addEventListener("click", function (event) {
       chooseItem(itemFromPointer(event).item);
     });
     overlay.addEventListener("pointerleave", function () {
@@ -900,6 +900,8 @@
       }) || dataset.items.find(function (item) {
         return item.id === root.dataset.defaultItem;
       }) || dataset.items[0]);
+      chartData.watchWidth(plot, renderChart);
+      chartData.watchWidth(contrastPlot, renderContrastChart);
     })
     .catch(function (error) {
       status.textContent = error.message;

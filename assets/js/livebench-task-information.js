@@ -16,8 +16,6 @@
     paraphrase: "#0891b2",
     story_generation: "#be185d",
   };
-  const layout = { left: 94, right: 960, top: 38, bottom: 355, markerY: 408 };
-  const x = (theta) => layout.left + (theta + 4) * (layout.right - layout.left) / 8;
   const format = (value) => Number(value).toFixed(2).replace("-0.00", "0.00");
 
   function add(parent, name, attributes = {}, content) {
@@ -37,9 +35,41 @@
         throw new Error(`Invalid curve or markers for ${task.id}`);
       }
     }
+    const buttons = new Map();
+    const selection = { task: data.tasks.find(task => task.id === "connections") || data.tasks[0] };
+    let activateTask;
+    const controls = document.createElement("div");
+    controls.className = "task-information-controls";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", "Choose a task information curve to emphasize");
+    for (const task of data.tasks) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "task-information-task-button";
+      button.style.setProperty("--task-color", colors[task.id]);
+      button.textContent = `${task.label} · peak ${format(task.peak)}`;
+      button.addEventListener("click", () => activateTask(task));
+      controls.appendChild(button);
+      buttons.set(task.id, button);
+    }
+    chart.insertBefore(controls, viewport);
+    function redraw() {
+      activateTask = draw(data, informationMax, buttons, selection);
+    }
+    redraw();
+    chartData.watchWidth(viewport, redraw);
+  }
+
+  function draw(data, informationMax, buttons, selection) {
+    const width = Math.min(1040, viewport.clientWidth || 1040);
+    const compact = width < 540;
+    const layout = { left: compact ? 38 : 58, right: width - 18, top: 38,
+      bottom: compact ? 280 : 355 };
+    layout.markerY = layout.bottom + 72;
+    const x = theta => layout.left + (theta + 4) * (layout.right - layout.left) / 8;
     const y = (information) => layout.bottom - information / informationMax * (layout.bottom - layout.top);
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 1040 478");
+    svg.setAttribute("viewBox", `0 0 ${width} ${layout.markerY + 56}`);
     svg.setAttribute("role", "group");
     svg.setAttribute("class", "task-information-svg");
     svg.setAttribute("aria-label", "Overlaid task information curves with selectable tasks and model markers");
@@ -57,22 +87,24 @@
       add(svg, "text", { x: position, y: layout.bottom + 24, "text-anchor": "middle", class: "task-information-axis-label" }, String(value));
     }
     add(svg, "text", { x: 16, y: 18, class: "task-information-axis-title" }, "Test information (same scale for every task)");
-    add(svg, "text", { x: (layout.left + layout.right) / 2, y: 466, "text-anchor": "middle", class: "task-information-axis-title" }, "Task-factor score (SD units)");
-    add(svg, "text", { x: layout.left, y: layout.markerY - 22, class: "task-information-strip-label" }, "Example models · median and 90% interval for selected task");
+    add(svg, "text", { x: (layout.left + layout.right) / 2, y: layout.markerY + 42, "text-anchor": "middle", class: "task-information-axis-title" }, "Task-factor score (SD units)");
+    add(svg, "text", { x: compact ? 10 : layout.left, y: layout.markerY - 22, class: "task-information-strip-label" }, compact ? "Example models · median and 90% interval" : "Example models · median and 90% interval for selected task");
     add(svg, "line", { x1: layout.left, x2: layout.right, y1: layout.markerY, y2: layout.markerY, class: "task-information-strip-baseline" });
 
     const curves = add(svg, "g", { class: "task-information-curves" });
     const selectedFill = add(curves, "path", { class: "task-information-fill" });
     const curveNodes = new Map();
     const markerLayer = add(svg, "g", { class: "task-information-markers" });
-    const buttons = new Map();
+
 
     function showModel(task, marker, markerGroup, guide, point) {
+      selection.task = task;
+      selection.marker = marker;
       markerLayer.querySelectorAll(".task-information-marker.is-selected").forEach((node) => node.classList.remove("is-selected"));
       markerGroup.classList.add("is-selected");
       const position = x(marker.median);
       const curveY = y(marker.information_at_median);
-      for (const [key, value] of Object.entries({ x1: position, x2: position, y1: curveY, y2: layout.markerY })) guide.setAttribute(key, String(value));
+      for (const [key, value] of Object.entries({ x1: position, x2: position, y1: curveY, y2: layout.bottom })) guide.setAttribute(key, String(value));
       guide.style.display = "";
       point.setAttribute("cx", String(position));
       point.setAttribute("cy", String(curveY));
@@ -109,52 +141,43 @@
       guide.style.display = "none";
       point.style.display = "none";
       const markerNodes = [];
-      for (const marker of task.markers) {
+      for (const [i, marker] of task.markers.entries()) {
         const position = x(marker.median);
         const group = add(markerLayer, "g", { class: "task-information-marker", tabindex: "0", role: "button", "aria-label": `${task.label}, ${marker.label}; score ${format(marker.median)}, 90 percent interval ${format(marker.q05)} to ${format(marker.q95)}` });
         add(group, "title", {}, `${marker.label} · ${task.label} · score ${format(marker.median)} [${format(marker.q05)}, ${format(marker.q95)}]`);
         add(group, "line", { x1: x(marker.q05), x2: x(marker.q95), y1: layout.markerY, y2: layout.markerY, class: "task-information-interval" });
         add(group, "line", { x1: position, x2: position, y1: layout.markerY - 11, y2: layout.markerY + 11, class: "task-information-tick" });
-        add(group, "rect", { x: position - 9, y: layout.markerY - 16, width: 18, height: 32, class: "task-information-hitbox" });
+        // Bound adjacent touch targets by the midpoint between model ticks.
+        const left = i ? Math.max(position - 12, (position + x(task.markers[i - 1].median)) / 2) : position - 12;
+        const right = i + 1 < task.markers.length
+          ? Math.min(position + 12, (position + x(task.markers[i + 1].median)) / 2) : position + 12;
+        add(group, "rect", { x: left, y: layout.markerY - 16, width: right - left, height: 32, class: "task-information-hitbox" });
         const select = () => showModel(task, marker, group, guide, point);
-        group.addEventListener("pointerenter", select);
-        group.addEventListener("pointerdown", select);
+        group.addEventListener("pointerenter", event => {
+          if (event.pointerType !== "touch") select();
+        });
         group.addEventListener("focus", select);
         group.addEventListener("click", select);
         group.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(); } });
         markerNodes.push(group);
       }
-      const middle = Math.floor(markerNodes.length / 2);
-      showModel(task, task.markers[middle], markerNodes[middle], guide, point);
+      const current = task.markers.indexOf(selection.marker);
+      const index = current < 0 ? Math.floor(markerNodes.length / 2) : current;
+      showModel(task, task.markers[index], markerNodes[index], guide, point);
     }
 
     for (const task of data.tasks) {
-      const d = task.theta.map((theta, index) => `${index ? "L" : "M"}${x(theta).toFixed(2)},${y(task.information[index]).toFixed(2)}`).join(" ");
+      const points = task.theta.map((theta, i) => [x(theta), y(task.information[i])]);
+      const d = "M" + points.join(" L");
       const line = add(curves, "path", { d, class: "task-information-curve", stroke: colors[task.id] });
       const hit = add(curves, "path", { d, class: "task-information-curve-hit", tabindex: "0", role: "button", "aria-label": `Highlight ${task.label} information curve` });
-      curveNodes.set(task.id, { line, hit, d });
-      hit.addEventListener("pointerdown", () => activateTask(task));
-      hit.addEventListener("click", () => activateTask(task));
-      hit.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activateTask(task); } });
+      curveNodes.set(task.id, { line, hit, d, points, task });
     }
 
-    const controls = document.createElement("div");
-    controls.className = "task-information-controls";
-    controls.setAttribute("role", "group");
-    controls.setAttribute("aria-label", "Choose a task information curve to emphasize");
-    for (const task of data.tasks) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "task-information-task-button";
-      button.style.setProperty("--task-color", colors[task.id]);
-      button.textContent = `${task.label} · peak ${format(task.peak)}`;
-      button.addEventListener("click", () => activateTask(task));
-      controls.appendChild(button);
-      buttons.set(task.id, button);
-    }
-    chart.insertBefore(controls, viewport);
+    chartData.bindCurves(svg, curveNodes, id => activateTask(curveNodes.get(id).task));
     viewport.replaceChildren(svg);
-    activateTask(data.tasks.find((task) => task.id === "connections") || data.tasks[0]);
+    activateTask(selection.task);
+    return activateTask;
   }
 
   fetch(chart.dataset.src)

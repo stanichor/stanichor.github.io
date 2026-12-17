@@ -108,13 +108,17 @@
     }
     function draw() {
       const shown = displayedSelection();
-      const L = 110; const T = 28; const size = 560;
+      const width = Math.min(740, plot.clientWidth || 740);
+      const compact = width < 500;
+      const L = compact ? 53 : 85;
+      const T = compact ? 12 : 28;
+      const size = width - L - (compact ? 16 : 50);
+      const height = T + size + 96;
       const positionX = (value) => L + (value + 4) / 8 * size;
       const positionY = (value) => T + (4 - value) / 8 * size;
-      const svg = svgNode('svg', { viewBox: '0 0 740 690', role: 'img',
+      const svg = svgNode('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img',
         'aria-label': `${description(state, state.contrapositive)}. ${data.participants} participants. The shaded quadrant violates this implication.` });
       svg.append(svgNode('title', {}, description(state, state.contrapositive)));
-      svg.append(svgNode('rect', { x: 0, y: 0, width: 740, height: 690, fill: '#fff' }));
       svg.append(svgNode('rect', { x: L, y: T, width: size, height: size, fill: '#fbfcfd', stroke: '#ccd7de' }));
       // Keep the antecedent on X and consequent on Y. Transposing the axes
       // preserves the violating participants and their individual severities.
@@ -126,9 +130,10 @@
       svg.append(shaded);
       for (let value = -4; value <= 4; value += 1) {
         const color = value === 0 ? '#899fae' : '#e2e8ec';
-        const width = value === 0 ? 1.4 : .8;
-        svg.append(svgNode('line', { x1: positionX(value), x2: positionX(value), y1: T, y2: T + size, stroke: color, 'stroke-width': width }));
-        svg.append(svgNode('line', { x1: L, x2: L + size, y1: positionY(value), y2: positionY(value), stroke: color, 'stroke-width': width }));
+        const strokeWidth = value === 0 ? 1.4 : .8;
+        svg.append(svgNode('line', { x1: positionX(value), x2: positionX(value), y1: T, y2: T + size, stroke: color, 'stroke-width': strokeWidth }));
+        svg.append(svgNode('line', { x1: L, x2: L + size, y1: positionY(value), y2: positionY(value), stroke: color, 'stroke-width': strokeWidth }));
+        if (size < 220 && value % 2) continue;
         svg.append(svgNode('text', { x: positionX(value), y: T + size + 24, 'text-anchor': 'middle', class: 'tailcalled-implication-tick' }, String(value).replace('-', '−')));
         svg.append(svgNode('text', { x: L - 13, y: positionY(value) + 4, 'text-anchor': 'end', class: 'tailcalled-implication-tick' }, String(value).replace('-', '−')));
       }
@@ -142,17 +147,17 @@
         const distance = Math.max(0, Math.min(badX * x, badY * y));
         rows.push([number(x), number(y), number(distance, 3)]);
         if (distance > 0) violations++;
-        const circle = svgNode('circle', { cx: positionX(x), cy: positionY(y), r: 3.3,
+        const circle = svgNode('circle', { cx: positionX(x), cy: positionY(y), r: Math.min(3.3, Math.max(1.8, size / 165)),
           fill: distance > 0 ? '#bb5943' : '#287d9b', 'fill-opacity': .65,
           stroke: '#fff', 'stroke-width': .5, 'data-violates': String(distance > 0) });
         circle.append(svgNode('title', {}, `${names.get(shown.x)}: ${number(x)} SD\n${names.get(shown.y)}: ${number(y)} SD\nViolation severity at these estimated scores: ${number(distance, 3)}`));
         group.append(circle);
       });
       svg.append(group);
-      svg.append(svgNode('text', { x: L + size / 2, y: T + size + 57, 'text-anchor': 'middle', class: 'tailcalled-implication-axis' }, names.get(shown.x)));
-      svg.append(svgNode('text', { x: 29, y: T + size / 2, transform: `rotate(-90 29 ${T + size / 2})`,
+      svg.append(svgNode('text', { x: compact ? width / 2 : L + size / 2, y: T + size + 57, 'text-anchor': 'middle', class: 'tailcalled-implication-axis' }, names.get(shown.x)));
+      svg.append(svgNode('text', { x: 15, y: (T + size) / 2 + 10, transform: `rotate(-90 15 ${(T + size) / 2 + 10})`,
         'text-anchor': 'middle', class: 'tailcalled-implication-axis' }, names.get(shown.y)));
-      svg.append(svgNode('text', { x: L + size / 2, y: T + size + 81, 'text-anchor': 'middle', class: 'tailcalled-implication-tick' }, 'F20-adjusted scores · population SD units'));
+      svg.append(svgNode('text', { x: width / 2, y: T + size + 81, 'text-anchor': 'middle', class: 'tailcalled-implication-tick' }, 'F20-adjusted scores · population SD units'));
       svg.setAttribute('aria-description', `${violations} of ${rows.length} estimated score pairs violate this implication.`);
       plot.replaceChildren(svg);
       chartData.table(plot, description(state, state.contrapositive) + ' (F20-adjusted scores)',
@@ -228,6 +233,7 @@
     renderRankings();
     render();
     status.textContent = 'Select a ranked pair or choose two factors. Display the implication or its equivalent contrapositive using the controls below.';
+    chartData.watchWidth(plot, draw);
     root.dataset.ready = 'true';
   }).catch((error) => {
     status.textContent = 'The implication plots could not load. Refresh the page to retry.';

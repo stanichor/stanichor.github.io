@@ -234,13 +234,11 @@
 
 .benchmark-dif-plot {
   position: relative;
-  min-height: 25rem;
 }
 
 .benchmark-dif-scatter {
   position: relative;
   max-width: 48rem;
-  min-height: 32rem;
   margin: 0 auto;
 }
 
@@ -250,7 +248,7 @@
   width: 100%;
   height: auto;
   overflow: visible;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
 }
 
 .benchmark-dif-grid {
@@ -517,13 +515,25 @@
     grid-column: 1 / -1;
   }
 
-  .benchmark-dif-plot,
-  .benchmark-dif-scatter {
-    min-height: 20rem;
-  }
-
   .benchmark-dif-footnote {
     padding: 0 0.25rem;
+  }
+
+  .benchmark-dif-tooltip {
+    position: static;
+    margin-top: 0.5rem;
+    min-width: 0;
+    max-width: none;
+    padding: 0.6rem;
+    box-shadow: none;
+  }
+
+  .benchmark-dif-tooltip-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .benchmark-dif-tooltip-value {
+    white-space: normal;
   }
 }
 

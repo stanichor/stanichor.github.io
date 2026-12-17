@@ -103,25 +103,20 @@
         add(svg, "line", { x1: position, x2: position, y1: frame.top, y2: frame.bottom, class: "rating-information-grid" });
         add(svg, "text", { x: position, y: frame.bottom + 23, "text-anchor": "middle", class: "rating-information-axis" }, String(value));
       }
-      add(svg, "text", { x: (frame.left + frame.right) / 2, y: height - 10, "text-anchor": "middle", class: "rating-information-axis-title" }, "Latent movie quality (standard deviations)");
+      add(svg, "text", { x: (frame.left + frame.right) / 2, y: height - 10, "text-anchor": "middle", class: "rating-information-axis-title" }, width < 330 ? "Latent movie quality (SD)" : "Latent movie quality (standard deviations)");
       add(svg, "text", { x: 17, y: (frame.top + frame.bottom) / 2, transform: `rotate(-90 17 ${(frame.top + frame.bottom) / 2})`, "text-anchor": "middle", class: "rating-information-axis-title" }, "Fisher information");
 
       lineLayer = add(svg, "g");
       hitLayer = add(svg, "g");
       entries = new Map();
       for (const series of data.series) {
-        const d = data.theta.map((theta, index) => `${index ? "L" : "M"}${x(theta).toFixed(2)},${y(series.information[index]).toFixed(2)}`).join(" ");
+        const points = data.theta.map((theta, i) => [x(theta), y(series.information[i])]);
+        const d = "M" + points.join(" L");
         const line = add(lineLayer, "path", { d, class: `rating-information-curve${series.comparison ? " is-comparison" : ""}`, stroke: series.color });
         const hit = add(hitLayer, "path", { d, class: "rating-information-curve-hit", role: "button", tabindex: "0", "aria-label": `Highlight ${series.label}`, "aria-pressed": "false" });
-        hit.addEventListener("click", () => select(series.id));
-        hit.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            select(series.id);
-          }
-        });
-        entries.set(series.id, { line, hit });
+        entries.set(series.id, { line, hit, points });
       }
+      chartData.bindCurves(svg, entries, select);
       viewport.replaceChildren(svg);
       updateSelection();
     }
