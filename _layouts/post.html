@@ -83,6 +83,10 @@
           {% if page.last_modified_at %}
             <span>Last updated <time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time></span>
           {% endif %}
+          {% assign lesswrong_url = page.lesswrong | default: "" | strip %}
+          {% unless lesswrong_url == empty %}
+            <span class="post-discussion"><a href="{{ lesswrong_url | escape }}">Discussion on LessWrong</a></span>
+          {% endunless %}
         </div>
       {% endif %}
       {% if content contains '<img ' %}{% include post-images.html %}{% else %}{{ content }}{% endif %}

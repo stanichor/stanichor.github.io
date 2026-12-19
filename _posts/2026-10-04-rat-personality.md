@@ -6,6 +6,7 @@ blurb: "Using the wrong norms, the median LessWronger looks slightly below-aveag
 title: "Revisiting the 2012 LessWrong Personality Results"
 date: 2026-10-04
 permalink: /rat-personality/
+lesswrong: https://www.lesswrong.com/posts/pJwa9qrAeGxf79j7k/revisiting-the-2012-lesswrong-personality-results
 category: rationalism-ea
 related:
   - /rat-autism/
