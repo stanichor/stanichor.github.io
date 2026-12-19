@@ -178,6 +178,14 @@
   height: auto;
 }
 
+.post-content .figure-grid img {
+  width: 400px;
+}
+
+.post-content .figure-compact img {
+  width: 600px;
+}
+
 .expandable-image {
   cursor: zoom-in;
 }
