@@ -150,7 +150,7 @@ However, some item pairs have no models in common, and others have only a few, m
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/livebench-factor-analysis/bayesian_mixed_correlation_parallel_analysis.png" width="1000" alt="The first eigenvalue is about 154 and the second about 54. Twelve components clear the 95% posterior support threshold in the Bayesian parallel analysis.">
+        <img src="/assets/images/livebench-factor-analysis/bayesian_mixed_correlation_parallel_analysis.png" alt="The first eigenvalue is about 154 and the second about 54. Twelve components clear the 95% posterior support threshold in the Bayesian parallel analysis.">
     </figure>
 </div>
 
@@ -576,7 +576,7 @@ That distinction is much less apparent for the AI models and tasks tested here. 
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/livebench-factor-analysis/classical_mixed_correlation_parallel_analysis.png" width="1000" alt="Classical parallel analysis retains 19 components. The first eigenvalue is about 154, followed by a steep drop to about 54.">
+        <img src="/assets/images/livebench-factor-analysis/classical_mixed_correlation_parallel_analysis.png" alt="Classical parallel analysis retains 19 components. The first eigenvalue is about 154, followed by a steep drop to about 54.">
     </figure>
 </div>
 

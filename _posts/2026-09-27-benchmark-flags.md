@@ -164,7 +164,7 @@ When looking at discrimination in the IRT fit, instead of using a logistic model
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/psychometric-flags/item_metric_scatterplot_matrix.png" width="1000" alt="The three discrimination measures agree closely. D correlates 0.98 with the point-biserial and 0.91 with the standardized loading. The latter two correlate 0.96.">
+        <img src="/assets/images/psychometric-flags/item_metric_scatterplot_matrix.png" alt="The three discrimination measures agree closely. D correlates 0.98 with the point-biserial and 0.91 with the standardized loading. The latter two correlate 0.96.">
     </figure>
 </div>
 
@@ -402,7 +402,7 @@ So, I'll take a look at the items with the highest distractor-total score correl
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/psychometric-flags/distractor_permutation_calibration.png" width="1000" alt="More than half the items are flagged after permutation calibration. Flagged items cluster toward higher distractor correlations, with overlap near the cutoff.">
+        <img src="/assets/images/psychometric-flags/distractor_permutation_calibration.png" alt="More than half the items are flagged after permutation calibration. Flagged items cluster toward higher distractor correlations, with overlap near the cutoff.">
     </figure>
 </div>
 
@@ -410,7 +410,7 @@ So, lots of items were flagged: more than half. This is another indicator of pot
 
 <div style="text-align: center;">
     <figure>
-        <img src="/assets/images/psychometric-flags/item_metric_scatterplot_matrix_spearman_with_distractors.png" width="1000" alt="The highest distractor correlation is negatively related to all three discrimination measures (Spearman correlations −0.78 to −0.80). The measures themselves correlate 0.91 to 0.98.">
+        <img src="/assets/images/psychometric-flags/item_metric_scatterplot_matrix_spearman_with_distractors.png" alt="The highest distractor correlation is negatively related to all three discrimination measures (Spearman correlations −0.78 to −0.80). The measures themselves correlate 0.91 to 0.98.">
     </figure>
 </div>
 

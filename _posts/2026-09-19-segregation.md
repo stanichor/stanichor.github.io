@@ -32,7 +32,7 @@ Massey and Denton’s five dimensions describe the different ways in which resid
 The national sample consistently yields three factors, not five.
 
 <figure>
-    <img src="/assets/images/segregation/parallel_analysis_overview__national__r2km__extended22.png" width="1000" alt="Five-panel parallel-analysis chart for the national metropolitan sample in 1980, 1990, 2000, 2010, and 2020 using a 2-kilometer spatial radius. In every year, the first three observed eigenvalues exceed the 95th-percentile null eigenvalues, so three components are retained.">
+    <img src="/assets/images/segregation/parallel_analysis_overview__national__r2km__extended22.png" alt="Five-panel parallel-analysis chart for the national metropolitan sample in 1980, 1990, 2000, 2010, and 2020 using a 2-kilometer spatial radius. In every year, the first three observed eigenvalues exceed the 95th-percentile null eigenvalues, so three components are retained.">
 </figure>
 
 I've shown the findings for when the local-environment radius for the spatial measures is set at 2km, but the same result happens when we use 0.5, 1, or 4 km (see the Appendix).
@@ -661,7 +661,7 @@ Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281)
 
 <figure>
 
-    <img src="/assets/images/segregation/parallel_analysis_overview__national__r0.5km__extended22.png" width="1000" alt="Five-panel parallel-analysis chart for the national metropolitan sample from 1980 through 2020 using a 0.5-kilometer spatial radius. Three components are retained in every year.">
+    <img src="/assets/images/segregation/parallel_analysis_overview__national__r0.5km__extended22.png" alt="Five-panel parallel-analysis chart for the national metropolitan sample from 1980 through 2020 using a 0.5-kilometer spatial radius. Three components are retained in every year.">
 
     <figcaption>National-sample parallel analysis using a 0.5-km spatial radius. Three components are retained in every census year.</figcaption>
 
@@ -669,7 +669,7 @@ Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281)
 
 <figure>
 
-    <img src="/assets/images/segregation/parallel_analysis_overview__national__r1km__extended22.png" width="1000" alt="Five-panel parallel-analysis chart for the national metropolitan sample from 1980 through 2020 using a 1-kilometer spatial radius. Three components are retained in every year.">
+    <img src="/assets/images/segregation/parallel_analysis_overview__national__r1km__extended22.png" alt="Five-panel parallel-analysis chart for the national metropolitan sample from 1980 through 2020 using a 1-kilometer spatial radius. Three components are retained in every year.">
 
     <figcaption>National-sample parallel analysis using a 1-km spatial radius. Three components are retained in every census year.</figcaption>
 
@@ -677,7 +677,7 @@ Formula sources: [Massey and Denton (1988)](https://doi.org/10.1093/sf/67.2.281)
 
 <figure>
 
-    <img src="/assets/images/segregation/parallel_analysis_overview__national__r4km__extended22.png" width="1000" alt="Five-panel parallel-analysis chart for the national metropolitan sample from 1980 through 2020 using a 4-kilometer spatial radius. Three components are retained in every year.">
+    <img src="/assets/images/segregation/parallel_analysis_overview__national__r4km__extended22.png" alt="Five-panel parallel-analysis chart for the national metropolitan sample from 1980 through 2020 using a 4-kilometer spatial radius. Three components are retained in every year.">
 
     <figcaption>National-sample parallel analysis using a 4-km spatial radius. Three components are retained in every census year.</figcaption>
 

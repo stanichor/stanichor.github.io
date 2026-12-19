@@ -45,7 +45,7 @@ If we exclude that problematic 27th Amendment, we get a current gap of 55 years,
 
 <div style="text-align: center;">
   <figure>
-    <img src="/assets/images/amendments/lindy-amendment-estimate-since-26th.png" alt="Starting from 1971 instead, the naive Lindy estimate moves out to 2081, while the historical estimate moves up to 2032." width="1000" />
+    <img src="/assets/images/amendments/lindy-amendment-estimate-since-26th.png" alt="Starting from 1971 instead, the naive Lindy estimate moves out to 2081, while the historical estimate moves up to 2032." />
   </figure>
 </div>
 
