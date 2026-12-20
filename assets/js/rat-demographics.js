@@ -296,18 +296,7 @@ document.querySelectorAll('#gender-surveys, #race-surveys, #religion-surveys, #e
         <text x="${left + 3}" y="${labelY - 2}" font-size="11">Mixed separate</text>
         <text x="${left + 3}" y="${labelY + 10}" font-size="11">from 2020</text>
       </g>`).join('');
-      const segments = g.labels.map((_, j) => {
-        const runs = [];
-        let run;
-        for (const row of g.data) {
-          if (row.break_before || row.isolated) run = null;
-          if (row.shares[j] == null) { run = null; continue; }
-          if (!run) runs.push(run = []);
-          run.push(row);
-          if (row.isolated) run = null;
-        }
-        return runs;
-      });
+      const segments = g.labels.map((_, j) => surveyRuns(g.data, row => row.shares[j]));
       const ribbons = g.banded.flatMap(j => segments[j].map(run => ribbon(run, j, x, y, color(j)))).join('');
       const opacity = j => g.highlight < 0 || j === g.highlight ? 1 : .4;
       const lines = g.indices.flatMap(j => segments[j].map(run => {
@@ -325,6 +314,7 @@ document.querySelectorAll('#gender-surveys, #race-surveys, #religion-surveys, #e
 
   bands.onchange = draw;
   picker.oninput = show;
+  addSurveyExport(topic, element, groups, () => years[picker.value]);
   draw();
   if (window.ResizeObserver) new ResizeObserver(draw).observe(groups[0].svg);
   else window.addEventListener('resize', draw);
@@ -490,3 +480,291 @@ document.querySelectorAll('#gender-surveys, #race-surveys, #religion-surveys, #e
     community.focus({ preventScroll: true });
   };
 });
+
+// Use the same breaks for the on-page chart and the standalone image.
+function surveyRuns(rows, value) {
+  const runs = [];
+  let run;
+  for (const row of rows) {
+    if (row.break_before || row.isolated) run = null;
+    if (value(row) == null) { run = null; continue; }
+    if (!run) runs.push(run = []);
+    run.push(row);
+    if (row.isolated) run = null;
+  }
+  return runs;
+}
+
+function addSurveyExport(topic, element, groups, selectedYear) {
+  const key = topic.toLowerCase();
+  const icon = path => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  const download = icon('M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4');
+  const trigger = document.createElement('button');
+  trigger.className = 'survey-export';
+  trigger.title = 'Export ' + key + ' chart';
+  trigger.setAttribute('aria-label', trigger.title);
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.innerHTML = download;
+  element.prepend(trigger);
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'survey-export-dialog';
+  dialog.setAttribute('aria-labelledby', key + '-export-title');
+  dialog.innerHTML = `
+    <header><h2 id="${key}-export-title">Export chart</h2>
+      <button aria-label="Close export">${icon('M6 6l12 12M6 18 18 6')}</button>
+    </header>
+    <div class="export-layout">
+      <div class="export-preview"><div></div><small></small></div>
+      <div class="export-settings">
+        <div role="group" aria-label="Chart style">
+          <button data-mode="lines">${icon('M2 16l5-6 5 2 4-8m3 0h3M2 19l6-3 4 2 4-5m3 0h3')}
+            <span>Direct labels<small>One community over time</small></span></button>
+          <button data-mode="overlay">${icon('M2 18l6-5 5 2 9-10M2 6l6 4 6-2 8 10')}
+            <span>Community overlay<small>One category across communities</small></span></button>
+          <button data-mode="snapshot">${icon('M3 5h18M3 12h13M3 19h7')}
+            <span>Ranked snapshot<small>One survey year, highest first</small></span></button>
+        </div>
+        <div class="export-fields">
+          <label>Community<select name="community"></select></label>
+          <label>Category<select name="category"></select></label>
+          <label>Year<select name="year"></select></label>
+          <label>Format<select name="format"><option>PNG</option><option>SVG</option></select></label>
+        </div>
+        <div class="export-actions">
+          <button class="export-copy">${icon('M8 8h12v13H8zM4 16H3V3h12v1')}Copy image</button>
+          <button class="export-save">${download}Download</button>
+        </div>
+        <div role="status"></div>
+      </div>
+    </div>`;
+  document.body.append(dialog);
+  const find = selector => dialog.querySelector(selector);
+  const [community, category, year, format] = dialog.querySelectorAll('select');
+  const modes = dialog.querySelectorAll('[data-mode]');
+  const status = find('[role=status]');
+  const copy = find('.export-copy');
+  copy.hidden = !navigator.clipboard?.write || !window.ClipboardItem;
+  const colors = {
+    blue: '#245bb4', orange: '#bd4617', teal: '#007763', violet: '#78419f', pink: '#ab3566',
+    slate: '#34606e', gold: '#896000', green: '#437323', red: '#ae2821', indigo: '#5146ac',
+    brown: '#805232', cyan: '#007397', neutral: '#505865'
+  };
+  const combined = key === 'gender' ? { Women: ['Cis women', 'Trans women'], Men: ['Cis men', 'Trans men'] } : {};
+  groups.forEach((g, i) => community.add(new Option(g.name, i)));
+
+  // Politics can switch denominators and labels between visits to this dialog.
+  const comparable = () => key === 'politics' && groups[0].labels === groups[0].comparable.labels;
+  function overlayLabels(g) {
+    if (comparable() && g.name === 'EA') return [];
+    return g.labels.map(label => label === 'Socialist / Social democrat' ? 'Social democrat' : label);
+  }
+  function refreshOptions() {
+    const previous = category.value;
+    const labels = new Set([...Object.keys(combined), ...groups.flatMap(overlayLabels)]);
+    category.replaceChildren();
+    for (const label of labels) {
+      if (combined[label] || groups.filter(g => overlayLabels(g).includes(label)).length >= 2) {
+        category.add(new Option(label, label));
+      }
+    }
+    if ([...category.options].some(option => option.value === previous)) category.value = previous;
+  }
+  function seriesFor(g, indices, name, color) {
+    const value = r => indices.some(j => r.shares[j] == null) ? null : indices.reduce((v, j) => v + r.shares[j], 0);
+    const runs = surveyRuns(g.data, value).map(run => run.map(r => [r.t, value(r)]));
+    return { name, color, runs, points: runs.flat() };
+  }
+  const measure = document.createElement('canvas').getContext('2d');
+  function width(text, size, weight = 'bold') {
+    measure.font = weight + ' ' + size + 'px Arial';
+    return Math.ceil(measure.measureText(text).width);
+  }
+  let mode = 'lines';
+  let image, filename;
+
+  function render(preferredYear = Number(year.value)) {
+    const group = groups[community.value];
+    const overlay = mode === 'overlay', snapshot = mode === 'snapshot';
+    for (const b of modes) b.setAttribute('aria-pressed', b.dataset.mode === mode);
+    community.parentElement.hidden = overlay;
+    category.parentElement.hidden = !overlay;
+    year.parentElement.hidden = !snapshot;
+    year.replaceChildren(...group.data.slice().reverse().map(r => new Option(r.t, r.t)));
+    const row = group.data.find(r => r.t === preferredYear) ?? group.data.at(-1);
+    year.value = row.t;
+    status.textContent = '';
+    const label = category.value;
+    const slug = (overlay ? label : group.name).toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+    const restricted = comparable() && (overlay || group.name !== 'EA');
+    filename = key + '-' + slug + (restricted ? '-comparable' : '') + '-' + (snapshot ? row.t : mode);
+    const topicName = key === 'politics' ? 'Political affiliations' : topic;
+    let title, graph;
+    let subtitle = 'Share of survey responses';
+    if (snapshot) {
+      title = group.name + ' · ' + topicName + ', ' + row.t;
+      const unit = row.respondents || (key === 'race' && group.name === 'EA') ? ' respondents' : ' survey responses';
+      subtitle = 'Share of ' + row.n.toLocaleString('en-US') + unit;
+      if (row.isolated) subtitle += ' · Estimates exclude LessWrong readers';
+      if (group.name === 'EA' && ((key === 'race' && row.t < 2020) || (key === 'religion' && row.t === 2019))) {
+        subtitle += ' · Multiple selections allowed';
+      }
+      graph = bars(group.labels.map((name, j) => ({ name, share: row.shares[j] })).filter(r => r.share != null));
+    } else if (overlay) {
+      const series = [];
+      groups.forEach((g, i) => {
+        const labels = overlayLabels(g);
+        const parts = labels.includes(label) ? [label] : combined[label];
+        if (!parts) return;
+        series.push(seriesFor(g, parts.map(l => labels.indexOf(l)), g.name, [colors.blue, colors.teal, colors.orange][i]));
+      });
+      title = (label === 'Other' ? topic + ' · “Other” responses' : label) + ' by community';
+      if (combined[label]) subtitle += ' · Cis and trans combined for LessWrong and SSC/ACX';
+      else if (label === 'Other') subtitle += ' · Definitions vary by survey';
+      if (key === 'race' && series.some(s => s.name === 'EA')) {
+        subtitle = 'EA counted multiple selections separately through 2019 and as Mixed from 2020.';
+      }
+      if (key === 'politics' && series.some(s => s.name === 'EA')) {
+        subtitle = 'EA asks about left–right position and offers Libertarian separately.';
+      }
+      graph = lines(series);
+    } else {
+      title = topicName + ' of ' + group.name + ' survey respondents';
+      const all = group.labels.map((_, j) => j);
+      const visible = all.filter(j => group.buttons[j].getAttribute('aria-pressed') === 'true');
+      const indices = visible.length ? visible : all;
+      if (key === 'race' && group.name === 'EA') subtitle = 'Multiple selections counted separately through 2019 and as Mixed from 2020.';
+      if (key === 'religion' && group.name === 'EA') subtitle = 'Religious affiliation · Multiple selections allowed in 2019';
+      if (indices.length < all.length) subtitle += ' · Selected categories';
+      graph = lines(indices.map(j => seriesFor(group, [j], group.labels[j], colors[group.colors[j]])));
+    }
+    if (restricted) {
+      subtitle = snapshot ? subtitle + ' · Four affiliations only' : 'Share among four affiliations';
+      if ((!overlay && group.name === 'LessWrong' && !snapshot) || (overlay && label === 'Social democrat')) {
+        subtitle += ' · LessWrong used “Socialist” before 2014';
+      }
+    }
+    const titleSize = Math.min(39, Math.floor(880 * 39 / width(title, 39)));
+    const subtitleSize = Math.min(22, Math.floor(880 * 22 / width(subtitle, 22, 'normal')));
+    image = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1215" viewBox="0 0 960 607.5"
+      font-family="Arial, sans-serif" fill="#152f49" role="img" aria-label="${title}">
+      <rect width="960" height="608" fill="white"/>
+      <text x="38" y="60" font-size="${titleSize}" font-weight="700">${title}</text>
+      <text x="38" y="99" font-size="${subtitleSize}" fill="#496078">${subtitle}</text>
+      ${graph}
+      <path d="M38 537H922" stroke="#c9d6df" stroke-width="2"/>
+      <g font-size="20" fill="#496078"><text x="38" y="578">stanichor.net/rat-demographics/</text>
+      <text x="922" y="578" text-anchor="end" font-weight="bold">Stanichor · Dec 2026</text></g>
+    </svg>`;
+    find('.export-preview div').innerHTML = image;
+    find('.export-preview small').textContent = (format.value === 'PNG' ? '1,920 × 1,215 px' : 'Scalable vector graphic') + ' · White background';
+  }
+
+  const percent = p => p.toFixed(1) + '%';
+  function bars(rows) {
+    const step = 380 / rows.length;
+    const size = Math.min(27, Math.floor(step * .72));
+    const left = Math.max(197, ...rows.map(r => width(r.name, size, 'normal') + 24));
+    const height = Math.min(38, step * .58);
+    return rows.sort((a, b) => b.share - a.share).map(({ name, share }, i) => {
+      const length = share * (775 - left) / 100;
+      return `<g transform="translate(38 ${130 + step * (i + .5)})" font-size="${size}">
+        <text y="${size / 3}">${name}</text><rect x="${left}" y="${-height / 2}" width="${length}" height="${height}" rx="3" fill="${colors.blue}"/>
+        <text x="${left + 14 + length}" y="${size / 3}" font-weight="bold">${percent(share)}</text></g>`;
+    }).join('');
+  }
+
+  function lines(series) {
+    const points = series.flatMap(s => s.points);
+    const years = points.map(p => p[0]);
+    const first = Math.min(...years), last = Math.max(...years);
+    const peak = Math.max(...points.map(p => p[1]));
+    const step = [.25, .5, 1, 2, 3, 4, 5, 8, 10, 15, 20, 25].find(v => peak <= v * 4);
+    const overlay = mode === 'overlay';
+    const gap = Math.min(37, 320 / Math.max(1, series.length - 1));
+    const size = Math.min(23, Math.floor(gap * .78));
+    // Some response options disappear. Date the last observed value in that case.
+    const caption = ({ name, points }) => {
+      const t = points.at(-1)[0];
+      return name + (overlay || t !== last ? ' (' + t + ')' : '');
+    };
+    const right = Math.min(640, 855 - width('100.0%', size) - Math.max(...series.map(s => width(caption(s), size))));
+    const x = t => 105 + (right - 105) * (t - first) / Math.max(1, last - first);
+    const y = p => 465 - 320 * p / (step * 4);
+    let svg = '<g font-size="22" fill="#496078">';
+    for (let i = 0; i <= 4; i++) {
+      svg += `<path d="M105 ${y(i * step)}H${right}" stroke="#dce5ed" stroke-width="2"/>
+        <text x="90" y="${y(i * step) + 7}" text-anchor="end">${i * step}%</text>`;
+    }
+    const ticks = Math.min(4, last - first);
+    for (let i = 0; i <= ticks; i++) {
+      const t = Math.round(first + (last - first) * i / Math.max(1, ticks));
+      svg += `<text x="${x(t)}" y="507" text-anchor="middle">${t}</text>`;
+    }
+    svg += '</g>';
+    // Pack labels up from the baseline, keeping the latest values in order.
+    series.sort((a, b) => a.points.at(-1)[1] - b.points.at(-1)[1]);
+    let limit = 465;
+    for (const [i, line] of series.entries()) {
+      const { color, points, runs } = line;
+      const [t, share] = points.at(-1);
+      const pos = Math.min(limit, Math.max(y(share), 145 + (series.length - 1 - i) * gap));
+      limit = pos - gap;
+      svg += runs.map(run => `<polyline points="${run.map(([t, p]) => [x(t), y(p)]).join(' ')}" stroke="${color}" fill="none" stroke-width="4" stroke-linejoin="round"/>`).join('');
+      svg += `<g fill="${color}" font-size="${size}" font-weight="bold">
+        ${points.map(([t, p]) => `<circle cx="${x(t)}" cy="${y(p)}" r="5.5"/>`).join('')}
+        <path d="M${x(t) + 7} ${y(share)} L${right + 41} ${pos}" stroke="${color}" stroke-width="1.5" fill="none"/>
+        <text x="${right + 51}" y="${pos + 8}">${caption(line)}</text><text x="922" y="${pos + 8}" text-anchor="end">${percent(share)}</text></g>`;
+    }
+    return svg;
+  }
+
+  async function png(blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      canvas.getContext('2d').drawImage(img, 0, 0);
+      return await new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject()));
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  trigger.onclick = () => {
+    refreshOptions();
+    const t = selectedYear();
+    community.value = Math.max(0, groups.findIndex(g => g.data.some(r => r.t === t)));
+    render(t);
+    dialog.showModal();
+  };
+  find('header button').onclick = () => dialog.close();
+  modes.forEach(b => b.onclick = () => { mode = b.dataset.mode; render(); });
+  dialog.onchange = () => render();
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': png(new Blob([image], { type: 'image/svg+xml' })) })]);
+      status.textContent = 'Image copied as PNG.';
+    } catch {
+      status.textContent = 'Could not copy. Download the image instead.';
+    }
+  };
+  find('.export-save').onclick = async () => {
+    const svg = new Blob([image], { type: 'image/svg+xml' });
+    const name = filename + '.' + format.value.toLowerCase();
+    try {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(format.value === 'PNG' ? await png(svg) : svg);
+      link.download = name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    } catch {
+      status.textContent = 'Could not save the image. Try SVG.';
+    }
+  };
+}

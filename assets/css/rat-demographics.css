@@ -84,7 +84,7 @@
   --violet: #caa7ff;
   --pink: #ff91be;
 }
-:is(#gender-surveys, #race-surveys, #religion-surveys, #education-surveys, #politics-surveys) .survey-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -.025em; padding-right: 42px; }
+:is(#gender-surveys, #race-surveys, #religion-surveys, #education-surveys, #politics-surveys) .survey-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -.025em; padding-right: 84px; }
 :is(#gender-surveys, #race-surveys, #religion-surveys, #education-surveys, #politics-surveys) .survey-intro { font-size: .875rem; color: var(--ui-muted); padding-right: 34px; }
 :is(#gender-surveys, #race-surveys, #religion-surveys, #education-surveys, #politics-surveys) .survey-controls, :is(#gender-surveys, #race-surveys, #religion-surveys, #education-surveys, #politics-surveys) .survey-credit {
   display: flex;
@@ -364,4 +364,121 @@
 #politics-surveys .survey-modes button[aria-pressed="true"] {
   color: var(--ui-text);
   border-color: var(--ui-accent);
+}
+
+.enhanced .survey-export {
+  position: absolute;
+  top: var(--table-top);
+  right: calc(var(--table-right) + 40px);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  color: var(--ui-muted);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.enhanced .survey-export:hover {
+  color: var(--ui-accent);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.survey-export-dialog {
+  box-sizing: border-box;
+  width: min(64rem, 96vw);
+  max-width: none;
+  max-height: 94dvh;
+  padding: clamp(.75rem, 2vw, 1.4rem);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  font: inherit;
+  line-height: 1.4;
+}
+.survey-export-dialog::backdrop { background: rgb(10 22 38 / 55%); }
+.survey-export-dialog header, .export-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.survey-export-dialog h2 { font-weight: 700; font-size: 1.3rem; margin: 0; padding: 0; border: none; }
+.export-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: .75rem;
+}
+.export-preview svg { display: block; width: 100%; height: auto; border-radius: 3px; }
+.survey-export-dialog small, .export-settings [role=status] {
+  display: block;
+  font-size: .8rem;
+  color: var(--ui-muted);
+  font-weight: 400;
+}
+.export-preview small, .export-settings [role=status]:not(:empty) { text-align: center; margin-top: .5rem; }
+.export-settings { padding-left: 1rem; border-left: 1px solid var(--ui-border); }
+.export-settings [role=group], .export-fields { display: grid; gap: .35rem; }
+.survey-export-dialog button, .survey-export-dialog select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .5rem;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ui-text);
+  cursor: pointer;
+}
+.survey-export-dialog button svg { flex: none; }
+.survey-export-dialog button[data-mode] { justify-content: flex-start; text-align: left; }
+.survey-export-dialog button:hover, .survey-export-dialog button[aria-pressed=true] {
+  background: var(--ui-active);
+  border-color: var(--ui-accent);
+}
+.survey-export-dialog button[aria-pressed=true]::after { content: '✓'; margin-left: auto; }
+.export-fields { margin-block: 1rem; gap: .6rem; }
+.export-fields label { min-width: 0; font-size: .85rem; color: var(--ui-muted); }
+.export-fields select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  margin-top: .2rem;
+  background: var(--ui-control);
+  border-color: var(--ui-border);
+}
+.export-fields select:hover { border-color: var(--ui-accent); }
+.export-actions { padding-top: .85rem; border-top: 1px solid var(--ui-border); }
+.export-actions button { flex: 1; border-color: var(--ui-border); white-space: nowrap; }
+.export-actions button.export-save { background: var(--ui-accent); color: var(--ui-on-accent); }
+.export-actions button.export-save:hover { filter: brightness(1.1); }
+.survey-export-dialog [hidden] { display: none; }
+@media (max-width: 48rem) {
+  .export-layout { grid-template-columns: minmax(0,1fr); gap: .75rem; }
+  .export-preview { width: min(100%, 29rem); margin: auto; }
+  .export-settings { border: none; padding: 0; }
+  .export-settings [role=group] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .survey-export-dialog button[data-mode] {
+    flex-direction: column;
+    text-align: center;
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+    padding: .3rem .1rem;
+    gap: .15rem;
+  }
+  .export-settings button small, .survey-export-dialog button[aria-pressed=true]::after { display: none; }
+  .survey-export-dialog button[aria-pressed=true] { box-shadow: inset 0 -3px var(--ui-accent); }
+  .export-fields { display: flex; flex-wrap: wrap; margin-block: .65rem; }
+  .export-fields label { flex: 1 0 5rem; }
+  .export-fields label:first-child, .export-fields label:nth-child(2) { flex: 2 0 8rem; }
+  .survey-export-dialog select { font-size: 1rem; }
+  .survey-export-dialog :is(select, button) { min-height: 44px; }
 }
