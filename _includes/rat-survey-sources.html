@@ -1,0 +1,12 @@
+{% assign survey_key = 'rat_' | append: include.topic %}
+{% assign interval_key = survey_key | append: '_intervals' %}
+<div class="survey-sources" data-intervals="{{ site.data[interval_key] | jsonify | escape }}">
+{% for group in site.data[survey_key] %}
+  <div data-community="{{ group.name }}"{% if group.labels %} data-labels="{{ group.labels | jsonify | escape }}"{% endif %}>
+    {{ group.name }} surveys:
+    {% for survey in group.surveys %}
+      <a href="{{ survey.source | escape }}" data-survey="{{ survey | jsonify | escape }}">{{ survey.year }}</a>{% if survey.csv %} (<a href="{{ survey.csv | escape }}">CSV</a>){% endif %}{% if survey.codebook %} (<a href="{{ survey.codebook | escape }}">codebook</a>){% endif %}{% if survey.workbook %} (<a href="{{ survey.workbook | escape }}">XLS</a>){% endif %}{% unless forloop.last %} · {% endunless %}
+    {% endfor %}
+  </div>
+{% endfor %}
+</div>

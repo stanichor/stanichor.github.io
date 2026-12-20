@@ -1,0 +1,97 @@
+- name: LessWrong
+  surveys:
+    - year: 2009
+      source: https://www.lesswrong.com/posts/ZWC3n9c6v4s35rrZ3/survey-results
+      excluded: 3
+      counts: [134, 5, 14, 6, 2, 2]
+    - year: 2011
+      source: https://www.lesswrong.com/posts/HAEPbGaMygJq8L59k/2011-survey-results
+      excluded: 15
+      counts: [801, 108, 97, 20, 19, 30]
+    - year: 2012
+      source: https://www.lesswrong.com/posts/x9FNKTEt68Rz6wQ6P/2012-survey-results
+      excluded: 17
+      counts: [880, 107, 94, 37, 27, 23]
+    - year: 2013
+      source: https://www.lesswrong.com/posts/pJJdcZgB6mPNWoSWr/2013-survey-results
+      excluded: 23
+      counts: [1163, 132, 165, 64, 53, 36]
+    - year: 2014
+      source: https://www.lesswrong.com/posts/YAkpzvjC768Jm2TYb/2014-survey-results
+      excluded: 17
+      counts: [1054, 150, 156, 60, 44, 22]
+    - year: 2016
+      source: https://jdpressman.com/public/lwsurvey2016/analysis/general_analysis_output.txt
+      excluded: 920
+      counts: [1491, 170, 250, 115, 80, 57]
+      note: "The 2016 survey also reached the wider LessWrong diaspora."
+    - year: 2022
+      source: https://www.lesswrong.com/posts/E2koS25u6jajt5uo8/2022-survey-results
+      excluded: 3
+      counts: [129, 10, 28, 9, 4, 3]
+    - year: 2023
+      source: https://www.lesswrong.com/posts/WRaq4SzxhunLoFKCs/2023-survey-results
+      excluded: 11
+      counts: [367, 57, 75, 20, 13, 15]
+    - year: 2024
+      source: https://www.lesswrong.com/posts/gpZBWNFxymsqnPB92/2024-unofficial-lesswrong-survey-results
+      excluded: 4
+      counts: [177, 37, 30, 11, 14, 6]
+- name: SSC/ACX
+  surveys:
+    - year: 2014
+      source: https://slatestarcodex.com/2015/11/04/2014-ssc-survey-results/
+      workbook: https://slatestarcodex.com/Stuff/survey_redacted.xls
+      excluded: 10
+      counts: [339, 59, 105, 78, 43, 15]
+      note: "The 2014 survey was specifically for SSC readers who did not read LessWrong."
+    - year: 2017
+      source: https://slatestarcodex.com/2017/03/17/ssc-survey-2017-results/
+      counts: [3057, 466, 901, 578, 342, 138]
+    - year: 2018
+      source: https://docs.google.com/forms/d/e/1FAIpQLSfzY5lTjMvzmkw2daeBsUCbz54gehU4gXHnJ4augSDJu9R2Sg/viewanalytics
+      counts: [4351, 701, 1358, 832, 477, 222]
+    - year: 2019
+      source: https://slatestarcodex.com/blog_images/2019%20SSC%20Survey.html
+      counts: [3898, 700, 1309, 775, 490, 230]
+    - year: 2020
+      source: https://docs.google.com/forms/d/e/1FAIpQLSd4I-x9oArWW1Tz5mEK4uHmxcJzVKGA28RfKPsDvW8hzZNViw/viewanalytics
+      counts: [4137, 763, 1456, 810, 498, 244]
+    - year: 2022
+      source: https://docs.google.com/forms/d/e/1FAIpQLScHznuYU9nWqDyNvZ8fQySdWHk5rrj2IdEDMgarf3s34bSPrA/viewanalytics
+      counts: [3585, 751, 1388, 787, 556, 242]
+    - year: 2024
+      source: https://docs.google.com/forms/d/e/1FAIpQLSdTw4xhkP5Awgn0xhL4ScjvZp8ieaojGrnSPgDTM-lSH8m--g/viewanalytics
+      counts: [2942, 532, 1166, 662, 455, 189]
+    - year: 2025
+      source: https://docs.google.com/forms/d/e/1FAIpQLSf5FqX6XBJlfOShMd3UKmQTKiXjM92p3dtyybtlwt4q3r3lDw/viewanalytics
+      counts: [2837, 553, 1161, 719, 472, 193]
+    - year: 2026
+      source: https://docs.google.com/forms/d/e/1FAIpQLSd9SkTKjYfQfochpVqlw9ou42rl389F1KmFDwOjbNORTsmncQ/viewanalytics
+      counts: [2226, 395, 906, 563, 323, 139]
+- name: EA
+  surveys:
+    - year: 2014
+      source: https://web.archive.org/web/20240616125006/https://static1.squarespace.com/static/6035868111c9bd46c176042b/t/629a9ffbea5a4f7c65eaeea3/1654300672375/EASurvey2014.pdf
+      counts: [566, 32, 12, 6, null, null, null, 26]
+      note: "The 2014 category was “Agnostic / Atheist”."
+    - year: 2015
+      source: https://web.archive.org/web/20230317211256id_/https://static1.squarespace.com/static/6035868111c9bd46c176042b/t/629aa032a9c6eb17619dda0a/1654300723899/EASurvey2015.pdf
+      counts: [1325, 131, 23, 39, 3, 4, 2, null]
+    - year: 2017
+      source: https://forum.effectivealtruism.org/posts/nJ2JpZZquqFrSakK5/ea-survey-2017-series-community-demographics-and-beliefs
+      counts: [856, 97, 21, 20, 2, null, null, 42]
+    - year: 2018
+      source: https://forum.effectivealtruism.org/posts/S2Sonawxz2cY4YdXK/ea-survey-2018-series-community-demographics-and
+      counts: [1883, 209, 79, 41, 4, 7, null, 88]
+      note: "54 people who preferred not to answer are excluded."
+    - year: 2019
+      source: https://forum.effectivealtruism.org/posts/wtQ3XCL35uxjXpwjE
+      codebook: https://rethinkpriorities.github.io/ea_data_public/codebooks/codebook_eas_2019.html#religion_atheist_agnostic_summary
+      respondents: 1891
+      counts: [1624, 198, 103, 53, 11, 4, 2, 56]
+      note: "Respondents could select multiple affiliations, so percentages sum to more than 100%."
+    - year: 2022
+      source: https://forum.effectivealtruism.org/posts/AJDgnPXqZ48eSCjEQ/ea-survey-2022-demographics
+      counts: [2482, 274, 90, 103, 24, 21, 3, 113]
+      note: "Counts reconstructed from the published percentages and 3,110 responses."

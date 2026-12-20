@@ -8,6 +8,7 @@ window.chartData = (() => {
   // Compare displayed numbers, including histogram and interval lower bounds.
   // Preserve whole labels such as movie titles beginning with a number.
   function key(value) {
+    if (value instanceof HTMLAnchorElement) return value.textContent;
     if (typeof value === 'number') return value;
     const text = String(value ?? '').trim().replaceAll('−', '-');
     if (/^(?:|—|N\/A|Not reported|Interpolated)$/i.test(text)) return null;
@@ -92,7 +93,8 @@ window.chartData = (() => {
       const entry = { row, keys: cells.map(key), index: entries.length };
       cells.forEach((value, i) => {
         const cell = row.insertCell();
-        cell.textContent = value ?? '—';
+        if (value instanceof HTMLAnchorElement) cell.append(value);
+        else cell.textContent = value ?? '—';
         if (panel.numeric[i]) cell.className = 'numeric';
       });
       // A sorted, running simulation only needs to insert the new rounds.

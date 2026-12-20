@@ -1,0 +1,77 @@
+- name: LessWrong
+  surveys:
+    - year: 2011
+      source: https://www.lesswrong.com/posts/HAEPbGaMygJq8L59k/2011-survey-results
+      counts: [418, 400, 175, 84]
+      note: "The survey grouped respondents without a degree together."
+      detail: "PhD: 65 · MD, JD or other professional degree: 19 · No answer (excluded): 13"
+    - year: 2012
+      source: https://www.lesswrong.com/posts/x9FNKTEt68Rz6wQ6P/2012-survey-results
+      counts: [431, 438, 192, 95]
+      detail: "None: 55 · High school: 333 · Two-year degree: 43 · PhD: 71 · MD, JD or other professional degree: 24 · Other (excluded): 15 · No answer (excluded): 14"
+    - year: 2013
+      source: https://www.lesswrong.com/posts/pJJdcZgB6mPNWoSWr/2013-survey-results
+      counts: [596, 554, 323, 121]
+      detail: "None: 84 · High school: 444 · Two-year degree: 68 · PhD: 90 · MD, JD or other professional degree: 31 · Other (excluded): 22 · No answer (excluded): 19"
+    - year: 2014
+      source: https://www.lesswrong.com/posts/YAkpzvjC768Jm2TYb/2014-survey-results
+      counts: [485, 555, 278, 149]
+      detail: "None: 74 · High school: 347 · Two-year degree: 64 · PhD: 105 · MD, JD or other professional degree: 44 · Other (excluded): 24 · No answer (excluded): 12"
+    - year: 2016
+      source: https://jdpressman.com/public/lwsurvey2016/analysis/general_analysis_output.txt
+      counts: [818, 815, 415, 211]
+      note: "The survey also reached the wider LessWrong diaspora."
+      detail: "None: 96 · High school: 617 · Two-year degree: 105 · PhD: 145 · MD, JD or other professional degree: 66 · Other (excluded): 39 · No answer (excluded): 773"
+    - year: 2022
+      source: https://www.lesswrong.com/posts/E2koS25u6jajt5uo8/2022-survey-results
+      counts: [48, 75, 36, 22]
+      detail: "None: 6 · High school: 35 · Two-year degree: 7 · PhD: 17 · MD, JD or other professional degree: 5 · Other (excluded): 3 · No answer (excluded): 2"
+    - year: 2023
+      source: https://www.lesswrong.com/posts/WRaq4SzxhunLoFKCs/2023-survey-results
+      counts: [156, 192, 122, 67]
+      detail: "None: 23 · High school: 116 · Two-year degree: 17 · PhD: 55 · MD, JD or other professional degree: 12 · Other (excluded): 11 · No answer (excluded): 10"
+    - year: 2024
+      source: https://www.lesswrong.com/posts/gpZBWNFxymsqnPB92/2024-unofficial-lesswrong-survey-results
+      counts: [81, 107, 52, 34]
+      detail: "None: 13 · High school: 63 · Two-year degree: 5 · PhD: 24 · MD, JD or other professional degree: 10 · No answer (excluded): 5"
+- name: SSC/ACX
+  surveys:
+    - year: 2014
+      source: https://slatestarcodex.com/2015/11/04/2014-ssc-survey-results/
+      workbook: https://slatestarcodex.com/Stuff/survey_redacted.xls
+      counts: [153, 271, 119, 90]
+      note: "The 2014 survey was for SSC readers who were not LessWrong readers."
+      detail: "None: 16 · High school: 122 · Two-year degree: 15 · PhD: 57 · MD, JD or other professional degree: 33 · Other (excluded): 7 · No answer (excluded): 9"
+    - year: 2017
+      source: https://slatestarcodex.com/2017/03/17/ssc-survey-2017-results/
+      counts: [1187, 2217, 1202, 878]
+      detail: "None: 143 · High school: 908 · Two-year degree: 136 · PhD: 551 · MD: 65 · JD: 199 · Other professional degree: 63"
+    - year: 2018
+      source: https://docs.google.com/forms/d/e/1FAIpQLSfzY5lTjMvzmkw2daeBsUCbz54gehU4gXHnJ4augSDJu9R2Sg/viewanalytics
+      counts: [1565, 3144, 1914, 1337]
+      detail: "None: 173 · High school: 1,192 · Two-year degree: 200 · PhD: 880 · MD: 86 · JD: 277 · Other professional degree: 94"
+    - year: 2019
+      source: https://slatestarcodex.com/blog_images/2019%20SSC%20Survey.html
+      workbook: https://slatestarcodex.com/Stuff/ssc2019_public.xlsx
+      counts: [1427, 2934, 1778, 1268]
+      detail: "None: 164 · High school: 1,047 · Two-year degree: 216 · PhD: 829 · MD: 98 · JD: 249 · Other professional degree: 92"
+    - year: 2020
+      source: https://docs.google.com/forms/d/e/1FAIpQLSd4I-x9oArWW1Tz5mEK4uHmxcJzVKGA28RfKPsDvW8hzZNViw/viewanalytics
+      counts: [1406, 3130, 1988, 1388]
+      detail: "None: 145 · High school: 1,068 · Two-year degree: 193 · PhD: 951 · MD: 108 · JD: 223 · Other professional degree: 106"
+    - year: 2022
+      source: https://docs.google.com/forms/d/e/1FAIpQLScHznuYU9nWqDyNvZ8fQySdWHk5rrj2IdEDMgarf3s34bSPrA/viewanalytics
+      counts: [1013, 2739, 2053, 1512]
+      detail: "None: 114 · High school: 768 · Two-year degree: 131 · PhD: 1,061 · MD: 140 · JD: 229 · Other professional degree: 82"
+    - year: 2024
+      source: https://docs.google.com/forms/d/e/1FAIpQLSdTw4xhkP5Awgn0xhL4ScjvZp8ieaojGrnSPgDTM-lSH8m--g/viewanalytics
+      counts: [834, 2188, 1691, 1242]
+      detail: "None: 106 · High school: 607 · Two-year degree: 121 · PhD: 858 · MD: 107 · JD: 201 · Other professional degree: 76"
+    - year: 2025
+      source: https://docs.google.com/forms/d/e/1FAIpQLSf5FqX6XBJlfOShMd3UKmQTKiXjM92p3dtyybtlwt4q3r3lDw/viewanalytics
+      counts: [813, 2166, 1712, 1249]
+      detail: "None: 94 · High school: 594 · Two-year degree: 125 · PhD: 888 · MD: 94 · JD: 187 · Other professional degree: 80"
+    - year: 2026
+      source: https://docs.google.com/forms/d/e/1FAIpQLSd9SkTKjYfQfochpVqlw9ou42rl389F1KmFDwOjbNORTsmncQ/viewanalytics
+      counts: [573, 1636, 1290, 1054]
+      detail: "None: 68 · High school: 425 · Two-year degree: 80 · PhD: 731 · MD: 89 · JD: 164 · Other professional degree: 70"

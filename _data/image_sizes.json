@@ -2567,11 +2567,16 @@
     ]
   },
   "/assets/images/rat-demographics/ea-gender.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "7bb6871f818d9836",
+    "width": 1800,
+    "height": 1080,
+    "hash": "e963388c2cfc426e",
+    "sizes": []
+  },
+  "/assets/images/rat-demographics/ea-politics-survey.png": {
+    "width": 1800,
+    "height": 1080,
+    "hash": "8999084ed5eceee6",
     "sizes": [
-      800,
       1800
     ]
   },
@@ -2585,108 +2590,106 @@
     ]
   },
   "/assets/images/rat-demographics/ea-race.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "60da07175ba0aa63",
+    "width": 1800,
+    "height": 1080,
+    "hash": "4d057983b1c73fa7",
     "sizes": [
       800,
       1800
     ]
   },
   "/assets/images/rat-demographics/ea-religion.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "7ad423233b6bc75e",
+    "width": 1800,
+    "height": 1080,
+    "hash": "59550c6082a749af",
     "sizes": [
       800,
       1800
     ]
   },
   "/assets/images/rat-demographics/lesswrong-education.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "96183031d1521f3a",
+    "width": 1800,
+    "height": 1080,
+    "hash": "e92fb88324fb2497",
     "sizes": [
-      800,
       1800
     ]
   },
   "/assets/images/rat-demographics/lesswrong-gender.png": {
-    "width": 4468,
-    "height": 2969,
-    "hash": "5b1dc4dd8f71e346",
+    "width": 1800,
+    "height": 1080,
+    "hash": "d78fcfb2e3cbed25",
     "sizes": [
       800,
       1800
     ]
   },
   "/assets/images/rat-demographics/lesswrong-politics.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "c3b0248a40b8cc49",
+    "width": 1800,
+    "height": 1080,
+    "hash": "3a2de768d24da7cf",
     "sizes": [
-      800,
       1800
     ]
   },
   "/assets/images/rat-demographics/lesswrong-race.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "72098d9d27e20556",
+    "width": 1800,
+    "height": 1080,
+    "hash": "bf128b0db2f25db1",
     "sizes": [
       800,
       1800
     ]
   },
   "/assets/images/rat-demographics/lesswrong-religion.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "1d8d6be9aa7722c3",
+    "width": 1800,
+    "height": 1080,
+    "hash": "4d6fe703be4901c4",
     "sizes": [
       800,
       1800
     ]
   },
   "/assets/images/rat-demographics/ssc-acx-education.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "54d891a0decc8fb0",
+    "width": 1800,
+    "height": 1080,
+    "hash": "d4a0fbc430b34c77",
     "sizes": [
       800,
       1800
     ]
   },
   "/assets/images/rat-demographics/ssc-acx-gender.png": {
-    "width": 4468,
-    "height": 2969,
-    "hash": "261e6fe8070fdacf",
+    "width": 1800,
+    "height": 1080,
+    "hash": "7daddf25180f76a6",
     "sizes": [
       800,
       1800
     ]
   },
   "/assets/images/rat-demographics/ssc-acx-politics.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "ea3b3f203f443c9f",
+    "width": 1800,
+    "height": 1080,
+    "hash": "c6d917660ca9a2ce",
     "sizes": [
       800,
       1800
     ]
   },
   "/assets/images/rat-demographics/ssc-acx-race.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "146aab0768851c72",
+    "width": 1800,
+    "height": 1080,
+    "hash": "0048454bcc567067",
     "sizes": [
       800,
       1800
     ]
   },
   "/assets/images/rat-demographics/ssc-acx-religion.png": {
-    "width": 4467,
-    "height": 2969,
-    "hash": "7b4c91129f803448",
+    "width": 1800,
+    "height": 1080,
+    "hash": "f508cf1a8c37c3da",
     "sizes": [
       800,
       1800

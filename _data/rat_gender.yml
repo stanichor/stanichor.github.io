@@ -1,0 +1,92 @@
+- name: LessWrong
+  surveys:
+    - year: 2012
+      source: https://www.lesswrong.com/posts/x9FNKTEt68Rz6wQ6P/2012-survey-results
+      counts: [1021, 105, 16, 3, 29]
+      excluded: 11
+    - year: 2013
+      source: https://www.lesswrong.com/posts/pJJdcZgB6mPNWoSWr/2013-survey-results
+      counts: [1401, 140, 20, 5, 49]
+      excluded: 21
+    - year: 2014
+      source: https://www.lesswrong.com/posts/YAkpzvjC768Jm2TYb/2014-survey-results
+      counts: [1245, 150, 24, 5, 64]
+      excluded: 15
+    - year: 2016
+      source: https://jdpressman.com/public/lwsurvey2016/analysis/general_analysis_output.txt
+      counts: [1829, 321, 65, 23, 156]
+    - year: 2022
+      source: https://www.lesswrong.com/posts/E2koS25u6jajt5uo8/2022-survey-results
+      counts: [152, 18, 6, 0, 7]
+      excluded: 3
+    - year: 2023
+      source: https://www.lesswrong.com/posts/WRaq4SzxhunLoFKCs/2023-survey-results
+      counts: [411, 52, 32, 3, 44]
+      excluded: 16
+      other: "“Other” includes 29 nonbinary respondents and 15 who selected “Other”"
+    - year: 2024
+      source: https://www.lesswrong.com/posts/gpZBWNFxymsqnPB92/2024-unofficial-lesswrong-survey-results
+      counts: [220, 18, 14, 2, 19]
+      excluded: 6
+      other: "“Other” includes 10 nonbinary respondents and 9 who selected “Other”"
+- name: SSC/ACX
+  surveys:
+    - year: 2017
+      source: https://slatestarcodex.com/2017/03/17/ssc-survey-2017-results/
+      counts: [4765, 488, 80, 25, 122]
+    - year: 2018
+      source: https://docs.google.com/forms/d/e/1FAIpQLSfzY5lTjMvzmkw2daeBsUCbz54gehU4gXHnJ4augSDJu9R2Sg/viewanalytics
+      counts: [6939, 733, 114, 30, 143]
+    - year: 2019
+      source: https://slatestarcodex.com/blog_images/2019%20SSC%20Survey.html
+      counts: [6354, 709, 127, 30, 180]
+    - year: 2020
+      source: https://docs.google.com/forms/d/e/1FAIpQLSd4I-x9oArWW1Tz5mEK4uHmxcJzVKGA28RfKPsDvW8hzZNViw/viewanalytics
+      counts: [6699, 777, 158, 35, 241]
+    - year: 2022
+      source: https://docs.google.com/forms/d/e/1FAIpQLScHznuYU9nWqDyNvZ8fQySdWHk5rrj2IdEDMgarf3s34bSPrA/viewanalytics
+      counts: [6147, 794, 138, 23, 188]
+    - year: 2024
+      source: https://docs.google.com/forms/d/e/1FAIpQLSdTw4xhkP5Awgn0xhL4ScjvZp8ieaojGrnSPgDTM-lSH8m--g/viewanalytics
+      counts: [5024, 619, 121, 31, 149]
+    - year: 2025
+      source: https://docs.google.com/forms/d/e/1FAIpQLSf5FqX6XBJlfOShMd3UKmQTKiXjM92p3dtyybtlwt4q3r3lDw/viewanalytics
+      counts: [4975, 664, 132, 21, 144]
+    - year: 2026
+      source: https://docs.google.com/forms/d/e/1FAIpQLSd9SkTKjYfQfochpVqlw9ou42rl389F1KmFDwOjbNORTsmncQ/viewanalytics
+      counts: [3858, 467, 104, 14, 106]
+- name: EA
+  surveys:
+    - year: 2014
+      source: https://web.archive.org/web/20240616125006/https://static1.squarespace.com/static/6035868111c9bd46c176042b/t/629a9ffbea5a4f7c65eaeea3/1654300672375/EASurvey2014.pdf
+      counts: [498, 156, 10]
+    - year: 2015
+      source: https://web.archive.org/web/20230317211256id_/https://static1.squarespace.com/static/6035868111c9bd46c176042b/t/629aa032a9c6eb17619dda0a/1654300723899/EASurvey2015.pdf
+      counts: [1194, 398, 34]
+    - year: 2017
+      source: https://forum.effectivealtruism.org/posts/nJ2JpZZquqFrSakK5/ea-survey-2017-series-community-demographics-and-beliefs
+      counts: [757, 281, 42]
+      other: "Of the 42 counted as “Other,” 21 selected “Other” and 21 preferred not to answer"
+    - year: 2018
+      source: https://forum.effectivealtruism.org/posts/S2Sonawxz2cY4YdXK/ea-survey-2018-series-community-demographics-and
+      shares: [67, 29, 4]
+      other: "“Other” includes people who declined to self-identify"
+    - year: 2019
+      source: https://forum.effectivealtruism.org/posts/wtQ3XCL35uxjXpwjE
+      counts: [1343, 509, 41]
+    - year: 2020
+      source: https://forum.effectivealtruism.org/posts/ThdR8FzcfA8wckTJi/ea-survey-2020-demographics
+      shares: [70.5, 26.9, 2.6]
+      "n": 1629
+    - year: 2022
+      source: https://forum.effectivealtruism.org/posts/AJDgnPXqZ48eSCjEQ/ea-survey-2022-demographics
+      shares: [66.2, 29.3, 4.5]
+      "n": 3245
+      counts: [2149, 950, 146] # Other = 3245 - 2149 - 950
+      other: "“Other” combines nonbinary (3.1%) and self-described (1.4%) responses"
+    - year: 2024
+      source: https://forum.effectivealtruism.org/posts/z4Wxd2dnTqDmFZrej/ea-survey-2024-demographics
+      shares: [68.8, 26.3, 4.9]
+      "n": 1916
+      counts: [1318, 504, 94] # Other = 1916 - 1318 - 504
+      other: "“Other” combines nonbinary (4.0%) and self-described (0.9%) responses"

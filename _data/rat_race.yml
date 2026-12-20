@@ -1,0 +1,127 @@
+- name: LessWrong
+  surveys:
+    - year: 2009
+      source: https://www.lesswrong.com/posts/ZWC3n9c6v4s35rrZ3/survey-results
+      counts: [148, 6, 2, 1, 1, 0]
+      excluded: 8
+      note: "The original graph codes “Other” as zero. The survey breakdown lists it as unavailable."
+    - year: 2011
+      source: https://www.lesswrong.com/posts/HAEPbGaMygJq8L59k/2011-survey-results
+      csv: https://gwern.net/doc/lesswrong-survey/2011.csv
+      sample: 1090
+      reported_race: [944, 57, 38, null, 4]
+      write_ins: 24
+      blanks: 15
+      note: "Other includes write-ins. Eight people could have written in an answer or skipped the question."
+      detail: "Asian combines 31 East Asian and 26 Indian responses. We assume the published counts exclude write-ins. The public file contains 24 write-ins and 15 blanks. Shares and intervals use that split to estimate how the remaining eight responded."
+    - year: 2012
+      source: https://www.lesswrong.com/posts/x9FNKTEt68Rz6wQ6P/2012-survey-results
+      csv: "https://web.archive.org/web/20130116004605/http://raikoth.net/Stuff/LessWrong/for_public.csv"
+      counts: [1003, 78, 47, 4, 8, 33]
+      excluded: 12
+      note: "Asian combines 50 East Asian and 28 Indian responses."
+    - year: 2013
+      source: https://www.lesswrong.com/posts/pJJdcZgB6mPNWoSWr/2013-survey-results
+      counts: [1373, 97, 73, 9, 11, 51]
+      excluded: 22
+      note: "Asian combines 60 East Asian and 37 Indian responses."
+    - year: 2014
+      source: https://www.lesswrong.com/posts/YAkpzvjC768Jm2TYb/2014-survey-results
+      counts: [1294, 92, 32, 9, 12, 50]
+      excluded: 14
+      note: "Asian combines 59 East Asian and 33 Indian responses."
+    - year: 2022
+      source: https://www.lesswrong.com/posts/E2koS25u6jajt5uo8/2022-survey-results
+      counts: [148, 12, 5, 3, null, 14]
+      note: "The published counts total 182, but the percentages imply 179. Shares here use 182. The Black count was unreported."
+      detail: "Asian combines 6 East Asian and 6 Indian responses. The full survey had 186 participants."
+    - year: 2023
+      source: https://www.lesswrong.com/posts/WRaq4SzxhunLoFKCs/2023-survey-results
+      counts: [434, 50, 20, 14, 4, 28]
+      excluded: 8
+      note: "Asian combines 27 East Asian and 23 Indian responses."
+    - year: 2024
+      source: https://www.lesswrong.com/posts/gpZBWNFxymsqnPB92/2024-unofficial-lesswrong-survey-results
+      counts: [214, 23, 10, 7, 4, 13]
+      excluded: 8
+      note: "Asian combines 13 East Asian and 10 Indian responses. White combines 211 non-Hispanic White and 3 Jewish responses."
+- name: SSC/ACX
+  surveys:
+    - year: 2014
+      source: https://slatestarcodex.com/2015/11/04/2014-ssc-survey-results/
+      sample: 649
+      rounded_race: [88, 2, 3, 2, 0.5, 1]
+      isolated: true
+      note: "This survey excluded LessWrong readers. Shares are estimates among those who stated a race."
+      detail: "Of all 649 participants, 88% were White, 2% East Asian, 3% Indian, 2% Hispanic, 0.5% Middle Eastern and 1% Black. The remainder declined. Asian combines East Asian and Indian."
+    - year: 2017
+      source: https://slatestarcodex.com/2017/03/17/ssc-survey-2017-results/
+      counts: [4841, 305, 95, 46, 26, 159]
+      note: "Asian combines 187 East Asian and 118 Indian responses."
+    - year: 2018
+      source: https://docs.google.com/forms/d/e/1FAIpQLSfzY5lTjMvzmkw2daeBsUCbz54gehU4gXHnJ4augSDJu9R2Sg/viewanalytics
+      counts: [6975, 474, 153, 64, 41, 230]
+      note: "Asian combines 280 East Asian and 194 Indian responses."
+    - year: 2019
+      source: https://slatestarcodex.com/blog_images/2019%20SSC%20Survey.html
+      counts: [6565, 392, 128, 46, 43, 225]
+      note: "Asian combines 226 East Asian and 166 Indian responses."
+    - year: 2020
+      source: https://docs.google.com/forms/d/e/1FAIpQLSd4I-x9oArWW1Tz5mEK4uHmxcJzVKGA28RfKPsDvW8hzZNViw/viewanalytics
+      counts: [6959, 447, 153, 68, 51, 216]
+      note: "Asian combines 269 East Asian and 178 Indian responses."
+    - year: 2022
+      source: https://docs.google.com/forms/d/e/1FAIpQLScHznuYU9nWqDyNvZ8fQySdWHk5rrj2IdEDMgarf3s34bSPrA/viewanalytics
+      counts: [6389, 413, 152, 65, 26, 250]
+      note: "Asian combines 201 East Asian and 212 Indian responses."
+    - year: 2024
+      source: https://docs.google.com/forms/d/e/1FAIpQLSdTw4xhkP5Awgn0xhL4ScjvZp8ieaojGrnSPgDTM-lSH8m--g/viewanalytics
+      counts: [5169, 360, 137, 62, 29, 180]
+      note: "Asian combines 210 East Asian and 150 Indian responses."
+    - year: 2025
+      source: https://docs.google.com/forms/d/e/1FAIpQLSf5FqX6XBJlfOShMd3UKmQTKiXjM92p3dtyybtlwt4q3r3lDw/viewanalytics
+      counts: [5134, 362, 114, 62, 37, 215]
+      note: "Asian combines 203 East Asian and 159 Indian responses."
+    - year: 2026
+      source: https://docs.google.com/forms/d/e/1FAIpQLSd9SkTKjYfQfochpVqlw9ou42rl389F1KmFDwOjbNORTsmncQ/viewanalytics
+      counts: [3950, 291, 83, 43, 25, 152]
+      note: "Asian combines 172 East Asian and 119 Indian responses."
+- name: EA
+  labels: [White, Asian, Hispanic, Black, Mixed, MENA, Native American, Pacific Islander, Other, Prefer not to answer]
+  surveys:
+    - year: 2017
+      source: https://forum.effectivealtruism.org/posts/Em7kSysc3STrH9HhQ/ea-survey-2017-series-demographics-ii
+      respondents: 1098
+      counts: [951, 75, 35, 8, null, null, null, null, null, null]
+      note: "Each of the four questions had 1,098 yes or no answers. Respondents could select multiple groups."
+      detail: "The four yes counts total 1,069 selections. Another 739 people left the questions blank."
+    - year: 2018
+      source: https://forum.effectivealtruism.org/posts/S2Sonawxz2cY4YdXK/ea-survey-2018-series-community-demographics-and
+      respondents: 2607
+      counts: [2041, 191, 74, 22, null, null, 9, 8, null, null]
+      note: "The published percentages use the full survey sample, including people who skipped the question."
+      detail: "The six reported percentages uniquely identify these counts out of 2,607 respondents. Multiple selections were allowed."
+    - year: 2019
+      source: https://forum.effectivealtruism.org/posts/wtQ3XCL35uxjXpwjE
+      codebook: https://rethinkpriorities.github.io/ea_data_public/codebooks/codebook_eas_2019.html#race_white_summary
+      respondents: 1865
+      counts: [1621, 185, 88, 26, null, null, 4, 5, 75, null]
+      note: "Respondents could select multiple groups, so the percentages add up to more than 100%."
+      detail: "The codebook gives 1,865 nonmissing answers for each category, one fewer than the 1,866 in the original breakdown."
+    - year: 2020
+      source: https://forum.effectivealtruism.org/posts/ThdR8FzcfA8wckTJi/ea-survey-2020-demographics
+      break_before: true
+      "n": 1659
+      shares: [75.9, 9.5, 1.6, 0.7, 7.4, null, 0.0, 0.0, 2.3, 2.6]
+      note: "About 83% selected White. The 75.9% shown here selected White alone."
+    - year: 2022
+      source: https://forum.effectivealtruism.org/posts/AJDgnPXqZ48eSCjEQ/ea-survey-2022-demographics
+      respondents: 3230
+      counts: [2464, 308, 106, 34, 190, 31, 1, 2, 22, 72]
+      detail: "Counts reconstructed from percentages reported to two decimal places. MENA includes Middle Eastern, North African and Arab respondents."
+    - year: 2024
+      source: https://forum.effectivealtruism.org/posts/z4Wxd2dnTqDmFZrej/ea-survey-2024-demographics
+      "n": 1866
+      shares: [75.0, 10.3, 3.5, 2.5, 4.9, 1.1, 0.1, 0.1, 2.7, null]
+      known_counts: [1399, null, null, null, null, null, null, null, null, null]
+      detail: "Appendix 2 gives the exact White count. Mixed means two or more identities. Other means self-described. MENA includes Middle Eastern, North African and Arab respondents."
