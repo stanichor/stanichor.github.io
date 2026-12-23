@@ -50,9 +50,9 @@ document.querySelectorAll('#gender-surveys, #race-surveys, #religion-surveys, #e
   });
   if (groups.length !== headings.length) return;
   root.style.setProperty('--survey-columns', groups.length);
-  const years = [...new Set(groups.flatMap(g => g.data.map(row => row.t)))].sort((a, b) => a - b);
-
-  const start = years[0], end = years[years.length - 1];
+  const surveyYears = groups.flatMap(g => g.data.map(row => row.t));
+  const start = Math.min(...surveyYears), end = Math.max(...surveyYears);
+  const years = Array.from({ length: end - start + 1 }, (_, i) => start + i);
 
   function sourceLink(group, row, label) {
     const link = document.createElement('a');
@@ -184,7 +184,9 @@ document.querySelectorAll('#gender-surveys, #race-surveys, #religion-surveys, #e
     const t = years[index];
     selected.textContent = t;
     const available = groups.filter(g => g.data.some(r => r.t === t));
-    picker.setAttribute('aria-valuetext', t + ', plotted for ' + available.map(g => g.name).join(', '));
+    picker.setAttribute('aria-valuetext', available.length
+      ? t + ', plotted for ' + available.map(g => g.name).join(', ')
+      : t + ', no survey plotted');
     picker.parentElement.style.setProperty('--progress', 100 * index / (years.length - 1) + '%');
     stops.forEach((stop, i) => {
       stop.classList.toggle('current', i === index);
